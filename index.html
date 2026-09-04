@@ -774,7 +774,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .dvBaixo[open]{justify-content:flex-start}
 .dvBaixo>.cab2,.dvBaixo>summary.cab2{flex:none;border-bottom:none}
 .dvBaixo[open]>summary.cab2{border-bottom:1px solid var(--line)}
-</style><link rel="stylesheet" href="/static/account.css"><link rel="stylesheet" href="/static/onboarding.css"></head><body class="auth-locked">
+</style><link rel="stylesheet" href="/static/account.css"><link rel="stylesheet" href="/static/onboarding.css"><link rel="stylesheet" href="/static/editar.css"></head><body class="auth-locked">
 <section id="onb" hidden aria-label="Questionário de reinicialização"></section>
 <section id="auth-screen" aria-label="Acesso ao painel">
 <div class="auth-card"><div class="logoTx">Painel <span>da Vida</span></div>
@@ -813,6 +813,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.102.0/dist/umd/supabase.js"></script>
 <script src="/static/onboarding.js"></script>
+<script src="/static/editar.js"></script>
 <script src="/static/account.js"></script>
 <script>
 const $=q=>document.querySelector(q);
@@ -1989,6 +1990,14 @@ function vEstudo(){
 
 
 
+const treinoAtual=()=>Array.isArray(E?.treinos)&&E.treinos.length?E.treinos:TREINOS;
+/* a ficha de cada pessoa começa como cópia do método e vira dado da conta no 1º ajuste */
+function garanteTreinos(){
+  if(!Array.isArray(E.treinos)||!E.treinos.length)
+    E.treinos=TREINOS.map(([d,n,ex,c])=>[d,n,(ex||[]).map(x=>({n:x,s:c?"mínimo 20 min":"3 × 12"})),c]);
+  return E.treinos}
+const exerciciosDe=d=>{const l=garanteTreinos().find(t=>t[0]===d);return l?l[2]:[]};
+function gravarTreino(d){const l=garanteTreinos().find(t=>t[0]===d);if(l)l[2]=l[2].filter(x=>x&&x.n)}
 const TREINOS=[
  [1,"Peito e tríceps",["Supino com halteres","Crucifixo com halteres","Chest press na estação","Tríceps na polia","Tríceps francês com halter","Mergulho no banco"]],
  [2,"Cardio",["Esteira ou praia · 30 min"],1],
@@ -2385,8 +2394,8 @@ function vDevocional(){
 
 function vTreino(){
   const dsHoje=hoje().getDay(),h=hojeIso(),feitoHoje=!!habitosDe(h).treino;
-  const dHoje=TREINOS.find(([d])=>d===dsHoje);
-  const dsAmanha=(dsHoje+1)%7,dAmanha=TREINOS.find(([d])=>d===dsAmanha);
+  const dHoje=treinoAtual().find(([d])=>d===dsHoje);
+  const dsAmanha=(dsHoje+1)%7,dAmanha=treinoAtual().find(([d])=>d===dsAmanha);
   const mostra=dHoje||dAmanha,dsMostra=dHoje?dsHoje:dsAmanha;
   const st=streakHabito("treino");
   return`
@@ -2466,9 +2475,15 @@ function vTreino(){
     </div>`})()}
   </div>`})()}
   <div class="secao">
-    <div class="cab2">Ficha da semana<span class="nota">segunda a sábado</span></div>
-    ${TREINOS.map(([d,n,ex])=>`<div class="trLin ${d===dsHoje?"hj":""}" data-fichadia="${d}" style="flex-wrap:wrap;cursor:pointer" title="Toque para ver os exercícios"><span class="dia">${DIA_SEMANA_N[d]}</span><b>${esc(n)}</b>${d===dsHoje?'<span class="tag verde">HOJE</span>':""}
-      ${fichaAberta===d?`<span class="trEx">${(ex||[]).map(e=>`<span class="chip">${esc(e)}</span>`).join("")}<span class="chip trSeries">${TREINOS.find(t=>t[0]===d)[3]?"mínimo 20 min":"3 × 12 máx."}</span></span>`:""}</div>`).join("")}
+    <div class="cab2">Ficha da semana<span class="nota">toque no dia para abrir · na linha para editar</span></div>
+    ${treinoAtual().map(([d,n,ex])=>`<div class="trLin ${d===dsHoje?"hj":""}" data-fichadia="${d}" style="flex-wrap:wrap;cursor:pointer" title="Toque para ver os exercícios"><span class="dia">${DIA_SEMANA_N[d]}</span><b>${esc(n)}</b>
+      ${fichaAberta===d?`<div style="flex-basis:100%;margin-top:6px">${Edit.lista({
+          itens: exerciciosDe(d),
+          campos:[{k:"n",r:"Exercício",largo:1},{k:"s",r:"Séries e reps",ph:"4 × 10"}],
+          add:"adicionar exercício",
+          valida:o=>!!o.n,
+          aoMudar:mudou=>{if(mudou){gravarTreino(d);salvar()}pintar()}
+        })}</div>`:""}</div>`).join("")}
     <div class="trLin"><span class="dia">domingo</span><b style="color:var(--dim)">Descanso</b></div>
   </div>
   ${(()=>{

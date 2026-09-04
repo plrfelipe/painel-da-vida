@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste · edição no lugar</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+ :root{--bg:#0d0d0d;--card:#131313;--line:#242424;--w06:rgba(255,255,255,.06);
+   --w14:rgba(255,255,255,.14);--w22:rgba(255,255,255,.22);--tx:#e8e8e8;--dim:#8a8a8a;--ok:#3fb950}
+ @media (prefers-color-scheme:light){:root{--bg:#fafafa;--card:#fff;--line:#e6e6e6;
+   --w06:rgba(0,0,0,.05);--w14:rgba(0,0,0,.12);--w22:rgba(0,0,0,.2);--tx:#161616;--dim:#6b6b6b}}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;padding:34px 24px 60px}
+ .wrap{max-width:940px;margin:0 auto}
+ h1{font-size:22px;margin:0 0 5px}
+ .sub{color:var(--dim);font-size:12.5px;margin-bottom:26px}
+ .duas{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ .secao{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;margin-bottom:18px}
+ .cab2{display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:600}
+ .cab2 .nota{margin-left:auto;font-size:11px;color:var(--dim);font-weight:400}
+ pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;
+   font:11.5px/1.6 ui-monospace,monospace;overflow:auto;max-height:260px;white-space:pre-wrap}
+ @media (max-width:720px){.duas{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="editar.css"></head>
+<body><div class="wrap">
+<h1>Edição no lugar — teste</h1>
+<p class="sub">Passe o mouse nas linhas: aparece só um “editar” cinza. Clique para abrir o formulário ali mesmo.
+Enter salva, Esc cancela. Nada aqui é salvo em conta nenhuma.</p>
+
+<div class="duas">
+ <div>
+  <div class="secao"><div class="cab2">Treino de terça<span class="nota">peito e tríceps</span></div>
+   <div id="treino"></div></div>
+  <div class="secao"><div class="cab2">Exames<span class="nota">últimos resultados</span></div>
+   <div id="exames"></div></div>
+ </div>
+ <div>
+  <div class="secao"><div class="cab2">Meus livros<span class="nota">estante</span></div>
+   <div id="livros"></div></div>
+  <div class="secao"><div class="cab2">Custos fixos<span class="nota">todo mês</span></div>
+   <div id="fixos"></div></div>
+ </div>
+</div>
+
+<div class="secao" style="margin-top:20px"><div class="cab2">Estado (o que seria salvo)</div>
+ <div style="padding:14px 18px"><pre id="saida"></pre></div></div>
+</div>
+
+<script src="editar.js"></script>
+<script>
+const dados = {
+ treino:[{n:"Supino com halteres",s:"4 × 8"},{n:"Crucifixo",s:"3 × 12"},{n:"Tríceps na polia",s:"4 × 10"}],
+ exames:[{n:"Colesterol total",v:"186 mg/dL",d:"2026-08-20"},{n:"Vitamina D",v:"32 ng/mL",d:"2026-08-20"}],
+ livros:[{n:"A Guerra da Arte",a:"Steven Pressfield",p:"168"},{n:"Essencialismo",a:"Greg McKeown",p:"272"}],
+ fixos:[{n:"Aluguel",v:"2200",cat:"Moradia"},{n:"Internet",v:"120",cat:"Moradia"},{n:"Academia",v:"150",cat:"Saúde"}]
+};
+function pintar(){
+ document.getElementById("treino").innerHTML = Edit.lista({
+   itens:dados.treino, campos:[{k:"n",r:"Exercício",largo:1},{k:"s",r:"Séries e reps",ph:"4 × 10"}],
+   add:"adicionar exercício", valida:o=>!!o.n, aoMudar:pintar});
+ document.getElementById("exames").innerHTML = Edit.lista({
+   itens:dados.exames, campos:[{k:"n",r:"Exame",largo:1},{k:"v",r:"Resultado"},{k:"d",r:"Data",tipo:"date"}],
+   add:"lançar exame", valida:o=>!!o.n, aoMudar:pintar});
+ document.getElementById("livros").innerHTML = Edit.lista({
+   itens:dados.livros, campos:[{k:"n",r:"Título",largo:1},{k:"a",r:"Autor"},{k:"p",r:"Páginas",tipo:"number"}],
+   add:"adicionar livro", valida:o=>!!o.n, aoMudar:pintar});
+ document.getElementById("fixos").innerHTML = Edit.lista({
+   itens:dados.fixos, campos:[{k:"n",r:"Custo",largo:1},{k:"v",r:"Valor (R$)",tipo:"number"},
+     {k:"cat",r:"Categoria",tipo:"opcoes",opcoes:["Moradia","Saúde","Transporte","Assinaturas","Outros"]}],
+   add:"adicionar custo fixo", valida:o=>!!o.n, aoMudar:pintar});
+ document.getElementById("saida").textContent = JSON.stringify(dados,null,1);
+}
+pintar();
+</script>
+</body></html>

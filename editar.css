@@ -1,0 +1,34 @@
+/* Edição no lugar — padrão C: a linha é o botão. */
+.edLin{display:flex;align-items:center;gap:10px;padding:11px 18px;border-bottom:1px solid var(--w06);
+  font-size:12.8px;cursor:pointer;transition:background .12s}
+.edLin:last-of-type{border-bottom:none}
+.edLin:hover{background:var(--w06)}
+.edLin::after{content:"editar";margin-left:auto;font-size:10.5px;color:var(--dim);
+  letter-spacing:.04em;opacity:0;transition:opacity .12s;flex:none}
+.edLin:hover::after{opacity:1}
+.edPrin{font-weight:500}
+.edSec{color:var(--dim);font-variant-numeric:tabular-nums}
+.edAdd{padding:11px 18px;color:var(--dim);font-size:12px;cursor:pointer;
+  border-top:1px solid var(--w06);transition:background .12s,color .12s}
+.edAdd:hover{background:var(--w06);color:var(--tx)}
+
+/* o formulário nasce no lugar da linha */
+.edForm{padding:14px 18px;background:var(--w06);border-bottom:1px solid var(--w06);
+  animation:edAbre .18s ease-out}
+@keyframes edAbre{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.edCampos{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.edCampo{display:flex;flex-direction:column;gap:5px;min-width:0}
+.edCampo.edLargo{grid-column:1/-1}
+.edCampo span{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.edCampo input,.edCampo select,.edCampo textarea{width:100%;background:var(--bg);border:1px solid var(--line);
+  border-radius:8px;color:var(--tx);padding:8px 10px;font:12.5px "Plus Jakarta Sans",system-ui,sans-serif;
+  outline:none;resize:vertical}
+.edCampo input:focus,.edCampo select:focus,.edCampo textarea:focus{border-color:var(--w22)}
+.edPe{display:flex;align-items:center;gap:8px;margin-top:12px}
+.edBt,.edBtG,.edBtR{border-radius:8px;padding:7px 15px;font:600 12px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer}
+.edBt{border:none;background:var(--tx);color:var(--bg)}
+.edBt:hover{opacity:.9}
+.edBtG{border:1px solid var(--line);background:none;color:var(--dim)}
+.edBtG:hover{color:var(--tx);border-color:var(--w22)}
+.edBtR{border:none;background:none;color:var(--dim);margin-left:auto;font-weight:500}
+.edBtR:hover{color:#f85149}
