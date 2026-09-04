@@ -60,7 +60,7 @@ window.PV = (() => {
  };
  pv.start=async()=>{
   el('auth-register').onclick=()=>showMode('signup');el('auth-reset').onclick=()=>showMode('reset');el('auth-back').onclick=()=>showMode('login');
-  el('account-export').onclick=exportData;
+  const btExp=el('account-export'); if(btExp)btExp.onclick=exportData;   // sai da barra; a exportação vive na mensagem de erro
   el('auth-submit').disabled=true;
   try{
    const response=await fetch('/api/config',{cache:'no-store'});const config=await response.json();
