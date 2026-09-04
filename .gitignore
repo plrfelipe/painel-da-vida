@@ -8,3 +8,7 @@ dados.json
 backups/
 ebooks/
 .DS_Store
+
+# backups locais nao vao para o repositorio
+*.bak-*
+*.bak

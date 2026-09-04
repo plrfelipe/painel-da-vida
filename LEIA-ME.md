@@ -2,7 +2,7 @@
 
 Cópia independente do painel local, preparada para Render Free e Supabase Free. O painel original e seu arquivo de dados não foram alterados nem incluídos neste pacote.
 
-**Estado atual:** banco criado no projeto Supabase `yyjgpbnwfcpwyitmprgv` em 04/09/2026. A cópia local está conectada e a tela de acesso está disponível. Ainda não publicada no Render. Login real e envio de e-mails precisam de validação antes de convidar pessoas.
+**Estado atual:** banco criado no projeto Supabase `yyjgpbnwfcpwyitmprgv` em 04/09/2026. Publicado em https://painel-da-vida.onrender.com/ no Render Free. A tela de acesso pública foi verificada e as URLs de retorno foram configuradas no Supabase. Login real e envio de e-mails precisam de validação antes de convidar pessoas.
 
 ## O que está preparado
 
@@ -57,7 +57,7 @@ Para repetir os testes do servidor: `python3 -m unittest test_app -v` nesta past
 
 ## Próximas etapas da publicação
 
-- Entrar no Render e conectar um repositório Git com esta pasta.
+- Conectar e verificar painel.odarkflow.online no Render e no DNS da Cloudflare.
 - Configurar envio de e-mails no Supabase (SMTP ainda não configurado).
-- Definir os endereços de retorno de confirmação e recuperação após obter a URL publicada.
+- Acrescentar os endereços de retorno do domínio próprio após sua configuração; o endereço onrender.com já está configurado.
 - Criar contas reais pelo formulário para verificar o fluxo completo.
