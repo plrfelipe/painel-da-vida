@@ -767,7 +767,8 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .dvBaixo[open]{justify-content:flex-start}
 .dvBaixo>.cab2,.dvBaixo>summary.cab2{flex:none;border-bottom:none}
 .dvBaixo[open]>summary.cab2{border-bottom:1px solid var(--line)}
-</style><link rel="stylesheet" href="/static/account.css"></head><body class="auth-locked">
+</style><link rel="stylesheet" href="/static/account.css"><link rel="stylesheet" href="/static/onboarding.css"></head><body class="auth-locked">
+<section id="onb" hidden aria-label="Questionário de reinicialização"></section>
 <section id="auth-screen" aria-label="Acesso ao painel">
 <div class="auth-card"><div class="logoTx">Painel <span>da Vida</span></div>
 <h1 id="auth-title">Seu espaço para cuidar da vida.</h1>
@@ -801,6 +802,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 <div class="micOuvindo" id="micOuvindo"><i></i><em id="micTx">Ouvindo…</em></div>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.102.0/dist/umd/supabase.js"></script>
+<script src="/static/onboarding.js"></script>
 <script src="/static/account.js"></script>
 <script>
 const $=q=>document.querySelector(q);
@@ -830,6 +832,7 @@ const HABITOS_PADRAO=[
 
 const METAS_PADRAO=[];
 
+const rotinaAtual=()=>Array.isArray(E?.rotina)&&E.rotina.length?E.rotina:ROTINA;
 const ROTINA=[
   {h:"08:00",min:480, t:"Acordar",         d:"Água assim que acordar · agradecimento"},
   {h:"08:15",min:495, t:"Devocional",      d:"A Palavra antes do mundo",rend:1},
@@ -1023,6 +1026,19 @@ async function carregar(){
  const r=await PV.api("/api/estado"); const j=await r.json();
  PV.revision=j.revision; aplicarEstado(j.state); MODO="server"; pintar();
  if(j.revision===0){salvar();await flushSave();if(PV.hasPending())throw new Error("Não foi possível preparar sua conta. Tente entrar novamente.")}
+ // conta nova: o questionário nasce antes do painel e é ele quem preenche tudo
+ if(!E.perfil||!E.perfil.onboarding) await abrirQuestionario();
+}
+function abrirQuestionario(){
+ if(!window.ONB) return Promise.resolve();
+ return new Promise(resolve=>{
+  ONB.abrir(async montar=>{
+   E=normalizar(montar(E)); aplicarEstado(E);
+   salvar(); await flushSave();
+   if(PV.hasPending()) throw new Error("Não foi possível salvar suas respostas. Tente de novo.");
+   pintar(); resolve();
+  });
+ });
 }
 function salvar(){pendente=J(E);saveError=false;clearTimeout(salvarTimer);salvarTimer=setTimeout(flushSave,300)}
 async function flushSave(){
@@ -1240,7 +1256,7 @@ function streakDevocional(){
 const hhmm=m=>String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
 function blocoAtual(){
   const ag=new Date(),min=ag.getHours()*60+ag.getMinutes();
-  const R=ROTINA.map(r=>({...r,h:hhmm(r.min)}));
+  const R=rotinaAtual().map(r=>({...r,h:hhmm(r.min)}));
   if(min<480)return{atual:{h:"22:00",t:"Dormir",d:"Oração e apagar — 23h é o limite",min:1320},prox:R[0]};
   let atual=R[0],prox=null;
   for(let i=0;i<R.length;i++){if(min>=R[i].min){atual=R[i];prox=R[i+1]||null}}
@@ -1746,7 +1762,7 @@ function registrarHorario(campo,t){
 
 function rotBlocos(){
   const{atual}=blocoAtual();
-  const R=ROTINA.map(r=>({...r,h:hhmm(r.min)}));
+  const R=rotinaAtual().map(r=>({...r,h:hhmm(r.min)}));
   const h=hojeIso(),hor=(E.dias[h]||{}).horarios||{};
   const comHist=Object.keys(E.dias).filter(s2=>E.dias[s2].horarios&&Object.keys(E.dias[s2].horarios).length).sort().reverse().slice(0,14);
   return`

@@ -6,6 +6,11 @@
 .auth-card input{display:block;width:100%;box-sizing:border-box;margin-top:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--tx);padding:13px;font:inherit}
 .auth-card input:focus{outline:2px solid var(--dim);outline-offset:2px}.auth-card .bt{width:100%;justify-content:center;margin-top:12px;min-height:44px}
 .auth-links{display:flex;gap:20px;flex-wrap:wrap}.auth-links button,#account-logout,#account-export{border:0;background:none;color:var(--tx);font:inherit;font-size:12px;cursor:pointer;padding:8px 0;text-align:left}
-#account-export{display:block;color:var(--dim)}#auth-message{min-height:26px;font-size:13px}#auth-message.error{color:var(--err)}
+#account-export{display:block;color:var(--dim)}#auth-message{font-size:13px;line-height:1.5;margin:14px 0 0;transition:opacity .2s}
+#auth-message:empty{display:none}
+#auth-message:not(:empty){padding:11px 14px;border-radius:10px;border:1px solid var(--line);
+  background:var(--w06);color:var(--dim)}
+#auth-message.error:not(:empty){color:var(--err);border-color:color-mix(in srgb,var(--err) 34%,transparent);
+  background:color-mix(in srgb,var(--err) 9%,transparent)}
 #sync-message{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);max-width:640px;width:calc(100% - 40px);background:var(--card);color:var(--tx);border:1px solid var(--run);border-radius:12px;padding:16px;z-index:9999;font-size:13px;box-sizing:border-box}
 #sync-message button{margin-left:12px;cursor:pointer}button:disabled{opacity:.5;cursor:wait}
