@@ -1,0 +1,40 @@
+-- Execute once in the Supabase SQL Editor. No service-role key is used by the app.
+begin;
+create table if not exists public.panel_states (
+ user_id uuid primary key references auth.users(id) on delete cascade,
+ state jsonb not null default '{}'::jsonb check (jsonb_typeof(state)='object'),
+ revision bigint not null default 1 check (revision > 0),
+ updated_at timestamptz not null default now(),
+ constraint panel_state_size check (octet_length(state::text) <= 1000000)
+);
+alter table public.panel_states enable row level security;
+revoke all on public.panel_states from anon;
+grant select, insert, update on public.panel_states to authenticated;
+drop policy if exists own_panel_select on public.panel_states;
+create policy own_panel_select on public.panel_states for select to authenticated using ((select auth.uid())=user_id);
+drop policy if exists own_panel_insert on public.panel_states;
+create policy own_panel_insert on public.panel_states for insert to authenticated with check ((select auth.uid())=user_id);
+drop policy if exists own_panel_update on public.panel_states;
+create policy own_panel_update on public.panel_states for update to authenticated using ((select auth.uid())=user_id) with check ((select auth.uid())=user_id);
+create or replace function public.save_panel_state(p_state jsonb,p_revision bigint)
+returns jsonb language plpgsql security invoker set search_path=public as $$
+declare result_revision bigint;
+begin
+ if auth.uid() is null then raise insufficient_privilege; end if;
+ if jsonb_typeof(p_state) is distinct from 'object' or p_revision is null or p_revision < 0 then
+  raise exception 'Invalid state' using errcode='22023';
+ end if;
+ if p_revision=0 then
+  insert into public.panel_states(user_id,state,revision) values(auth.uid(),p_state,1)
+  on conflict (user_id) do nothing returning revision into result_revision;
+ else
+  update public.panel_states set state=p_state,revision=revision+1,updated_at=now()
+   where user_id=auth.uid() and revision=p_revision returning revision into result_revision;
+ end if;
+ if result_revision is null then raise exception 'State conflict' using errcode='PT409'; end if;
+ return jsonb_build_object('revision',result_revision);
+end;
+$$;
+revoke all on function public.save_panel_state(jsonb,bigint) from public,anon;
+grant execute on function public.save_panel_state(jsonb,bigint) to authenticated;
+commit;

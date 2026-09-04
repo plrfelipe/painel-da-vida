@@ -1,0 +1,109 @@
+'use strict';
+window.PV = (() => {
+ let client=null,user=null,mode='login',busy=false,opening=false;
+ let recovering=location.pathname==='/account/update-password';
+ const el=id=>document.getElementById(id);
+ const pv={revision:0,onReady:null,hasPending:()=>false,flush:async()=>{},exportState:()=>({})};
+ function feedback(text,error=false){el('auth-message').textContent=text;el('auth-message').classList.toggle('error',error)}
+ function showMode(next){
+  mode=next;
+  el('name-field').hidden=mode!=='signup';
+  el('auth-name').required=mode==='signup';
+  el('email-field').hidden=mode==='password';el('auth-email').required=mode!=='password';
+  el('password-field').hidden=mode==='reset';el('auth-password').required=mode!=='reset';
+  el('auth-password').autocomplete=mode==='login'?'current-password':'new-password';
+  el('auth-submit').textContent={login:'Entrar',signup:'Criar minha conta',reset:'Enviar link',password:'Salvar nova senha'}[mode];
+  el('auth-description').textContent={login:'Entre na sua conta para continuar.',signup:'Crie sua conta. Seus registros ficam no seu painel.',reset:'Enviaremos um link para você criar uma nova senha.',password:'Escolha uma nova senha com pelo menos oito caracteres.'}[mode];
+  el('auth-register').hidden=mode!=='login';el('auth-reset').hidden=mode!=='login';el('auth-back').hidden=mode==='login'||mode==='password';
+  feedback('');
+ }
+ function friendly(error){
+  const code=error?.code;
+  if(code==='invalid_credentials')return 'Confira seu e-mail e sua senha.';
+  if(code==='email_not_confirmed')return 'Confirme seu e-mail antes de entrar.';
+  if(code==='over_email_send_rate_limit'||code==='over_request_rate_limit')return 'Muitas tentativas. Aguarde alguns minutos e tente novamente.';
+  if(code==='user_already_exists')return 'Tente entrar ou recuperar sua senha.';
+  if(code==='weak_password')return 'Escolha uma senha mais forte, com pelo menos oito caracteres.';
+  return error?.status===503?'A publicação ainda está sendo configurada.':'Não foi possível concluir. Tente novamente em instantes.';
+ }
+ async function unlock(session){
+  if(opening)return;
+  if(!session){document.body.classList.add('auth-locked');el('auth-screen').hidden=false;return;}
+  if(user&&user.id!==session.user.id){location.replace('/');return;}
+  if(recovering){user=session.user;showMode('password');return;}
+  if(user?.id===session.user.id&&!document.body.classList.contains('auth-locked'))return;
+  opening=true;user=session.user;
+  try{
+   await pv.onReady(user);
+   el('auth-password').value='';
+   document.body.classList.remove('auth-locked');el('auth-screen').hidden=true;feedback('');
+  }catch(error){feedback(error.message||friendly(error),true)}
+  finally{opening=false}
+ }
+ pv.message=text=>{
+  const box=el('sync-message');box.hidden=!text;box.textContent=text;
+  if(text){const retry=document.createElement('button');retry.textContent='Tentar salvar';retry.onclick=()=>pv.flush();box.append(retry);
+   const exp=document.createElement('button');exp.textContent='Exportar';exp.onclick=exportData;box.append(exp)}
+ };
+ function exportData(){
+  const blob=new Blob([JSON.stringify(pv.exportState(),null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='meu-painel-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }
+ pv.api=async(path,options={})=>{
+  const {data,error}=await client.auth.getSession();
+  if(error||!data.session){const e=new Error('Sua sessão expirou. Exporte alterações pendentes e entre novamente.');e.status=401;throw e}
+  const headers=new Headers(options.headers||{});headers.set('Authorization','Bearer '+data.session.access_token);
+  if(options.body)headers.set('Content-Type','application/json');
+  const response=await fetch(path,{...options,headers,cache:'no-store',signal:AbortSignal.timeout(30000)});
+  if(!response.ok){const j=await response.json().catch(()=>({}));const e=new Error(j.erro||'Não foi possível concluir.');e.status=response.status;throw e}
+  return response;
+ };
+ pv.start=async()=>{
+  el('auth-register').onclick=()=>showMode('signup');el('auth-reset').onclick=()=>showMode('reset');el('auth-back').onclick=()=>showMode('login');
+  el('account-export').onclick=exportData;
+  el('auth-submit').disabled=true;
+  try{
+   const response=await fetch('/api/config',{cache:'no-store'});const config=await response.json();
+   if(!response.ok){feedback(config.erro||'Publicação em preparação.',true);return}
+   if(!window.supabase){feedback('Não foi possível carregar o acesso. Recarregue a página.',true);return}
+   client=window.supabase.createClient(config.url,config.key,{auth:{storage:sessionStorage,storageKey:'painel-web-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+   client.auth.onAuthStateChange((event,session)=>{
+    if(event==='PASSWORD_RECOVERY')recovering=true;
+    if(event==='SIGNED_OUT'&&user){if(pv.hasPending()){pv.message('Sua sessão terminou. Exporte as alterações pendentes antes de recarregar.');return}location.replace('/');return}
+    // Defer auth calls outside the SDK's auth-state lock.
+    setTimeout(()=>unlock(session),0);
+   });
+   el('auth-form').onsubmit=async event=>{
+    event.preventDefault();if(busy)return;busy=true;el('auth-submit').disabled=true;feedback('Aguarde…');
+    const email=el('auth-email').value.trim(),password=el('auth-password').value;
+    try{
+     if(mode==='login'){
+      const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;await unlock(data.session);
+     }else if(mode==='signup'){
+      const {data,error}=await client.auth.signUp({email,password,options:{data:{name:el('auth-name').value.trim()},emailRedirectTo:location.origin+'/'}});
+      if(error)throw error;
+      if(data.session)await unlock(data.session);else feedback('Confira seu e-mail para confirmar o cadastro.');
+     }else if(mode==='reset'){
+      const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/account/update-password'});if(error)throw error;
+      feedback('Se houver uma conta para esse e-mail, você receberá um link.');
+     }else{
+      const {error}=await client.auth.updateUser({password});if(error)throw error;recovering=false;location.replace('/');
+     }
+    }catch(error){feedback(friendly(error),true)}
+    finally{busy=false;el('auth-submit').disabled=false}
+   };
+   el('account-logout').onclick=async()=>{
+    await pv.flush();
+    if(pv.hasPending()){pv.message('Há alterações que ainda não foram salvas. Tente salvar ou exporte uma cópia antes de fechar a sessão.');return}
+    const {error}=await client.auth.signOut({scope:'local'});
+    if(error){pv.message('Não foi possível sair. Tente novamente.');return}
+    location.replace('/');
+   };
+   const {data,error}=await client.auth.getSession();if(error)throw error;
+   if(recovering&&!data.session)feedback('Abra o link de recuperação enviado para seu e-mail.',true);
+   else{feedback('');await unlock(data.session)}
+   el('auth-submit').disabled=false;
+  }catch(error){feedback('Não foi possível conectar. Recarregue a página para tentar novamente.',true)}
+ };
+ return pv;
+})();
