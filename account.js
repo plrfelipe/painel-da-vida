@@ -11,6 +11,7 @@ window.PV = (() => {
   el('auth-name').required=mode==='signup';
   el('email-field').hidden=mode==='password';el('auth-email').required=mode!=='password';
   el('password-field').hidden=mode==='reset';el('auth-password').required=mode!=='reset';
+  el('keep-field').hidden=!(mode==='login'||mode==='signup');
   el('auth-password').autocomplete=mode==='login'?'current-password':'new-password';
   el('auth-submit').textContent={login:'Entrar',signup:'Criar minha conta',reset:'Enviar link',password:'Salvar nova senha'}[mode];
   el('auth-description').textContent={login:'Entre na sua conta para continuar.',signup:'Crie sua conta. Seus registros ficam no seu painel.',reset:'Enviaremos um link para você criar uma nova senha.',password:'Escolha uma nova senha com pelo menos oito caracteres.'}[mode];
@@ -66,7 +67,15 @@ window.PV = (() => {
    const response=await fetch('/api/config',{cache:'no-store'});const config=await response.json();
    if(!response.ok){feedback(config.erro||'Publicação em preparação.',true);return}
    if(!window.supabase){feedback('Não foi possível carregar o acesso. Recarregue a página.',true);return}
-   client=window.supabase.createClient(config.url,config.key,{auth:{storage:sessionStorage,storageKey:'painel-web-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+   // sessionStorage morre ao fechar a aba; localStorage mantém conectado.
+   // A escolha da pessoa fica gravada e vale para as próximas visitas.
+   const guardaEscolha=()=>{try{return localStorage.getItem('painel-manter')!=='0'}catch(_){return false}};
+   const criaCliente=manter=>window.supabase.createClient(config.url,config.key,
+     {auth:{storage:manter?localStorage:sessionStorage,storageKey:'painel-web-auth',
+            persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+   const manterInicial=guardaEscolha();
+   const chk=el('auth-keep'); if(chk)chk.checked=manterInicial;
+   client=criaCliente(manterInicial);
    client.auth.onAuthStateChange((event,session)=>{
     if(event==='PASSWORD_RECOVERY')recovering=true;
     if(event==='SIGNED_OUT'&&user){if(pv.hasPending()){pv.message('Sua sessão terminou. Exporte as alterações pendentes antes de recarregar.');return}location.replace('/');return}
@@ -78,8 +87,17 @@ window.PV = (() => {
     const email=el('auth-email').value.trim(),password=el('auth-password').value;
     try{
      if(mode==='login'){
+      const manter=!chk||chk.checked;
+      try{localStorage.setItem('painel-manter',manter?'1':'0')}catch(_){}
+      if(manter!==guardaEscolha()||manter!==manterInicial){
+       // troca o cofre da sessão antes de entrar, para o login já nascer no lugar certo
+       try{localStorage.removeItem('painel-web-auth');sessionStorage.removeItem('painel-web-auth')}catch(_){}
+       client=criaCliente(manter);
+       client.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY')recovering=true;setTimeout(()=>unlock(s),0)});
+      }
       const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;await unlock(data.session);
      }else if(mode==='signup'){
+      try{localStorage.setItem('painel-manter',(!chk||chk.checked)?'1':'0')}catch(_){}
       const {data,error}=await client.auth.signUp({email,password,options:{data:{name:el('auth-name').value.trim()},emailRedirectTo:location.origin+'/'}});
       if(error)throw error;
       if(data.session)await unlock(data.session);else feedback('Confira seu e-mail para confirmar o cadastro.');
