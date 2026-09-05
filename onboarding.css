@@ -20,7 +20,6 @@
 @keyframes onbTransPulso{0%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1.65);box-shadow:0 0 0 7px rgba(63,185,80,.12)}100%{opacity:1;transform:scale(1);box-shadow:0 0 0 0 rgba(63,185,80,0)}}
 @keyframes onbTransPreenche{to{transform:scaleX(1)}}
 @keyframes onbTransFrase{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.onbTransicao,.onbTransicao *{animation-duration:.01ms!important;animation-delay:0ms!important}}
 .onbCaixa{width:100%;max-width:620px}
 .onbTopo{display:flex;align-items:center;gap:12px;margin-bottom:26px}
 .onbPasso{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:600;flex:none}

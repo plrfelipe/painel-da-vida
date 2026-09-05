@@ -112,9 +112,15 @@ h1{font-size:var(--fs-h1);font-weight:590;letter-spacing:.01em;color:var(--tx);m
 .sub{color:var(--dim);font-size:var(--fs-corpo);margin-bottom:30px}
 .cabecalho{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
 .cabecalho h1{margin-bottom:0}
-.tbar{display:flex;gap:10px;flex:none}
+.tbar{display:flex;gap:10px;flex:none;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 .tpill{border:1px solid var(--line);border-radius:var(--r-pill);padding:5px 13px;font-size:var(--fs-apoio);color:var(--tx);
   display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tpillAtualizar{width:30px;height:30px;padding:0;justify-content:center;background:transparent;cursor:pointer;font:inherit;transition:border-color .15s,color .15s,transform .15s}
+.tpillAtualizar:hover{border-color:var(--w32);color:var(--ok)}
+.tpillAtualizar:active{transform:scale(.94)}
+.tpillAtualizar svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tpillAtualizar.girando svg{animation:giraAtualizar .8s linear infinite}
+@keyframes giraAtualizar{to{transform:rotate(360deg)}}
 .tpill i{width:7px;height:7px;border-radius:50%;background:var(--dim);display:inline-block}
 .tpill i.on{background:#3fb950}
 .tpill i.pulsa{animation:pulsaVerde 1.6s ease-in-out infinite}
@@ -804,7 +810,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .toast .tok{color:var(--ok)}
 .toast .terr{color:var(--err)}
 @media (max-width:1000px){.duas{grid-template-columns:1fr}.hero .heroSub{max-width:100%}}
-@media (max-width:640px){main{padding:24px 18px}.cabecalho{flex-direction:column;align-items:flex-start;gap:12px}h1{font-size:28px}}
+@media (max-width:640px){main{padding:24px 18px}.cabecalho{flex-direction:column;align-items:flex-start;gap:12px}.cabecalho .tbar{justify-content:flex-start}h1{font-size:28px}}
 .dvAmb{padding:2px 10px;font-size:10.5px;line-height:18px;height:auto}
 .dvBaixo{min-height:55px;display:flex;flex-direction:column;justify-content:center}
 .dvBaixo[open]{justify-content:flex-start}
@@ -1088,7 +1094,7 @@ async function carregar(){
  PV.revision=j.revision; aplicarEstado(j.state); const atualizou=aplicarAtualizacoesGlobais();MODO="server"; pintar();
  if(j.revision===0||atualizou){salvar();await flushSave();if(PV.hasPending())throw new Error("Não foi possível preparar sua conta. Tente entrar novamente.")}
  // conta nova: o questionário nasce antes do painel e é ele quem preenche tudo
- if(!E.perfil||!E.perfil.onboarding){await window.ONB?.transicao?.();await abrirQuestionario()}
+ if(!E.perfil||!E.perfil.onboarding)await abrirQuestionario()
 }
 function abrirQuestionario(){
  if(!window.ONB) return Promise.resolve();
@@ -1809,7 +1815,8 @@ function pillsTopo(){
   return`<div class="tbar">
     <span class="tpill" title="${MODO==="server"?"Dados da sua conta":"Conectando à sua conta"}"><i class="${MODO==="server"?"on pulsa":""}"></i>${MODO==="server"?"Minha conta":"Conectando"}</span>
     <span class="tpill">${plano}</span>
-    <span class="tpill" data-vplano="1" style="cursor:pointer" title="Visão geral do seu progresso">${brasil}</span></div>`}
+    <span class="tpill" data-vplano="1" style="cursor:pointer" title="Visão geral do seu progresso">${brasil}</span>
+    <button class="tpill tpillAtualizar" type="button" data-recarregar="1" title="Atualizar painel" aria-label="Atualizar painel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button></div>`}
 
 const avisoLocal=()=>"";
 
@@ -3283,7 +3290,13 @@ document.addEventListener("pointerdown",ev=>{
 ["pointerup","pointercancel","pointerleave"].forEach(e=>document.addEventListener(e,soltarHabito));
 document.addEventListener("pointermove",ev=>{
   if(segBt&&!ev.target.closest(".hdot[data-hab]")&&!ev.target.closest(".hdot[data-prom]"))soltarHabito()});
-document.addEventListener("click",ev=>{
+document.addEventListener("click",async ev=>{
+  const recarregar=ev.target.closest("[data-recarregar]");
+  if(recarregar){
+    recarregar.disabled=true;recarregar.classList.add("girando");
+    await flushSave();
+    if(PV.hasPending()){recarregar.disabled=false;recarregar.classList.remove("girando");toast('<span class="terr">Ainda não consegui salvar tudo.</span> Tente atualizar novamente.');return}
+    location.reload();return}
   const a=ev.target.closest("nav a[data-v]");
   if(a){vista=a.dataset.v;ls.set("pvVista",vista);pintar();return}
   if(ev.target.closest("[data-editarperfil]")){

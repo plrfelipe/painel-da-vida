@@ -37,7 +37,7 @@ window.PV = (() => {
   if(user?.id===session.user.id&&!document.body.classList.contains('auth-locked'))return;
   opening=true;user=session.user;
   try{
-   await pv.onReady(user);
+   await Promise.all([pv.onReady(user),window.ONB?.transicao?.()||Promise.resolve()]);
    el('auth-password').value='';
    document.body.classList.remove('auth-locked','auth-checking');el('auth-screen').hidden=true;feedback('');
   }catch(error){feedback(error.message||friendly(error),true)}
