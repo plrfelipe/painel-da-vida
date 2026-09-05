@@ -1087,7 +1087,7 @@ async function carregar(){
  PV.revision=j.revision; aplicarEstado(j.state); const atualizou=aplicarAtualizacoesGlobais();MODO="server"; pintar();
  if(j.revision===0||atualizou){salvar();await flushSave();if(PV.hasPending())throw new Error("Não foi possível preparar sua conta. Tente entrar novamente.")}
  // conta nova: o questionário nasce antes do painel e é ele quem preenche tudo
- if(!E.perfil||!E.perfil.onboarding) await abrirQuestionario();
+ if(!E.perfil||!E.perfil.onboarding){await window.ONB?.transicao?.();await abrirQuestionario()}
 }
 function abrirQuestionario(){
  if(!window.ONB) return Promise.resolve();

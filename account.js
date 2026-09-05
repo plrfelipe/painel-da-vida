@@ -118,7 +118,7 @@ window.PV = (() => {
     setTimeout(()=>unlock(session),0);
    });
    el('auth-form').onsubmit=async event=>{
-    event.preventDefault();if(busy)return;busy=true;el('auth-submit').disabled=true;feedback('Aguarde…');
+    event.preventDefault();if(busy)return;window.ONB?.tocarClique?.();busy=true;el('auth-submit').disabled=true;feedback('Aguarde…');
     const email=el('auth-email').value.trim(),password=el('auth-password').value;
     try{
      if(mode==='login'){

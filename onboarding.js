@@ -9,6 +9,16 @@ window.ONB = (() => {
  somClique.preload = 'auto'; somClique.volume = .58;
  const tocarClique = () => { try{ somClique.currentTime = 0; somClique.play().catch(()=>{}); }catch(_){} };
 
+ function transicao(){
+  if(document.querySelector('.onbTransicao'))return Promise.resolve();
+  const ov=document.createElement('div');ov.className='onbTransicao';ov.setAttribute('aria-hidden','true');
+  ov.innerHTML=`<div class="onbTransCentro"><div class="onbTransMarca">Painel <span>da Vida</span><i></i></div>
+    <div class="onbTransLinha"><i></i></div><p>Preparando seu recomeço.</p></div>`;
+  document.body.appendChild(ov);
+  const reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return new Promise(resolve=>setTimeout(()=>{ov.remove();resolve()},reduz?350:1900));
+ }
+
  const HABITOS = [
   {id:'acordar', n:'Acordar cedo'},   {id:'devocional', n:'Devocional'},
   {id:'treino',  n:'Treino'},         {id:'trabalho',   n:'Trabalho'},
@@ -379,6 +389,6 @@ window.ONB = (() => {
  }
 
  /* aplicar(fn) recebe uma função que transforma o estado e o grava */
- return { abrir(aplicar){ terminar = aplicar; resp = {}; passo = 0;
+ return { tocarClique,transicao,abrir(aplicar){ terminar = aplicar; resp = {}; passo = 0;
    document.body.classList.add('onb-aberto'); raiz.hidden = false; pinta() } };
 })();
