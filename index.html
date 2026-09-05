@@ -316,8 +316,9 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .vazio span{font-size:var(--fs-apoio)}
 .duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-sec)}
 
-.heroConstel{position:absolute;right:34px;top:50%;transform:translateY(-50%);margin-top:14px;pointer-events:none}
-@media (min-width:1001px){.hero{padding-right:230px}}
+.heroConstel{position:absolute;right:24px;top:50%;width:min(430px,37vw);height:300px;transform:translateY(-50%);margin-top:8px;pointer-events:none}
+@media (min-width:1200px){.hero{padding-right:470px;min-height:330px}}
+@media (min-width:1001px) and (max-width:1199px){.hero{padding-right:360px;min-height:300px}.heroConstel{width:340px;height:260px;right:16px}}
 @media (max-width:1000px){.heroConstel{display:none}.hero{padding-right:34px}}
 .radarCx{display:flex;gap:26px;align-items:center;justify-content:space-between;padding:12px 30px 12px 18px;flex-wrap:wrap}
 .radarLeg{font-size:var(--fs-apoio);color:var(--dim);display:flex;gap:12px;margin-top:4px;justify-content:center}
@@ -1745,32 +1746,37 @@ const CITACOES=[
 const citacao=()=>CITACOES[Math.floor(Math.random()*CITACOES.length)];
 
 function constelacaoSVG(){
-  
-  const POS=[[100,26],[158,54],[180,112],[146,164],[86,172],[34,138],[20,72]];
-  const ORDEM=["acordar","treino","sol","devocional","trabalho","leitura","dormir"];
+  const W=430,H=300,cx=W/2,cy=H/2;
+  const ORDEM=["acordar","gratidao","sol","treino","trabalho","agua","leitura","devocional","dormir"];
   const h=habitosDe(hojeIso());
   const habs=[...E.habitos].sort((a,b)=>{
     const ia=ORDEM.indexOf(a.id),ib=ORDEM.indexOf(b.id);
-    return(ia<0?99:ia)-(ib<0?99:ib)}).slice(0,7);
-  const E7=habs.map((hb,i)=>({n:hb.n,x:POS[i][0],y:POS[i][1],on:!!h[hb.id]}));
-  const n=E7.length,falta1=E7.filter(x=>!x.on).length===1;let s="";
-  for(let i=0;i<n;i++){const a=E7[i],b=E7[(i+1)%n];
+    return(ia<0?99:ia)-(ib<0?99:ib)});
+  const n=habs.length,rx=n<=5?154:n<=8?174:182,ry=n<=5?105:n<=8?116:120;
+  const desvio=[1,.94,1.04,.97,1.03,.95,1.02,.96,1.05,.98];
+  const estrelas=habs.map((hb,i)=>{
+    const a=-Math.PI/2+(Math.PI*2*i/Math.max(1,n)),r=desvio[i%desvio.length];
+    return{n:hb.n,x:cx+Math.cos(a)*rx*r,y:cy+Math.sin(a)*ry*r,on:!!h[hb.id],a}});
+  const falta1=estrelas.filter(x=>!x.on).length===1;let s="";
+  if(n>1)for(let i=0;i<n;i++){const a=estrelas[i],b=estrelas[(i+1)%n];
     s+=a.on&&b.on
-      ?`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="var(--ok)" stroke-width="1" opacity=".55"/>`
+      ?`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="var(--ok)" stroke-width="1" opacity=".55"/>`
       :falta1
-      
-      ?`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="var(--ok)" stroke-width="1" opacity=".3" stroke-dasharray="2 4"/>`
-      :`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="var(--w08)" stroke-width="1" stroke-dasharray="2 4"/>`}
-  E7.forEach(e=>{
+      ?`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="var(--ok)" stroke-width="1" opacity=".3" stroke-dasharray="3 7"/>`
+      :`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="var(--w14)" stroke-width="1" opacity=".72" stroke-dasharray="3 7"/>`}
+  const fonte=n>12?7.2:n>9?8:9.5;
+  estrelas.forEach(e=>{
     s+=e.on
       ?`<circle cx="${e.x}" cy="${e.y}" r="9" fill="var(--ok)" opacity=".12"/><circle cx="${e.x}" cy="${e.y}" r="3.6" fill="var(--ok)"/>`
-      :`<circle cx="${e.x}" cy="${e.y}" r="3.2" fill="none" stroke="var(--w22)" stroke-width="1"/>`;
-    const acima=e.y<100;
-    s+=`<text x="${e.x}" y="${e.y+(acima?-13:17)}" text-anchor="middle" font-size="9.5" fill="${e.on?"var(--tx)":"var(--dim)"}" opacity="${e.on?.9:.6}">${esc(e.n)}</text>`});
-  const feitos=E7.filter(x=>x.on).length;
-  s+=`<text x="100" y="104" text-anchor="middle" font-size="22" font-weight="650" fill="var(--tx)" style="font-variant-numeric:tabular-nums">${feitos}<tspan font-size="11" fill="var(--dim)"> / ${n}</tspan></text>
-      <text x="100" y="119" text-anchor="middle" font-size="7.5" fill="var(--dim)" letter-spacing="1.2">HOJE</text>`;
-  return`<svg class="heroConstel" width="252" height="230" viewBox="-16 -6 238 214">${s}</svg>`}
+      :`<circle cx="${e.x}" cy="${e.y}" r="3.8" fill="var(--card)" stroke="var(--w32)" stroke-width="1.2"/>`;
+    const co=Math.cos(e.a),si=Math.sin(e.a),lateral=Math.abs(co)>.58;
+    const tx=e.x+(lateral?(co>0?13:-13):0),ty=e.y+(lateral?3:(si>0?19:-13));
+    const ancora=lateral?(co>0?"start":"end"):"middle";
+    s+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${ancora}" font-size="${fonte}" fill="${e.on?"var(--tx)":"var(--dim)"}" opacity="${e.on?.92:.72}">${esc(e.n)}</text>`});
+  const feitos=estrelas.filter(x=>x.on).length;
+  s+=`<text x="${cx}" y="${cy-2}" text-anchor="middle" font-size="28" font-weight="650" fill="var(--tx)" style="font-variant-numeric:tabular-nums">${feitos}<tspan font-size="12" fill="var(--dim)"> / ${n}</tspan></text>
+      <text x="${cx}" y="${cy+17}" text-anchor="middle" font-size="7.5" fill="var(--dim)" letter-spacing="1.4">HOJE</text>`;
+  return`<svg class="heroConstel" viewBox="-34 -24 ${W+68} ${H+48}" role="img" aria-label="${feitos} de ${n} hábitos concluídos hoje">${s}</svg>`}
 
 function radarSVG(){
   
