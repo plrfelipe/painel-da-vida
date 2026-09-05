@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+  <body style="margin:0;background:#171717;font-family:Arial,Helvetica,sans-serif;color:#eeeeee;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#171717;">
+      <tr>
+        <td align="center" style="padding:34px 14px;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:570px;background:#272727;border:1px solid #3b3b3b;">
+            <tr>
+              <td style="background:#0d0d0d;border-bottom:1px solid #3b3b3b;padding:28px 32px;">
+                <div style="font-size:24px;line-height:1;color:#f3f3f3;font-weight:700;letter-spacing:-0.5px;">
+                  Painel <span style="color:#9a9a9a;font-weight:400;">da Vida</span>
+                  <span style="display:inline-block;width:7px;height:7px;margin-left:8px;border-radius:99px;background:#3fb950;vertical-align:middle;"></span>
+                </div>
+                <div style="width:72px;height:2px;margin-top:19px;background:#3fb950;"></div>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:38px 34px 30px;">
+                <p style="margin:0 0 20px;font-size:16px;line-height:1.6;color:#f0f0f0;">Olá, {{ .Data.name }}.</p>
+                <p style="margin:0 0 28px;font-size:16px;line-height:1.55;color:#dedede;">Recebemos um pedido para criar uma nova senha para a sua conta.</p>
+                <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 28px;">
+                  <tr>
+                    <td style="border:1px solid #5b5b5b;background:#171717;">
+                      <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:15px 21px;color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;">Criar nova senha&nbsp; <span style="color:#3fb950;">›</span></a>
+                    </td>
+                  </tr>
+                </table>
+                <p style="margin:0 0 16px;font-size:14px;line-height:1.55;color:#a8a8a8;">Este link é pessoal e expira por segurança.</p>
+                <p style="margin:0;font-size:14px;line-height:1.55;color:#a8a8a8;">Se você não pediu a troca de senha, pode ignorar este e-mail.</p>
+                <div style="height:1px;background:#5a5a5a;margin:30px 0 22px;"></div>
+                <p style="margin:0;font-size:14px;line-height:1.55;color:#d6d6d6;">Até logo,<br><strong>Painel da Vida</strong></p>
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="padding:20px 24px 24px;font-size:12px;line-height:1.5;color:#858585;">
+                painel.odarkflow.online
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
