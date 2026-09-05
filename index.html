@@ -647,9 +647,15 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .mkGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 .mkCat{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 22px}
 .mkCat h3{font-size:var(--fs-mini);letter-spacing:.09em;text-transform:uppercase;color:var(--dim);font-weight:600;margin-bottom:12px}
-.mkItem{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:var(--fs-corpo);cursor:pointer;user-select:none}
-.mkItem input{width:14px;height:14px;accent-color:var(--tx);cursor:pointer}
-.mkItem.ok span{color:var(--dim);text-decoration:line-through}
+.mkItem{display:flex;align-items:center;gap:7px;padding:3px 0;font-size:var(--fs-corpo);user-select:none}
+.mkCheck{display:flex;align-items:center;gap:10px;min-width:0;flex:1;padding:2px 0;cursor:pointer}
+.mkCheck input{width:14px;height:14px;accent-color:var(--tx);cursor:pointer;flex:none}
+.mkCheck span{overflow:hidden;text-overflow:ellipsis}
+.mkItem.ok .mkCheck span{color:var(--dim);text-decoration:line-through}
+.mkEditar{border:none;background:none;color:var(--dim);font:10px "Plus Jakarta Sans",helvetica,sans-serif;cursor:pointer;padding:3px 0 3px 7px;opacity:0;pointer-events:none;transition:opacity .12s,color .12s}
+.mkItem:hover .mkEditar,.mkItem:focus-within .mkEditar{opacity:1;pointer-events:auto}
+.mkEditar:hover{color:var(--tx)}
+@media (hover:none){.mkEditar{opacity:.7;pointer-events:auto}}
 
 .fnStats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);
   border-radius:var(--r-card);overflow:hidden;margin-bottom:24px;background:var(--card)}
@@ -2304,6 +2310,33 @@ function abrirModalTreino(d){
   ov.addEventListener("keydown",e=>{if(e.key==="Enter")salvar_();if(e.key==="Escape")fechar()});
   document.body.appendChild(ov);ov.querySelector("#trNome").select()}
 
+function abrirModalMercado(ix=null){
+  const ed=ix!=null?E.mercado.itens[ix]:null;
+  if(ix!=null&&!ed)return;
+  document.querySelector(".pvModalOv")?.remove();
+  const categorias=[...new Set([...MERCADO_BASE.map(i=>i.cat),...E.mercado.itens.map(i=>i.cat),"Outros"].filter(Boolean))];
+  const ov=document.createElement("div");ov.className="pvModalOv";
+  ov.innerHTML=`<div class="pvModal"><div class="cab2">${ed?"Editar item":"Adicionar ao mercado"}<span class="nota">lista da semana</span></div>
+    <div class="pvModalCorpo campo" style="display:flex;flex-direction:column;gap:12px">
+      <div><label>Item</label><input id="mkNome" value="${ed?esc(ed.n):""}" placeholder="Ex.: Arroz"></div>
+      <div><label>Categoria</label><input id="mkCat" list="mkCategorias" value="${ed?esc(ed.cat||""):""}" placeholder="Ex.: Comidas">
+        <datalist id="mkCategorias">${categorias.map(c=>`<option value="${esc(c)}">`).join("")}</datalist></div>
+    </div>
+    <div class="pvModalBts">${ed?`<button class="bt ghost" data-mkremover style="margin-right:auto;color:var(--err);border-color:rgba(248,81,73,.35)">Remover</button>`:""}<button class="bt ghost" data-mcancela>Cancelar</button><button class="bt" data-msalva>Salvar</button></div></div>`;
+  const fechar=()=>ov.remove();
+  const salvar_=()=>{
+    const valor=ov.querySelector("#mkNome").value.trim(),cat=ov.querySelector("#mkCat").value.trim()||"Outros";if(!valor)return;
+    const n=valor[0].toUpperCase()+valor.slice(1);
+    if(ed)Object.assign(ed,{n,cat});else E.mercado.itens.push({n,cat,ok:false});
+    mercadoAberto=true;salvar();fechar();pintar();toast(`<span class="tok">✓</span> ${esc(n)} ${ed?"atualizado":"adicionado"}`)};
+  ov.addEventListener("click",e=>{
+    if(e.target===ov||e.target.closest("[data-mcancela]"))fechar();
+    else if(e.target.closest("[data-mkremover]")){
+      const nome=ed.n;E.mercado.itens.splice(ix,1);mercadoAberto=true;salvar();fechar();pintar();toast(`${esc(nome)} removido`)}
+    else if(e.target.closest("[data-msalva]"))salvar_()});
+  ov.addEventListener("keydown",e=>{if(e.key==="Enter")salvar_();if(e.key==="Escape")fechar()});
+  document.body.appendChild(ov);ov.querySelector("#mkNome").select()}
+
 
 const CORPO_ANT={
   CHEST:"51.8 41.6 51.0 55.1 58.0 58.0 67.8 55.5 70.6 47.3 62.0 41.6|29.8 46.5 31.4 55.5 40.8 58.0 48.2 55.1 47.8 42.0 37.6 42.0",
@@ -2787,7 +2820,7 @@ function vTreino(){
       <div style="margin-top:12px"><button class="bt ghost" data-mercadobase="1">Usar a lista básica</button></div></div>`}
     <div class="mkGrid" style="border-top:1px solid var(--line)">
       ${Object.entries(cats).map(([cat,ls])=>`<div class="mkCat"><h3>${esc(cat)}</h3>
-        ${ls.map(([ix,i])=>`<label class="mkItem${i.ok?" ok":""}"><input type="checkbox" data-mki="${ix}" ${i.ok?"checked":""}><span>${esc(i.n)}</span></label>`).join("")}
+        ${ls.map(([ix,i])=>`<div class="mkItem${i.ok?" ok":""}"><label class="mkCheck"><input type="checkbox" data-mki="${ix}" ${i.ok?"checked":""}><span>${esc(i.n)}</span></label><button class="mkEditar" data-mkedit="${ix}">editar</button></div>`).join("")}
       </div>`).join("")}
     </div>
   </details>`})()}
@@ -3376,14 +3409,11 @@ document.addEventListener("click",ev=>{
         toast(`<span class="tok">✓</span> Registro salvo`)}});
     return}
   if(ev.target.closest("[data-mkadd]")){
-    const n=(prompt("Item para o mercado?")||"").trim();
-    if(!n)return;
-    const cat=(prompt("Categoria? (Enter = Outros)")||"Outros").trim()||"Outros";
-    E.mercado.itens.push({n:n[0].toUpperCase()+n.slice(1),cat,ok:false});
-    salvar();pintar();return}
+    abrirModalMercado();return}
+  const mke=ev.target.closest("[data-mkedit]");
+  if(mke){abrirModalMercado(+mke.dataset.mkedit);return}
   if(ev.target.closest("[data-mklimpar]")){
-    if(!confirm("Desmarcar todos os itens? Nada é apagado — só recomeça a lista de compras."))return;
-    E.mercado.itens.forEach(i=>i.ok=false);salvar();pintar();return}
+    E.mercado.itens.forEach(i=>i.ok=false);salvar();pintar();toast("Lista pronta para uma nova semana");return}
   const kb=ev.target.closest("[data-kit]");
   if(kb){if(kb.dataset.kit==="porque")kitPorque=!kitPorque;else kitComo=!kitComo;pintar();return}
   const tg=ev.target.closest("[data-trgrupo]");
