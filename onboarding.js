@@ -116,9 +116,9 @@ window.ONB = (() => {
       </div>
       <div class="onbCampo" style="display:flex;gap:14px">
         <div style="flex:1"><label class="onbRot">Peso atual (kg) — opcional</label>
-          <input type="number" step="0.1" inputmode="decimal" data-campo="peso" value="${esc(resp.peso||'')}" placeholder="82"></div>
+          <div class="onbPesoChip"><input type="number" step="0.1" inputmode="decimal" data-campo="peso" value="${esc(resp.peso||'')}" placeholder="82"><span>kg</span></div></div>
         <div style="flex:1"><label class="onbRot">Meta de peso (kg) — opcional</label>
-          <input type="number" step="0.1" inputmode="decimal" data-campo="pesoMeta" value="${esc(resp.pesoMeta||'')}" placeholder="75"></div>
+          <div class="onbPesoChip"><input type="number" step="0.1" inputmode="decimal" data-campo="pesoMeta" value="${esc(resp.pesoMeta||'')}" placeholder="75"><span>kg</span></div></div>
       </div>
       <div class="onbCampo"><label class="onbRot">Dias de treino</label>
         <div class="onbEscolhas">${DIAS.map(([d,n])=>

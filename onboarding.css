@@ -23,6 +23,15 @@
   font:14px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;outline:none;resize:vertical}
 #onb textarea:focus,#onb input:focus{border-color:var(--w22)}
 #onb textarea{min-height:104px}
+.onbPesoChip{width:min(100%,142px);height:40px;display:flex;align-items:center;gap:5px;
+  border:1px solid var(--line);border-radius:99px;background:var(--card);padding:0 13px;
+  transition:border-color .15s,background .15s}
+.onbPesoChip:focus-within{border-color:var(--ok);background:rgba(63,185,80,.05)}
+#onb .onbPesoChip input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--tx);
+  padding:0;font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#onb .onbPesoChip input::-webkit-inner-spin-button,#onb .onbPesoChip input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#onb .onbPesoChip input[type=number]{appearance:textfield;-moz-appearance:textfield}
+.onbPesoChip span{font-size:11px;color:var(--dim);flex:none}
 .onbDica{font-size:11.5px;color:var(--dim);margin-top:7px;line-height:1.55}
 .onbEscolhas{display:flex;flex-wrap:wrap;gap:8px}
 .onbOp{border:1px solid var(--line);border-radius:99px;padding:7px 15px;font-size:12.5px;
