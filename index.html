@@ -2188,7 +2188,7 @@ function vMarcos(){
     <div style="border-top:1px solid var(--line)">
       ${[["devocional","Devocional","A Palavra, salmos e diário espiritual"],["nofap","NoFap","Contador de reboot e diário de transmutação"]].map(([id,n,d])=>
         `<label class="crow${modOn(id)?" feito":""}"><input type="checkbox" data-modulo="${id}" ${modOn(id)?"checked":""}><span>${n}<span class="cdet" style="display:block;font-weight:400">${d}</span></span></label>`).join("")}
-      <div style="padding:14px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="bt ghost" data-refazerq="1">Reiniciar questionário</button><span class="nota">exige digitar RESET</span></div>
+      <div style="padding:14px 18px"><button class="bt ghost" data-refazerq="1">Reiniciar questionário</button></div>
     </div>
   </details>`}
 
