@@ -102,10 +102,10 @@ def route(env):
     if method=='GET' and path.startswith('/static/capas/'):
         # capas dos livros iniciais: so nomes simples dentro de capas/, nada de subir diretorio
         nome=path[len('/static/capas/'):]
-        if not re.fullmatch(r'[a-z0-9-]{1,40}\.svg',nome): raise APIError(404,'Nao encontrado.')
+        if not re.fullmatch(r'[a-z0-9-]{1,40}\.(?:svg|jpe?g|png|webp)',nome): raise APIError(404,'Nao encontrado.')
         arquivo=ROOT/'capas'/nome
         if not arquivo.is_file(): raise APIError(404,'Nao encontrado.')
-        return 200,arquivo.read_bytes(),'image/svg+xml; charset=utf-8'
+        return 200,arquivo.read_bytes(),mimetypes.guess_type(str(arquivo))[0] or 'application/octet-stream'
     if path not in ('/api/estado','/api/falar','/api/biblia','/abrir'):
         raise APIError(404,'Não encontrado.')
     token,user=identity(env)

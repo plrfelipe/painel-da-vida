@@ -993,11 +993,11 @@ const MERCADO_BASE=[
  ["Detergente","Limpeza"],["Sabão em pó","Limpeza"],["Esponja","Limpeza"],["Papel toalha","Limpeza"],["Saco de lixo","Limpeza"]].map(([n,cat])=>({n,cat,ok:false}));
 
 const BIBLIOTECA_INICIAL=[
-  {id:"essenc",   t:"Essencialismo",                          a:"Greg McKeown",            pgs:272, cat:"Desenvolvimento", status:"lendo", capa:"/static/capas/essenc.svg"},
-  {id:"rapido",   t:"Rápido e Devagar",                       a:"Daniel Kahneman",         pgs:608, cat:"Desenvolvimento", status:"fila", capa:"/static/capas/rapido.svg"},
-  {id:"quebrando",t:"Quebrando o Hábito de Ser Você Mesmo",   a:"Joe Dispenza",            pgs:336, cat:"Desenvolvimento", status:"fila", capa:"/static/capas/quebrando.svg"},
-  {id:"vontade",  t:"A Força de Vontade Não Funciona",        a:"Benjamin Hardy",          pgs:256, cat:"Desenvolvimento", status:"fila", capa:"/static/capas/vontade.svg"},
-  {id:"humor",    t:"A Mente Vencendo o Humor",               a:"Greenberger & Padesky",   pgs:344, cat:"Desenvolvimento", status:"fila", capa:"/static/capas/humor.svg"}];
+  {id:"essenc",   t:"Essencialismo",                          a:"Greg McKeown",            pgs:272, cat:"Desenvolvimento", status:"lendo", capa:"/static/capas/essenc.jpg"},
+  {id:"rapido",   t:"Rápido e Devagar",                       a:"Daniel Kahneman",         pgs:608, cat:"Desenvolvimento", status:"fila", capa:"/static/capas/rapido.jpg"},
+  {id:"quebrando",t:"Quebrando o Hábito de Ser Você Mesmo",   a:"Joe Dispenza",            pgs:336, cat:"Desenvolvimento", status:"fila", capa:"/static/capas/quebrando.jpg"},
+  {id:"vontade",  t:"A Força de Vontade Não Funciona",        a:"Benjamin Hardy",          pgs:256, cat:"Desenvolvimento", status:"fila", capa:"/static/capas/vontade.jpg"},
+  {id:"humor",    t:"A Mente Vencendo o Humor",               a:"Greenberger & Padesky",   pgs:344, cat:"Desenvolvimento", status:"fila", capa:"/static/capas/humor.jpg"}];
 
 const DIA_MS=864e5;
 const zerar=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
@@ -1343,15 +1343,17 @@ function abrirModalLivro(id){
   ov.addEventListener("keydown",e=>{if(e.key==="Enter")salvar_();if(e.key==="Escape")fechar()});
   document.body.appendChild(ov);ov.querySelector("#lvT").focus()}
 
-/* so aceita imagem por http(s); qualquer outra coisa vira capa vazia */
+/* so aceita imagem por http(s) ou uma capa que vem com o painel */
 function urlCapa(v){const u=String(v||"").trim();
-  if(/^\/static\/capas\/[a-z0-9-]{1,40}\.svg$/.test(u))return u;   // capa que vem com o painel
+  if(/^\/static\/capas\/[a-z0-9-]{1,40}\.(?:svg|jpe?g|png|webp)$/.test(u))return u;
   return /^https?:\/\/[^\s"'<>]+$/i.test(u)?u:""}
 function capaLivro(b){
-  const personalizada=urlCapa(b.capa);if(personalizada)return personalizada;
   const titulo=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
   const base=BIBLIOTECA_INICIAL.find(x=>x.id===b.id||titulo(x.t)===titulo(b.t));
-  return base?urlCapa(base.capa):""}
+  const personalizada=urlCapa(b.capa);
+  /* Atualiza automaticamente as antigas capas internas; links escolhidos pela pessoa continuam valendo. */
+  if(personalizada&&!personalizada.startsWith("/static/capas/"))return personalizada;
+  return base?urlCapa(base.capa):personalizada}
 
 /* id curto e único a partir do título — é a chave das páginas lidas */
 /* itens editáveis (hábitos/promessas) precisam de id estável a partir do nome */
