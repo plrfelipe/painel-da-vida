@@ -1347,6 +1347,11 @@ function abrirModalLivro(id){
 function urlCapa(v){const u=String(v||"").trim();
   if(/^\/static\/capas\/[a-z0-9-]{1,40}\.svg$/.test(u))return u;   // capa que vem com o painel
   return /^https?:\/\/[^\s"'<>]+$/i.test(u)?u:""}
+function capaLivro(b){
+  const personalizada=urlCapa(b.capa);if(personalizada)return personalizada;
+  const titulo=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const base=BIBLIOTECA_INICIAL.find(x=>x.id===b.id||titulo(x.t)===titulo(b.t));
+  return base?urlCapa(base.capa):""}
 
 /* id curto e único a partir do título — é a chave das páginas lidas */
 /* itens editáveis (hábitos/promessas) precisam de id estável a partir do nome */
@@ -2140,7 +2145,7 @@ function vEstudo(){
     ${lista.length?lista.map(b=>{
       const p=Math.min(pg[b.id]||0,b.pgs),pct=b.pgs?Math.round(p/b.pgs*100):0;
       return`<div class="bCard" draggable="true" data-arrasta="${b.id}">
-        <div class="bCapa"><span class="bPgs">${b.pgs}p</span>${urlCapa(b.capa)?`<img src="${urlCapa(b.capa)}" alt="${esc(b.t)}" loading="lazy">`
+        <div class="bCapa"><span class="bPgs">${b.pgs}p</span>${capaLivro(b)?`<img src="${capaLivro(b)}" alt="${esc(b.t)}" loading="lazy">`
           :`<span class="semCapa">${esc(b.t)}</span>`}</div>
         <div class="bInfo">
           <span class="bt2">${esc(b.t)}</span>
