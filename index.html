@@ -1094,13 +1094,21 @@ function normalizar(e){e=e&&typeof e==="object"?e:{};
 function aplicarAtualizacoesGlobais(){
   E.sistema=E.sistema&&typeof E.sistema==="object"?E.sistema:{};
   E.sistema.atualizacoes=E.sistema.atualizacoes&&typeof E.sistema.atualizacoes==="object"?E.sistema.atualizacoes:{};
-  if((+E.sistema.atualizacoes.bibliotecaPadrao||0)>=1)return false;
-  const titulo=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
-  for(const livro of BIBLIOTECA_INICIAL){
-    if(!E.biblioteca.some(atual=>atual.id===livro.id||titulo(atual.t)===titulo(livro.t)))E.biblioteca.push({...livro});
+  let mudou=false;
+  if((+E.sistema.atualizacoes.bibliotecaPadrao||0)<1){
+    const titulo=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+    for(const livro of BIBLIOTECA_INICIAL){
+      if(!E.biblioteca.some(atual=>atual.id===livro.id||titulo(atual.t)===titulo(livro.t)))E.biblioteca.push({...livro});
+    }
+    E.sistema.atualizacoes.bibliotecaPadrao=1;
+    mudou=true;
   }
-  E.sistema.atualizacoes.bibliotecaPadrao=1;
-  return true}
+  if((+E.sistema.atualizacoes.promessasPadrao||0)<1){
+    E.promessas=E.promessas.filter(p=>p.id!=="cochilo");
+    E.sistema.atualizacoes.promessasPadrao=1;
+    mudou=true;
+  }
+  return mudou}
 const mesIso=d=>iso(d).slice(0,7);
 const NOME_MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 let E=normalizar({}),MODO="cloud",ultimoTexto="",USUARIO_NOME="",USUARIO_EMAIL="";

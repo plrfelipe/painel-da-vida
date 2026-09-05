@@ -275,7 +275,7 @@ def interpretar(frase, e, hoje):
             aval[mes][did] = int(v) if v == int(v) else v
             acoes.append(('ok', f'{NOMES[did]} — {aval[mes][did]}'))
         return (acoes, s, True)
-    PROM_KW = {'cafeina': 'cafein|\\bcafe\\b', 'cochilo': 'cochil|soneca|dormi de tarde|dormi a tarde', 'celular': 'celular|telefone|tela de manha', 'sistema': 'trabalho de sistema|sistema (?:so )?(?:depois|apos)|mexi no painel|automacao'}
+    PROM_KW = {'cafeina': 'cafein|\\bcafe\\b', 'celular': 'celular|telefone|tela de manha', 'sistema': 'trabalho de sistema|sistema (?:so )?(?:depois|apos)|mexi no painel|automacao'}
     for hid, pat in HAB_KW.items():
         m = re.search(pat, f)
         if not m:

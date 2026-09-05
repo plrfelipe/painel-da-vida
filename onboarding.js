@@ -27,12 +27,16 @@ window.ONB = (() => {
 
  const PROMESSAS = [
   {id:'cafeina', n:'Sem cafeína depois das 16h'},
-  {id:'cochilo', n:'Cochilo de no máximo 20 min'},
   {id:'celular', n:'Sem celular nos 30 min ao acordar'},
   {id:'sistema', n:'Entregar antes de construir'},
   {id:'telaJantar', n:'Jantar sem tela'},
   {id:'redes',   n:'Sem rede social antes do primeiro bloco'},
-  {id:'esteira', n:'Cardio no dia', auto:'esteira'}];
+  {id:'esteira', n:'Cardio no dia', auto:'esteira'},
+  {id:'planejarDia', n:'Planejar o dia'},
+  {id:'tarefaPrincipal', n:'Cumprir a tarefa principal'},
+  {id:'aguaAcordar', n:'Beber água ao acordar'},
+  {id:'prepararAmanha', n:'Preparar o dia seguinte'},
+  {id:'semTelaDormir', n:'30 min sem tela antes de dormir'}];
  /* NoFap não entra aqui: quem decide é a tela "O que entra no seu painel".
     Ligando a área, a promessa é criada junto — sem pedir a mesma coisa duas vezes. */
  const PROMESSA_NOFAP={id:'nofap', n:'NoFap', auto:'nofap'};
