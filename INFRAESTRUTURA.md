@@ -26,6 +26,9 @@ Variáveis: `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` (só chave pública; nun
 Tabela `panel_states` (uma linha por usuário) com RLS ativo, `anon` revogado e a função
 `save_panel_state` controlando conflito por revisão. O `schema.sql` recria tudo.
 Verificado: nem com a chave pública em mãos alguém lê dados de outra conta.
+Buckets privados de storage, um por finalidade, sempre com a pasta `<id-da-conta>/`
+como fronteira: `reading-pdfs` (PDFs da Leitura) e `profile-avatars` (foto de perfil,
+5 MB, JPG/PNG/WebP). Leitura só por URL assinada. O `schema.sql` recria os dois.
 
 **Resend** — envio de e-mail. Domínio `contas.odarkflow.online` **verificado**,
 região Tokyo. Ligado ao Supabase por SMTP: `smtp.resend.com:465`,
