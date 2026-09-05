@@ -16,7 +16,7 @@ window.ONB = (() => {
     <div class="onbTransLinha"><i></i></div><p>Preparando seu recomeço.</p></div>`;
   document.body.appendChild(ov);
   const reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  return new Promise(resolve=>setTimeout(()=>{ov.remove();resolve()},reduz?350:1900));
+  return new Promise(resolve=>setTimeout(()=>{ov.remove();resolve()},reduz?350:5050));
  }
 
  const HABITOS = [
