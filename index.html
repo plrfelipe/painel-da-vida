@@ -1110,23 +1110,24 @@ function refazerQuestionario(){
   const ov=document.createElement("div");ov.className="pvModalOv";
   ov.innerHTML=`<div class="pvModal"><div class="cab2">Reiniciar questionário<span class="nota">trava de segurança</span></div>
     <div class="pvModalCorpo campo">
-      <p style="font-size:var(--fs-corpo);line-height:1.55;margin-bottom:14px">Você voltará à primeira tela. Rotina, hábitos, promessas, metas, direção e ficha de treino serão configurados novamente.</p>
-      <p style="font-size:var(--fs-apoio);line-height:1.5;color:var(--dim);margin-bottom:14px">Seu novo ciclo começará do zero. Os registros anteriores continuarão disponíveis apenas no histórico.</p>
-      <label>Digite <b style="color:var(--tx)">RESET</b> para continuar</label><input id="resetPalavra" autocomplete="off" autocapitalize="characters" placeholder="RESET">
+      <p style="font-size:var(--fs-corpo);line-height:1.55;margin-bottom:14px">Você voltará à primeira tela. Todos os dados e progressos deste painel serão apagados para começar do zero.</p>
+      <p style="font-size:var(--fs-apoio);line-height:1.5;color:var(--dim);margin-bottom:14px">Isso inclui hábitos marcados, metas, rotina, treinos, livros adicionados, finanças, devocional, desafios e pesagens. Esta ação não pode ser desfeita.</p>
+      <label>Digite <b style="color:var(--tx)">RESET</b> para apagar tudo e continuar</label><input id="resetPalavra" autocomplete="off" autocapitalize="characters" placeholder="RESET">
       <div id="resetErro" style="font-size:11px;color:var(--err);margin-top:7px"></div>
     </div>
-    <div class="pvModalBts"><button class="bt ghost" data-mcancela>Cancelar</button><button class="bt" data-resetconfirmar disabled>Reiniciar</button></div></div>`;
+    <div class="pvModalBts"><button class="bt ghost" data-mcancela>Cancelar</button><button class="bt" data-resetconfirmar disabled>Apagar e reiniciar</button></div></div>`;
   const fechar=()=>ov.remove(),inp=ov.querySelector("#resetPalavra"),bt=ov.querySelector("[data-resetconfirmar]");
   inp.addEventListener("input",()=>{bt.disabled=inp.value.trim().toUpperCase()!=="RESET"});
   const confirmar=async()=>{
     if(inp.value.trim().toUpperCase()!=="RESET")return;
-    bt.disabled=true;bt.textContent="Reiniciando…";
-    E.perfil=E.perfil&&typeof E.perfil==="object"?E.perfil:{};
-    for(const k of ["onboarding","acordar","dormir","treinoDias","distracao","mapa","modulos"])delete E.perfil[k];
-    E.direcao={anti:"",visao:""};E.metas=[];E.habitos=[];E.promessas=[];
-    delete E.rotina;delete E.treinos;if(E.corpo)delete E.corpo.meta;
+    bt.disabled=true;bt.textContent="Apagando…";
+    const pdfs=[...new Set((E.biblioteca||[]).map(b=>b.pdf).filter(p=>p&&!String(p).startsWith("builtin:")))];
+    const sistema=E.sistema&&typeof E.sistema==="object"?JSON.parse(J(E.sistema)):{};
+    E=normalizar({sistema,perfil:{},biblioteca:BIBLIOTECA_INICIAL.map(b=>({...b})),mercado:{itens:MERCADO_BASE.map(i=>({...i}))}});
+    aplicarEstado(E);
     salvar();await flushSave();
-    if(PV.hasPending()){ov.querySelector("#resetErro").textContent="Não foi possível salvar o reinício. Tente novamente.";bt.disabled=false;bt.textContent="Reiniciar";return}
+    if(PV.hasPending()){ov.querySelector("#resetErro").textContent="Não foi possível apagar os dados. Tente novamente.";bt.disabled=false;bt.textContent="Apagar e reiniciar";return}
+    await Promise.allSettled(pdfs.map(p=>PV.deletePdf(p)));
     vista="dash";ls.set("pvVista",vista);fechar();await abrirQuestionario()
   };
   ov.addEventListener("click",e=>{if(e.target===ov||e.target.closest("[data-mcancela]"))fechar();else if(e.target.closest("[data-resetconfirmar]"))confirmar()});
