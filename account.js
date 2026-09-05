@@ -71,6 +71,11 @@ window.PV = (() => {
   return path;
  };
  pv.pdfUrl=async path=>{
+  const builtin=String(path||'').match(/^builtin:([a-z0-9-]{1,40})$/);
+  if(builtin){
+   const response=await pv.api('/api/livros/'+builtin[1]+'.pdf');
+   return URL.createObjectURL(await response.blob());
+  }
   if(!client||!user||!String(path||'').startsWith(user.id+'/'))throw new Error('PDF inválido.');
   const {data,error}=await client.storage.from('reading-pdfs').createSignedUrl(path,3600);
   if(error||!data?.signedUrl)throw new Error('Não foi possível abrir o PDF.');

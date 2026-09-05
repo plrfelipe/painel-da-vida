@@ -19,7 +19,7 @@ Os registros, saldos, avaliações e resultados de exames pessoais foram removid
 
 A área Saúde mantém a disposição original dos cartões, com o registro de refeições e uma seção vazia para exames. Resultados pessoais de exames não estão no pacote. O modelo inicial de rotina, treino e jejum ainda contém os parâmetros do painel de origem; sua personalização por usuário continua pendente para um produto geral.
 
-PDFs, capas, áudios e a integração com o Handy no Mac não estão no pacote. Os botões de áudios locais e de abrir PDFs locais foram retirados desta cópia. NVI não está configurada; a leitura bíblica tenta a alternativa pública Almeida. Não há sincronização automática por consulta periódica: outra tela recebe os dados ao recarregar; se tentar salvar uma versão antiga, verá um conflito e poderá exportar suas alterações.
+Os cinco livros iniciais incluem capa e PDF, acessível somente depois de entrar na conta. PDFs adicionados pela pessoa ficam privados no Supabase Storage. A integração com o Handy no Mac não está no pacote. NVI não está configurada; a leitura bíblica tenta a alternativa pública Almeida. Não há sincronização automática por consulta periódica: outra tela recebe os dados ao recarregar; se tentar salvar uma versão antiga, verá um conflito e poderá exportar suas alterações.
 
 Não existe modo offline nesta versão. A sessão fica no armazenamento da aba; fechar a aba pode exigir novo login. O aplicativo não guarda o estado pessoal no cache local.
 

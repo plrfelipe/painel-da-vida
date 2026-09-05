@@ -13,8 +13,16 @@ class AppTests(unittest.TestCase):
   result=b''.join(app.application(env,lambda s,h:status.append(int(s.split()[0]))))
   return status[0],json.loads(result)
  def test_no_anonymous_personal_endpoints(self):
-  for path in ('/api/estado','/api/falar','/abrir','/api/biblia'):
+  for path in ('/api/estado','/api/falar','/abrir','/api/biblia','/api/livros/essenc.pdf'):
    self.assertEqual(self.call(path)[0],401)
+ def test_default_book_requires_verified_identity(self):
+  with patch('app.supa',return_value={'id':A}):
+   status=[]
+   env={'PATH_INFO':'/api/livros/essenc.pdf','REQUEST_METHOD':'GET','CONTENT_LENGTH':'0','wsgi.input':io.BytesIO(),
+        'HTTP_AUTHORIZATION':'Bearer a'}
+   body=b''.join(app.application(env,lambda s,h:status.append((int(s.split()[0]),dict(h)))))
+   self.assertEqual(status[0][0],200);self.assertEqual(status[0][1]['Content-Type'],'application/pdf')
+   self.assertTrue(body.startswith(b'%PDF-'))
  def test_private_files_not_served(self):
   for path in ('/dados.json','/schema.sql','/.env','/server.py','/../app.py'):
    self.assertEqual(self.call(path)[0],404)

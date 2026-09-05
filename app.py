@@ -11,6 +11,7 @@ from voice import interpretar
 
 ROOT = Path(__file__).resolve().parent
 MAX_BODY = 1_000_000
+LIVROS_PADRAO={'essenc','rapido','quebrando','vontade','humor'}
 
 class APIError(Exception):
     def __init__(self, status, message):
@@ -106,9 +107,17 @@ def route(env):
         arquivo=ROOT/'capas'/nome
         if not arquivo.is_file(): raise APIError(404,'Nao encontrado.')
         return 200,arquivo.read_bytes(),mimetypes.guess_type(str(arquivo))[0] or 'application/octet-stream'
-    if path not in ('/api/estado','/api/falar','/api/biblia','/abrir'):
+    livro=re.fullmatch(r'/api/livros/([a-z0-9-]{1,40})\.pdf',path)
+    if path not in ('/api/estado','/api/falar','/api/biblia','/abrir') and not livro:
         raise APIError(404,'Não encontrado.')
     token,user=identity(env)
+    if livro:
+        if method!='GET': raise APIError(405,'Método não permitido.')
+        livro_id=livro.group(1)
+        if livro_id not in LIVROS_PADRAO: raise APIError(404,'Livro não encontrado.')
+        arquivo=ROOT/'livros'/f'{livro_id}.pdf'
+        if not arquivo.is_file(): raise APIError(404,'Livro não encontrado.')
+        return 200,arquivo.read_bytes(),'application/pdf'
     if path=='/api/estado':
         if method=='GET': return 200,read_state(token,user)
         if method=='POST':
