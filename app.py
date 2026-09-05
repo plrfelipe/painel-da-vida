@@ -97,7 +97,7 @@ def route(env):
     if method=='GET' and path in ('/static/account.js','/static/account.css','/static/onboarding.js','/static/onboarding.css','/static/editar.js','/static/editar.css'):
         file=ROOT/Path(path).name
         return 200,file.read_bytes(),mimetypes.guess_type(str(file))[0]+'; charset=utf-8'
-    if method=='GET' and path in ('/static/mantra.mp3','/static/mantra-grana.mp3'):
+    if method=='GET' and path in ('/static/mantra.mp3','/static/mantra-grana.mp3','/static/click.mp3'):
         # audio binario: sem charset
         return 200,(ROOT/Path(path).name).read_bytes(),'audio/mpeg'
     if method=='GET' and path.startswith('/static/capas/'):

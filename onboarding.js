@@ -5,6 +5,9 @@
 window.ONB = (() => {
  const raiz = document.getElementById('onb');
  let passo = 0, resp = {}, terminar = null;
+ const somClique = new Audio('/static/click.mp3');
+ somClique.preload = 'auto'; somClique.volume = .58;
+ const tocarClique = () => { try{ somClique.currentTime = 0; somClique.play().catch(()=>{}); }catch(_){} };
 
  const HABITOS = [
   {id:'acordar', n:'Acordar cedo'},   {id:'devocional', n:'Devocional'},
@@ -408,8 +411,8 @@ window.ONB = (() => {
     </div></div>`;
   requestAnimationFrame(()=>{ const b=raiz.querySelector('.onbBarra i'); if(b) b.style.width=pct+'%' });
   if(t.liga) t.liga();
-  const vai = () => { coletar(); avanca(1) };
-  raiz.querySelector('#onbBt').onclick = t.final ? concluir : vai;
+  const vai = () => { tocarClique(); coletar(); avanca(1) };
+  raiz.querySelector('#onbBt').onclick = t.final ? () => { tocarClique(); concluir() } : vai;
   const v = raiz.querySelector('#onbVoltar'); if(v) v.onclick = () => { coletar(); avanca(-1) };
   const p = raiz.querySelector('#onbPular'); if(p) p.onclick = () => avanca(1);
   const foco = raiz.querySelector('textarea,input[type=text]'); if(foco) foco.focus();
