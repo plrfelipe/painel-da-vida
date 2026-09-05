@@ -115,6 +115,7 @@ body.min .rodape{justify-content:center;gap:0;padding:14px 0}.contaInfo p{font-s
 body.min .contaMenu:not([hidden]){display:flex;left:64px}
 .privProtecao{display:flex;gap:14px;padding:18px}.privProtecao>svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--ok);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.privProtecao b{display:block;font-size:var(--fs-h3);font-weight:600;margin-bottom:5px}.privProtecao p{max-width:680px;color:var(--dim);font-size:var(--fs-corpo);line-height:1.65}.privSelos{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.privSelos span{border:1px solid var(--line);border-radius:var(--r-pill);padding:4px 10px;color:var(--dim);font-size:var(--fs-apoio)}
 .privLinha{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line)}.privLinha>div{min-width:0;flex:1}.privLinha b{display:block;font-size:var(--fs-corpo);font-weight:600}.privLinha span{display:block;color:var(--dim);font-size:var(--fs-apoio);margin-top:2px;overflow:hidden;text-overflow:ellipsis}.privLinha .bt{flex:none}.privLinha.perigo .bt{color:var(--err);border-color:color-mix(in srgb,var(--err) 35%,transparent)}
+.av.comFoto,.configAvatar.comFoto{background-position:center;background-size:cover;background-repeat:no-repeat;color:transparent}.configFotoInfo{display:flex;align-items:center;gap:12px}.configFotoInfo .configAvatar{width:46px;height:46px;border-radius:50%;background-color:var(--w1);display:flex;align-items:center;justify-content:center;flex:none;font-size:var(--fs-h3);font-weight:600}.configFotoAcoes{display:flex;flex:none!important;gap:7px;justify-content:flex-end}.configFotoAcoes .bt{white-space:nowrap}@media(max-width:640px){.configFotoLinha{align-items:flex-start;flex-direction:column}.configFotoAcoes{justify-content:flex-start;width:100%}}
 
 main{margin-left:var(--w);transition:margin-left .18s ease;flex:1;min-width:0;padding:30px 33px;max-width:1200px}
 h1{font-size:var(--fs-h1);font-weight:590;letter-spacing:.01em;color:var(--tx);margin-bottom:21px}
@@ -1111,7 +1112,7 @@ function aplicarAtualizacoesGlobais(){
   return mudou}
 const mesIso=d=>iso(d).slice(0,7);
 const NOME_MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-let E=normalizar({}),MODO="cloud",ultimoTexto="",USUARIO_NOME="",USUARIO_EMAIL="";
+let E=normalizar({}),MODO="cloud",ultimoTexto="",USUARIO_NOME="",USUARIO_EMAIL="",USUARIO_AVATAR="";
 let salvarTimer=null,salvando=false,pendente=null,saveError=false;
 function aplicarEstado(e){
  E=normalizar(e); ultimoTexto=J(E);
@@ -1210,6 +1211,7 @@ PV.onReady=async user=>{
  document.querySelector("#account-menu-name").textContent=nome;
  document.querySelector("#account-menu-initial").textContent=nome.slice(0,1).toUpperCase();
  document.querySelector("#account-email").textContent=user.email||"";
+ USUARIO_AVATAR=await PV.avatarUrl();
  await carregar();
 };
 
@@ -2259,6 +2261,7 @@ function vConfiguracoes(){return`
   <div class="sub">Personalize sua conta e as áreas que aparecem no painel.</div>
   <div class="secao">
     <div class="cab2">Conta<span class="nota">informações do perfil</span></div>
+    <div class="privLinha configFotoLinha"><div class="configFotoInfo"><div class="configAvatar" id="config-avatar">${esc((USUARIO_NOME||"P").slice(0,1).toUpperCase())}</div><div><b>Foto de perfil</b><span>JPG, PNG ou WebP · máximo de 5 MB</span></div></div><div class="configFotoAcoes"><input type="file" accept="image/jpeg,image/png,image/webp" data-fotoinput hidden><button class="bt ghost" data-escolherfoto="1">${USUARIO_AVATAR?"Trocar foto":"Escolher foto"}</button>${USUARIO_AVATAR?'<button class="bt ghost" data-removerfoto="1">Remover</button>':""}</div></div>
     <div class="privLinha"><div><b>Nome</b><span>${esc(USUARIO_NOME||"Minha conta")}</span></div><button class="bt ghost" data-editarperfil="1">Editar</button></div>
     <div class="privLinha"><div><b>E-mail</b><span>${esc(USUARIO_EMAIL||"—")}</span></div></div>
   </div>
@@ -3327,6 +3330,12 @@ function pintarNav(){
 function pintar(){
  if((vista==="devo"&&!modOn("devocional"))||(vista==="nofap"&&!modOn("nofap")))vista="dash";
  pintarNav();$("#main").innerHTML=V[vista]();
+ atualizarAvatares();
+}
+function atualizarAvatares(){
+ const inicial=(USUARIO_NOME||"P").slice(0,1).toUpperCase();
+ ["account-initial","account-menu-initial","config-avatar"].forEach(id=>{const el=document.getElementById(id);if(!el)return;
+   el.textContent=USUARIO_AVATAR?"":inicial;el.style.backgroundImage=USUARIO_AVATAR?`url("${USUARIO_AVATAR.replace(/"/g,"%22")}")`:"";el.classList.toggle("comFoto",!!USUARIO_AVATAR)});
 }
 
 
@@ -3399,6 +3408,11 @@ document.addEventListener("click",async ev=>{
         document.querySelector("#account-initial").textContent=nome.slice(0,1).toUpperCase();
         document.querySelector("#account-menu-name").textContent=nome;document.querySelector("#account-menu-initial").textContent=nome.slice(0,1).toUpperCase();pintar();toast('<span class="tok">✓</span> Nome atualizado')
       }).catch(error=>toast(`<span class="terr">${esc(error.message||"Não foi possível atualizar seu nome.")}</span>`))});return}
+  if(ev.target.closest("[data-escolherfoto]")){document.querySelector("[data-fotoinput]")?.click();return}
+  const removerFoto=ev.target.closest("[data-removerfoto]");
+  if(removerFoto){removerFoto.disabled=true;
+    try{await PV.deleteAvatar();USUARIO_AVATAR="";pintar();toast('<span class="tok">✓</span> Foto removida')}
+    catch(error){removerFoto.disabled=false;toast(`<span class="terr">${esc(error.message||"Não foi possível remover a foto.")}</span>`)}return}
   const db=ev.target.closest("[data-dir]");
   if(db){editDir=db.dataset.dir;pintar();
     const ta=document.getElementById("in"+editDir);if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}return}
@@ -3745,8 +3759,11 @@ document.addEventListener("mouseover",ev=>{
   else if(tr.left<wr.left+6)tip.style.left=`calc(${d.dataset.l}% + ${Math.round(wr.left+6-tr.left)}px)`});
 document.addEventListener("mouseout",ev=>{
   if(ev.target.closest?.(".gDot"))document.querySelectorAll(".gTip").forEach(t=>t.classList.remove("on"))});
-document.addEventListener("change",ev=>{
+document.addEventListener("change",async ev=>{
   const t=ev.target;
+  if(t.dataset.fotoinput!==undefined){const file=t.files?.[0];t.value="";if(!file)return;
+    try{toast("Enviando foto…");USUARIO_AVATAR=await PV.uploadAvatar(file);pintar();toast('<span class="tok">✓</span> Foto atualizada')}
+    catch(error){toast(`<span class="terr">${esc(error.message||"Não foi possível enviar a foto.")}</span>`)}return}
   if(t.dataset.s1!==undefined){E.semana1[+t.dataset.s1]=t.checked;salvar();pintar();return}
   if(t.dataset.marco!==undefined){E.marcos[t.dataset.marco]=t.checked;salvar();pintar();return}
   if(t.dataset.trilha!==undefined){

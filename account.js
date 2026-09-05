@@ -89,6 +89,27 @@ window.PV = (() => {
   const {error}=await client.storage.from('reading-pdfs').remove([path]);
   if(error)throw new Error('Não foi possível remover o PDF.');
  };
+ pv.avatarUrl=async()=>{
+  if(!client||!user)return '';
+  const {data,error}=await client.storage.from('profile-avatars').createSignedUrl(`${user.id}/avatar`,86400);
+  return error||!data?.signedUrl?'':`${data.signedUrl}&v=${Date.now()}`;
+ };
+ pv.uploadAvatar=async file=>{
+  if(!client||!user)throw new Error('Entre novamente para enviar sua foto.');
+  const tipos=['image/jpeg','image/png','image/webp'];
+  if(!file||!tipos.includes(file.type))throw new Error('Escolha uma imagem JPG, PNG ou WebP.');
+  if(file.size>5*1024*1024)throw new Error('A foto pode ter no máximo 5 MB.');
+  const path=`${user.id}/avatar`;
+  const {error}=await client.storage.from('profile-avatars').upload(path,file,
+    {upsert:true,contentType:file.type,cacheControl:'60'});
+  if(error)throw new Error('Não foi possível enviar a foto. Tente novamente.');
+  return pv.avatarUrl();
+ };
+ pv.deleteAvatar=async()=>{
+  if(!client||!user)throw new Error('Entre novamente para remover sua foto.');
+  const {error}=await client.storage.from('profile-avatars').remove([`${user.id}/avatar`]);
+  if(error)throw new Error('Não foi possível remover a foto.');
+ };
  pv.deleteAccount=async()=>{
   if(!client||!user)throw new Error('Entre novamente para excluir sua conta.');
   const {data:files,error:listError}=await client.storage.from('reading-pdfs').list(user.id,{limit:1000});
@@ -98,6 +119,8 @@ window.PV = (() => {
    const {error:removeError}=await client.storage.from('reading-pdfs').remove(paths);
    if(removeError)throw new Error('Não foi possível remover seus PDFs.');
   }
+  const {error:avatarError}=await client.storage.from('profile-avatars').remove([`${user.id}/avatar`]);
+  if(avatarError)throw new Error('Não foi possível remover sua foto de perfil.');
   const {error}=await client.rpc('delete_own_account');
   if(error)throw new Error('Não foi possível excluir sua conta. Tente novamente.');
   await client.auth.signOut({scope:'local'}).catch(()=>{});location.replace('/');
