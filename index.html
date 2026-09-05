@@ -417,7 +417,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .habCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:10px;margin-bottom:24px}
 .habCard{border:1px solid var(--line);border-radius:var(--r-card);padding:12px 12px 14px;background:var(--card);
   display:flex;flex-direction:column;gap:8px;transition:border-color .12s}
-.habCard.hj{border-color:var(--w25);background:var(--w03)}
+.habCard.hj{border-color:rgba(63,185,80,.55);background:var(--w03);box-shadow:0 0 0 1px rgba(63,185,80,.28)}
 .habCard.fut{opacity:.55}
 .hcTop{display:flex;align-items:baseline;justify-content:space-between;font-size:var(--fs-apoio);
   color:var(--dim);text-transform:uppercase;letter-spacing:.06em;padding-bottom:6px;border-bottom:1px solid var(--line)}
@@ -1082,6 +1082,22 @@ function abrirQuestionario(){
    pintar(); resolve();
   });
  });
+}
+function refazerQuestionario(){
+  if(!window.ONB){toast('<span class="terr">Questionário indisponível.</span> Recarregue a página.');return}
+  if(!confirm("Refazer o questionário?\n\nHábitos, promessas, metas, rotina e direção passam a valer pelas novas respostas.\n\nSeu histórico continua: dias marcados, notas, diário, finanças, leitura, peso e devocional."))return;
+  const inicio=E.perfil&&E.perfil.inicio;
+  ONB.abrir(async montar=>{
+    E=normalizar(montar(E));
+    if(inicio)E.perfil.inicio=inicio;                 // não reinicia a contagem dos 90 dias
+    if(!E.biblioteca.length)E.biblioteca=BIBLIOTECA_INICIAL.map(b=>({...b}));
+    if(!E.mercado.itens.length)E.mercado.itens=MERCADO_BASE.map(i=>({...i}));
+    aplicarEstado(E);
+    salvar(); await flushSave();
+    if(PV.hasPending())throw new Error("Não foi possível salvar as respostas. Tente de novo.");
+    vista="dash"; ls.set("pvVista",vista); pintar();
+    toast('<span class="tok">✓</span> Questionário refeito');
+  });
 }
 function salvar(){pendente=J(E);saveError=false;clearTimeout(salvarTimer);salvarTimer=setTimeout(flushSave,300)}
 async function flushSave(){
@@ -1806,7 +1822,7 @@ function vHab(){
       const s=iso(d),fut=d>hj,hj_=s===hIso,n=nHabitos(s),pct=Math.round(n/E.habitos.length*100);
       const humor=(E.dias[s]||{}).humor||0;
       return`<div class="habCard${hj_?" hj":""}${fut?" fut":""}">
-        <div class="hcTop"><b>${nomes[i]}</b><span>${d.getDate()}</span></div>
+        <div class="hcTop"><b>${nomes[i]}</b>${hj_?'<span class="tag verde" style="margin-left:auto;margin-right:6px">HOJE</span>':""}<span>${d.getDate()}</span></div>
         <div class="hcHab">${E.habitos.map(hb=>{
           const on=!!habitosDe(s)[hb.id];
           return`<div class="hcRow"><button class="hdot mini${on?" on":""}" data-hab="${hb.id}" data-dia="${s}" ${fut?"disabled":""} title="${esc(hb.n)} · ${fmtCurta(d)}">${CHECK}</button><span class="hcNome">${esc(hb.n)}</span></div>`}).join("")}
@@ -2028,7 +2044,8 @@ function vMarcos(){
       <div class="mbarra">${barra(feitos/mc.itens.length*100,corrente&&feitos<mc.itens.length)}</div>
     </div>`}).join("")}
   <div class="secao">
-    <div class="cab2">Áreas do painel<span class="nota">o que fica no menu</span></div>
+    <div class="cab2">Áreas do painel<span class="nota">o que fica no menu</span>
+      <button class="linkEd" data-refazerq="1">refazer o questionário</button></div>
     ${[["devocional","Devocional","A Palavra, salmos e diário espiritual"],
        ["nofap","NoFap","Contador de reboot e diário de transmutação"]].map(([id,n,d])=>
       `<label class="crow${modOn(id)?" feito":""}"><input type="checkbox" data-modulo="${id}" ${modOn(id)?"checked":""}>
@@ -3097,6 +3114,7 @@ document.addEventListener("click",ev=>{
     E.biblioteca.splice(i,1);
     if(E.estudo.pg)delete E.estudo.pg[b.id];
     salvar();pintar();toast(`${esc(b.t)} removido da biblioteca`);return}
+  if(ev.target.closest("[data-refazerq]")){refazerQuestionario();return}
   if(ev.target.closest("[data-vplano]")){vista="marcos";ls.set("pvVista",vista);pintar();return}
   const md=ev.target.closest("[data-modulo]");
   if(md){const k=md.dataset.modulo;

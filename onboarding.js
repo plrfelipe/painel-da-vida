@@ -20,8 +20,10 @@ window.ONB = (() => {
   {id:'sistema', n:'Entregar antes de construir'},
   {id:'telaJantar', n:'Jantar sem tela'},
   {id:'redes',   n:'Sem rede social antes do primeiro bloco'},
-  {id:'nofap',   n:'NoFap', auto:'nofap'},
   {id:'esteira', n:'Cardio no dia', auto:'esteira'}];
+ /* NoFap não entra aqui: quem decide é a tela "O que entra no seu painel".
+    Ligando a área, a promessa é criada junto — sem pedir a mesma coisa duas vezes. */
+ const PROMESSA_NOFAP={id:'nofap', n:'NoFap', auto:'nofap'};
 
  const AREAS = [['trabalho','Trabalho'],['dinheiro','Dinheiro'],['saude','Saúde'],
                 ['sono','Sono'],['social','Social'],['proposito','Propósito']];
@@ -240,7 +242,8 @@ window.ONB = (() => {
    ['Rotina', `acordar ${resp.acordar||'07:00'} · dormir ${resp.dormir||'23:00'}`],
    ['Treino', (resp.treino||[]).length ? (resp.treino||[]).length+' dias por semana' : 'sem treino fixo'],
    ['Hábitos', nomes(resp.habitos||[],HABITOS).join(' · ') || '—'],
-   ['Promessas', nomes(resp.promessas||[],PROMESSAS).join(' · ') || '—'],
+   ['Promessas', [...nomes(resp.promessas||[],PROMESSAS),
+      (resp.modulos&&resp.modulos.nofap)?'NoFap':null].filter(Boolean).join(' · ') || '—'],
    ['Metas', metas.length ? metas.join(' · ') : 'a definir'],
    ['Opcionais', [ (resp.modulos?resp.modulos.devocional:true)?'Devocional':null,
                    (resp.modulos&&resp.modulos.nofap)?'NoFap':null ].filter(Boolean).join(' · ') || 'nenhuma'],
@@ -297,12 +300,14 @@ window.ONB = (() => {
   const hab = resp.habitos||[];
   if(hab.length) e.habitos = HABITOS.filter(h=>hab.includes(h.id)).map(h=>({id:h.id,n:h.n}));
 
-  const pro = resp.promessas||[];
-  if(pro.length) e.promessas = PROMESSAS.filter(p=>pro.includes(p.id))
-    .map(p=>{const o={id:p.id,n:p.n,full:p.n}; if(p.auto)o.auto=p.auto; return o});
-
   e.perfil.modulos = {devocional: resp.modulos ? !!resp.modulos.devocional : true,
                       nofap: !!(resp.modulos && resp.modulos.nofap)};
+
+  const pro = resp.promessas||[];
+  const escolhidas = PROMESSAS.filter(p=>pro.includes(p.id));
+  if(e.perfil.modulos.nofap) escolhidas.push(PROMESSA_NOFAP);
+  if(escolhidas.length) e.promessas = escolhidas
+    .map(p=>{const o={id:p.id,n:p.n,full:p.n}; if(p.auto)o.auto=p.auto; return o});
 
   const peso = parseFloat(String(resp.peso||'').replace(',','.'));
   const pesoMeta = parseFloat(String(resp.pesoMeta||'').replace(',','.'));
