@@ -9,11 +9,13 @@ window.ONB = (() => {
  somClique.preload = 'auto'; somClique.volume = .58;
  const tocarClique = () => { try{ somClique.currentTime = 0; somClique.play().catch(()=>{}); }catch(_){} };
 
- function transicao(){
+ /* frase opcional: a entrada normal fala em preparar, o fim do questionário fala em pronto */
+ function transicao(frase){
   if(document.querySelector('.onbTransicao'))return Promise.resolve();
   const ov=document.createElement('div');ov.className='onbTransicao';ov.setAttribute('aria-hidden','true');
   ov.innerHTML=`<div class="onbTransCentro"><div class="onbTransMarca">Painel <span>da Vida</span><i></i></div>
-    <div class="onbTransLinha"><i></i></div><p>Preparando seu recomeço.</p></div>`;
+    <div class="onbTransLinha"><i></i></div><p></p></div>`;
+  ov.querySelector('p').textContent=frase||'Preparando seu recomeço.';
   document.body.appendChild(ov);
   return new Promise(resolve=>setTimeout(()=>{ov.remove();resolve()},5000));
  }
