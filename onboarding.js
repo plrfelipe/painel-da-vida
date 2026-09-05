@@ -58,113 +58,55 @@ window.ONB = (() => {
  /* ── as telas ─────────────────────────────────────────────── */
  const TELAS = [
   { hero:true, titulo:'Noventa dias,<br>um recomeço só.',
-    sub:'Antes do painel, algumas perguntas sobre onde você está e para onde quer ir. Nenhuma resposta precisa ser bonita ou completa — <b>“não sei” é resposta válida</b>.',
+    sub:'Sete respostas rápidas para montar um painel que combine com sua vida, suas metas e o que precisa mudar agora.',
     corpo(){ return `<div class="onbFatos">
-      <div class="onbFato"><b>5</b><span>FASES</span></div>
-      <div class="onbFato"><b>15 min</b><span>MAIS OU MENOS</span></div>
+      <div class="onbFato"><b>7</b><span>PERGUNTAS</span></div>
+      <div class="onbFato"><b>5 min</b><span>MAIS OU MENOS</span></div>
       <div class="onbFato"><b>90</b><span>DIAS DE MAPA</span></div>
     </div>` }, bt:'Começar', semVoltar:true },
 
-  /* ── FASE 1 · onde você está hoje ───────────────────────── */
-  { fase:'1 · Sua vida hoje', titulo:'Como é um dia seu',
-    sub:'Da hora que acorda até a hora que dorme. O máximo de detalhe que conseguir — e <b>se não existe dia típico</b>, me conta os últimos dois ou três, do jeito que aconteceram.',
-    corpo(){ return texto('diaTipico','O dia, do começo ao fim',
-      'Ex.: acordo sem hora certa, pego o celular na cama, demoro pra começar. Trabalho à tarde, janto tarde, durmo depois da meia-noite.',
-      'Essa é a base de tudo: é comparando este dia com o que você quer que o mapa aparece.', true) } },
-
-  { fase:'1 · Sua vida hoje', titulo:'O terreno',
-    sub:'Quatro linhas rápidas sobre onde a sua vida está apoiada hoje.',
-    corpo(){ return linha('trabalho','Trabalho — o que você faz hoje','Ex.: opero 7 canais no YouTube, sozinho')
-      + linha('moradia','Onde e como você mora','Ex.: sozinho, em Bali, volto ao Brasil em outubro')
-      + linha('relacoes','Suas relações mais próximas','Ex.: poucas pessoas, converso mais com a família à distância')
-      + linha('dinheiro','Situação financeira, sem rodeio','Ex.: a renda cobre a vida, tenho reserva, quero crescer') } },
-
-  { fase:'1 · Sua vida hoje', titulo:'Como está cada área',
-    sub:'De 0 a 10, <b>neste momento</b>. Sem pensar muito — a primeira impressão costuma ser a verdadeira.',
-    corpo(){ return AREAS.map(([id,nome])=>{
+  { fase:'1 · Ponto de partida', titulo:'Onde você está hoje',
+    sub:'Uma fotografia rápida da rotina e das áreas que mais importam.',
+    corpo(){ return texto('diaTipico','Como é um dia comum seu',
+      'Ex.: acordo tarde, olho o celular, demoro para trabalhar, treino quando dá e durmo depois da meia-noite.')
+      + linha('trabalho','Trabalho e renda hoje','Ex.: trabalho sozinho, a renda cobre a vida e quero crescer')
+      + `<div class="onbCampo"><label class="onbRot">Como está cada área, de 0 a 10</label>${AREAS.map(([id,nome])=>{
       const v = (resp.aval||{})[id] ?? 5;
       return `<div class="onbNota"><span class="n">${nome}</span>
         <input type="range" min="0" max="10" step="0.5" value="${v}" data-nota="${id}">
-        <span class="v" data-vnota="${id}">${v}</span></div>`}).join('') },
+        <span class="v" data-vnota="${id}">${v}</span></div>`}).join('')}</div>` },
     liga(){ raiz.querySelectorAll('[data-nota]').forEach(r=>{
       r.oninput = () => { resp.aval = resp.aval||{}; resp.aval[r.dataset.nota] = +r.value;
         raiz.querySelector(`[data-vnota="${r.dataset.nota}"]`).textContent = r.value } }) } },
 
-  /* ── FASE 2 · anti-visão ────────────────────────────────── */
-  { fase:'2 · O que você não quer', titulo:'O que você já viveu e não repete',
-    sub:'A parte mais útil do mapa. Pense no que <b>já experimentou e não quer de volta</b> — não no que teme, no que já doeu.',
-    corpo(){ return texto('antiRotina','Rotina e dia a dia que te esgotam',
-        'Ex.: acordar sem horário, procrastinar o dia todo, dormir tarde e acordar devendo.')
-      + texto('antiTrabalho','Trabalho, ambientes e responsabilidades que você recusa',
-        'Ex.: chefe no meu pé, reunião sem propósito, depender de uma única fonte.') } },
+  { fase:'2 · Direção', titulo:'O que precisa mudar',
+    sub:'O contraste entre o que você quer deixar e o dia que deseja construir.',
+    corpo(){ return texto('antiRotina','O que você não aceita continuar vivendo',
+        'Ex.: acordar sem horário, procrastinar, depender de uma renda só e terminar o dia sem entregar.')
+      + texto('visao','Como seria um dia que deu certo',
+        'Ex.: acordar 7h, treinar, entregar o trabalho principal, aumentar a renda, ler e dormir no horário.') } },
 
-  { fase:'2 · O que você não quer', titulo:'Corpo, gente e dinheiro',
-    sub:'As outras três dimensões da mesma pergunta.',
-    corpo(){ return texto('antiCorpo','Como você não quer se sentir no corpo',
-        'Ex.: sem energia, comendo mal, sem treinar, me achando não merecedor.')
-      + texto('antiRelacoes','Dinâmicas com pessoas que te drenam',
-        'Ex.: gente que só aparece quando precisa, estar disponível para qualquer um a toda hora.')
-      + texto('antiDinheiro','Situações financeiras que você não aceita mais',
-        'Ex.: viver no limite, depender de um cliente só, não saber quanto entra.') } },
-
-  /* ── FASE 3 · visão ─────────────────────────────────────── */
-  { fase:'3 · Para onde você vai', titulo:'O oposto exato disso',
-    sub:'Agora a mesma cena virada do avesso: <b>como é o seu dia quando dá certo?</b> Do acordar ao dormir.',
-    corpo(){ return texto('visao','O dia que você quer viver',
-      'Ex.: acordar 7h sem pressa, treinar cedo, entregar o trabalho do dia antes do almoço, ler à noite, dormir tranquilo.',
-      '', true) } },
-
-  { fase:'3 · Para onde você vai', titulo:'A vida em volta do dia',
-    sub:'Quatro linhas sobre o cenário onde esse dia acontece.',
-    corpo(){ return linha('visTrabalho','Trabalho que valeria a pena','Ex.: ajudar pessoas a mudar de vida e viver disso')
-      + linha('visLugar','Onde você quer estar','Ex.: apartamento só meu, perto do mar')
-      + linha('visGente','Com quem, e como','Ex.: poucas pessoas de verdade, sem obrigação social')
-      + linha('visCorpo','Como quer se ver e se sentir','Ex.: 80 kg, forte, com energia à tarde')
-      + linha('visDinheiro','Quanto, e o que isso te permitiria','Ex.: R$ 20 mil por mês — escolher o que faço e para quem') } },
-
-  /* ── FASE 4 · horizontes ────────────────────────────────── */
-  { fase:'4 · Horizontes', titulo:'Daqui a cinco ou dez anos',
-    sub:'Sem filtro de realismo. <b>Se der certo, o que é verdade nessa altura?</b>',
-    corpo(){ return texto('longo','O horizonte longo',
-      'Ex.: renda que não depende de mim aparecendo todo dia, casa própria, um trabalho que ajuda gente de verdade.') } },
-
-  { fase:'4 · Horizontes', titulo:'Daqui a um ano',
-    sub:'O que precisa estar verdadeiro para você olhar para trás e falar <b>“valeu a pena”</b>.',
-    corpo(){ return `<div class="onbCampo"><label class="onbRot">Suas metas para os próximos 12 meses</label>
-      ${[0,1,2,3].map(i=>`<input type="text" data-meta="${i}" maxlength="40" value="${esc((resp.metas||[])[i]||'')}"
-         placeholder="${['Ex.: Ler 12 livros','Ex.: Juntar R$ 50.000','Ex.: Chegar aos 80 kg','Ex.: Publicar toda semana'][i]}"
-         style="margin-bottom:8px">`).join('')}
-      <div class="onbDica">Quatro no máximo, e <b>curtas, como um título</b> — não uma frase.
-        Meta com número (livros, R$ ou kg) o painel acompanha sozinho, com barra e porcentagem.</div></div>` } },
-
-  { fase:'4 · Horizontes', titulo:'E nas próximas quatro semanas',
-    sub:'Se você só conseguisse consertar <b>uma coisa</b> agora, qual seria? É ela que vira a sua primeira semana.',
-    corpo(){ return `<div class="onbCampo"><label class="onbRot">A prioridade imediata</label>
+  { fase:'3 · Foco', titulo:'O que vem primeiro',
+    sub:'Escolha a prioridade dos próximos dias e identifique a distração que mais atrapalha.',
+    corpo(){ return `<div class="onbCampo"><label class="onbRot">Sua prioridade imediata</label>
         <div class="onbEscolhas">${PRIORIDADES.map(p=>
           `<span class="onbOp ${resp.prioridade===p.id?'on':''}" data-prio="${p.id}">${p.n}</span>`).join('')}</div></div>
-      ${texto('prioridadeTxt','Quer dizer em palavras suas?','Ex.: consertar o horário. Dormir e acordar na mesma hora todo dia.')}` },
+      ${texto('distracao','Para onde você foge quando deveria agir','Ex.: abro redes sociais, vídeos ou começo outra ferramenta.')}
+      ${linha('habitosRuins','O hábito que mais puxa você para trás','Ex.: celular na cama ou dormir sem horário')}` },
     liga(){ raiz.querySelectorAll('[data-prio]').forEach(o=>o.onclick=()=>{
       resp.prioridade = resp.prioridade===o.dataset.prio ? null : o.dataset.prio;
       raiz.querySelectorAll('[data-prio]').forEach(x=>x.classList.toggle('on', x.dataset.prio===resp.prioridade)) }) } },
 
-  /* ── FASE 5 · obstáculos ────────────────────────────────── */
-  { fase:'5 · O que atrapalha', titulo:'Para onde você foge',
-    sub:'Quando senta para trabalhar e não trabalha, <b>o que você faz em vez disso?</b> Quero o comportamento concreto, não “procrastinação”.',
-    corpo(){ return texto('distracao','A fuga, do jeito que ela acontece',
-        'Ex.: começo a construir uma ferramenta que ninguém pediu. Ou abro o YouTube “pra pesquisar”.',
-        'Saber o caminho da fuga é o que permite bloquear ele.')
-      + texto('habitosRuins','Hábitos que hoje te puxam para trás',
-        'Ex.: celular na cama, café depois das 18h, cochilo de duas horas.') } },
+  { fase:'4 · Metas', titulo:'O que você quer alcançar',
+    sub:'O que precisa estar verdadeiro para você olhar para trás e falar <b>“valeu a pena”</b>.',
+    corpo(){ return `<div class="onbCampo"><label class="onbRot">Suas metas para os próximos 12 meses</label>
+      ${[0,1,2].map(i=>`<input type="text" data-meta="${i}" maxlength="40" value="${esc((resp.metas||[])[i]||'')}"
+         placeholder="${['Ex.: Ganhar R$ 20 mil por mês','Ex.: Chegar aos 80 kg','Ex.: Ler 12 livros'][i]}"
+         style="margin-bottom:8px">`).join('')}
+      <div class="onbDica">Três no máximo, curtas e concretas.
+        Meta com número (livros, R$ ou kg) o painel acompanha sozinho, com barra e porcentagem.</div></div>` } },
 
-  { fase:'5 · O que atrapalha', titulo:'O que você acredita sobre si',
-    sub:'Alguma coisa que você acredita sobre você mesmo e atrapalha. <b>Sem maquiar</b> — isso aqui não é para ninguém ver.',
-    corpo(){ return texto('crenca','A crença que trava',
-        'Ex.: “não termino o que começo”, “não sou disciplinado”, “sempre travo perto de dar certo”.')
-      + texto('restricoes','Limites reais que você precisa respeitar',
-        'Ex.: dinheiro contado até dezembro, mudança de país em outubro, cuido de alguém da família.') } },
-
-  /* ── estrutura: o que gera a rotina ─────────────────────── */
-  { fase:'Sua estrutura', titulo:'O relógio do seu dia',
+  { fase:'5 · Estrutura', titulo:'O relógio do seu dia',
     sub:'O horário é a alavanca que sustenta o resto. <b>A rotina inteira do painel nasce daqui</b>, ajustada a você.',
     corpo(){ return `<div class="onbCampo" style="display:flex;gap:14px">
         <div style="flex:1"><label class="onbRot">Acordar</label>
@@ -180,49 +122,48 @@ window.ONB = (() => {
       </div>
       <div class="onbCampo"><label class="onbRot">Dias de treino</label>
         <div class="onbEscolhas">${DIAS.map(([d,n])=>
-          `<span class="onbOp ${(resp.treino||['1','3','5']).includes(d)?'on':''}" data-dia="${d}">${n}</span>`).join('')}</div></div>
-      <div class="onbCampo"><label class="onbRot">Hábitos que você vai construir</label>
-        <div class="onbEscolhas">${HABITOS.map(h=>
-          `<span class="onbOp ${(resp.habitos||['acordar','treino','trabalho','leitura','dormir']).includes(h.id)?'on':''}" data-hab="${h.id}">${h.n}</span>`).join('')}</div>
-        <div class="onbDica">Escolha poucos. Cinco hábitos cumpridos valem mais que dez na lista.</div></div>` },
+          `<span class="onbOp ${(resp.treino||['1','3','5']).includes(d)?'on':''}" data-dia="${d}">${n}</span>`).join('')}</div></div>` },
     liga(){
       resp.treino  = resp.treino  || ['1','3','5'];
-      resp.habitos = resp.habitos || ['acordar','treino','trabalho','leitura','dormir'];
       raiz.querySelectorAll('[data-dia]').forEach(o=>o.onclick=()=>{
         const d=o.dataset.dia, i=resp.treino.indexOf(d);
         i<0 ? resp.treino.push(d) : resp.treino.splice(i,1);
-        o.classList.toggle('on', i<0)});
+        o.classList.toggle('on', i<0)}) } },
+
+  { fase:'6 · Hábitos', titulo:'O que você vai repetir',
+    sub:'Escolha poucos hábitos que realmente sustentem suas metas.',
+    corpo(){ return `<div class="onbCampo"><div class="onbEscolhas">${HABITOS.map(h=>
+          `<span class="onbOp ${(resp.habitos||['acordar','treino','trabalho','leitura','dormir']).includes(h.id)?'on':''}" data-hab="${h.id}">${h.n}</span>`).join('')}</div>
+        <div class="onbDica">Cinco hábitos cumpridos valem mais que dez esquecidos.</div></div>` },
+    liga(){
+      resp.habitos = resp.habitos || ['acordar','treino','trabalho','leitura','dormir'];
       raiz.querySelectorAll('[data-hab]').forEach(o=>o.onclick=()=>{
         const h=o.dataset.hab, i=resp.habitos.indexOf(h);
         i<0 ? resp.habitos.push(h) : resp.habitos.splice(i,1);
         o.classList.toggle('on', i<0)}) } },
 
-  { fase:'Sua estrutura', titulo:'As linhas que você não cruza',
-    sub:'Hábitos você constrói. Promessas são diferentes: <b>são linhas que você se recusa a cruzar</b>, e contam todo dia.',
+  { fase:'7 · Compromissos', titulo:'O que completa seu painel',
+    sub:'Escolha suas linhas pessoais e as áreas que deseja acompanhar.',
     corpo(){ return `<div class="onbCampo">
+        <label class="onbRot">Promessas diárias</label>
         <div class="onbEscolhas">${PROMESSAS.map(p=>
           `<span class="onbOp ${(resp.promessas||['cafeina','celular']).includes(p.id)?'on':''}" data-prom="${p.id}">${p.n}</span>`).join('')}</div>
-        <div class="onbDica">Escolha as que você realmente sustenta. Promessa quebrada todo dia vira ruído.</div></div>` },
+      </div>
+      <div class="onbCampo"><label class="onbRot">Áreas opcionais</label>
+        <div class="onbEscolhas" style="flex-direction:column;align-items:stretch">
+          ${[['devocional','Devocional','A Palavra, salmos e diário espiritual'],['nofap','NoFap','Contador de reboot e diário pessoal']].map(([id,n,d])=>
+            `<span class="onbOp ${(resp.modulos||{devocional:true})[id]?'on':''}" data-mod="${id}" style="display:block;text-align:left"><b>${n}</b> — ${d}</span>`).join('')}
+        </div></div>` },
     liga(){
       resp.promessas = resp.promessas || ['cafeina','celular'];
+      resp.modulos = resp.modulos || {devocional:true,nofap:false};
       raiz.querySelectorAll('[data-prom]').forEach(o=>o.onclick=()=>{
         const p=o.dataset.prom, i=resp.promessas.indexOf(p);
         i<0 ? resp.promessas.push(p) : resp.promessas.splice(i,1);
-        o.classList.toggle('on', i<0)}) } },
-
-  { fase:'Sua estrutura', titulo:'O que entra no seu painel',
-    sub:'Duas áreas são opcionais. O que ficar desligado <b>nem aparece no menu</b>.',
-    corpo(){ resp.modulos = resp.modulos || {devocional:true, nofap:false};
-      const OPC=[['devocional','Devocional','A Palavra, salmos e diário espiritual, todo dia'],
-                 ['nofap','NoFap','Contador de reboot e diário de transmutação — bem pessoal: só entra se você quiser']];
-      return `<div class="onbCampo"><label class="onbRot">Toque para ligar ou desligar</label>
-        <div class="onbEscolhas" style="flex-direction:column;align-items:stretch">
-          ${OPC.map(([id,n,d])=>`<span class="onbOp ${resp.modulos[id]?'on':''}" data-mod="${id}" style="display:block;text-align:left">
-            <b>${n}</b> — ${d}</span>`).join('')}
-        </div></div>` },
-    liga(){ raiz.querySelectorAll('[data-mod]').forEach(o=>o.onclick=()=>{
-      resp.modulos[o.dataset.mod]=!resp.modulos[o.dataset.mod];
-      o.classList.toggle('on', resp.modulos[o.dataset.mod]) }) } },
+        o.classList.toggle('on', i<0)});
+      raiz.querySelectorAll('[data-mod]').forEach(o=>o.onclick=()=>{
+        resp.modulos[o.dataset.mod]=!resp.modulos[o.dataset.mod];
+        o.classList.toggle('on', resp.modulos[o.dataset.mod]) }) } },
 
   { titulo:'Seu painel está pronto.',
     sub:'É isto que vai te esperar todo dia. Nada aqui é definitivo — tudo se ajusta depois, quando a vida mostrar o que precisa mudar.',
