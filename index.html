@@ -115,8 +115,10 @@ body.min .rodape{justify-content:center;gap:0;padding:14px 0}.contaInfo p{font-s
 body.min .contaMenu:not([hidden]){display:flex;left:64px}
 .privProtecao{display:flex;gap:14px;padding:18px}.privProtecao>svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--ok);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.privProtecao b{display:block;font-size:var(--fs-h3);font-weight:600;margin-bottom:5px}.privProtecao p{max-width:680px;color:var(--dim);font-size:var(--fs-corpo);line-height:1.65}.privSelos{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.privSelos span{border:1px solid var(--line);border-radius:var(--r-pill);padding:4px 10px;color:var(--dim);font-size:var(--fs-apoio)}
 .privLinha{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line)}.privLinha>div{min-width:0;flex:1}.privLinha b{display:block;font-size:var(--fs-corpo);font-weight:600}.privLinha span{display:block;color:var(--dim);font-size:var(--fs-apoio);margin-top:2px;overflow:hidden;text-overflow:ellipsis}.privLinha .bt{flex:none}.privLinha.perigo .bt{color:var(--err);border-color:color-mix(in srgb,var(--err) 35%,transparent)}
-.habCards.comConfete,.habCard.comConfete,.secao.comConfete{position:relative;overflow:hidden}
-.cardConfete{position:absolute;inset:0;z-index:5;pointer-events:none}
+/* o confete estoura do card para cima, no vazio acima da semana */
+.habCards.comConfete{position:relative}
+.cardConfete{position:absolute;left:0;right:0;bottom:0;top:-250px;z-index:5;pointer-events:none;overflow:hidden}
+.cardConfeteCx{position:absolute;aspect-ratio:940/752}
 .cardConfete svg{width:100%!important;height:100%!important}
 /* Novidades: linha do tempo que sobe — o item mais novo fica no alto, com o ponto verde */
 .novTl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:16px}
@@ -1327,17 +1329,24 @@ function abrirModalInfo(titulo,conteudo){
 function confeteNoCard(s){
  if(!window.lottie||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const alvo=document.querySelector(`.hdot[data-hab][data-dia="${s}"]`);
- const card=alvo&&(alvo.closest(".habCards")||alvo.closest(".habCard,.secao"));
- if(!card||card.querySelector(".cardConfete"))return;
- card.classList.add("comConfete");
- const cx=document.createElement("div");cx.className="cardConfete";cx.setAttribute("aria-hidden","true");
- card.appendChild(cx);
+ const card=alvo&&alvo.closest(".habCard"),grade=alvo&&alvo.closest(".habCards");
+ if(!card||!grade||grade.querySelector(".cardConfete"))return;
+ grade.classList.add("comConfete");
+ const camada=document.createElement("div");camada.className="cardConfete";camada.setAttribute("aria-hidden","true");
+ const cx=document.createElement("div");cx.className="cardConfeteCx";camada.appendChild(cx);
+ grade.appendChild(camada);
+ // o estouro nasce no card que fechou e sobe para o vazio acima da semana
+ const rg=grade.getBoundingClientRect(),rc=card.getBoundingClientRect();
+ const larg=Math.min(Math.max(rc.width*3.4,340),rg.width+300);
+ cx.style.width=Math.round(larg)+"px";
+ cx.style.left=Math.round(rc.left-rg.left+rc.width/2-larg/2)+"px";
+ cx.style.bottom=Math.round(rg.bottom-rc.top-(larg*752/940)/2)+"px";   // centro do estouro na boca do card
  let an;
- const limpar=()=>{try{an&&an.destroy()}catch(_){}cx.remove();card.classList.remove("comConfete")};
+ const limpar=()=>{try{an&&an.destroy()}catch(_){}camada.remove();grade.classList.remove("comConfete")};
  try{an=lottie.loadAnimation({container:cx,renderer:"svg",loop:false,autoplay:true,path:"/static/confetti.json",
-   rendererSettings:{preserveAspectRatio:"xMidYMid slice"}})}catch(_){limpar();return}
+   rendererSettings:{preserveAspectRatio:"xMidYMid meet"}})}catch(_){limpar();return}
  an.addEventListener("complete",limpar);
- setTimeout(()=>{if(cx.isConnected)limpar()},10000);
+ setTimeout(()=>{if(camada.isConnected)limpar()},8000);
 }
 
 /* As tres ultimas novidades, da mais antiga para a mais nova: o CSS inverte a
