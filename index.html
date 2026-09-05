@@ -603,7 +603,8 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .trLin .dia{width:80px;color:var(--dim);flex:none;text-transform:capitalize}
 .trLin b{flex:1}
 .trMover{color:var(--dim);font-size:12px;letter-spacing:-3px;width:10px;overflow:hidden;opacity:.55;cursor:grab;user-select:none}
-.trEditar{margin-left:auto;font-size:9px!important;padding:5px 9px!important;flex:none}
+.trEditar{margin-left:auto;font-size:9px!important;padding:5px 9px!important;flex:none;opacity:0;pointer-events:none;transition:opacity .12s}
+.trLin:hover .trEditar,.trLin:focus-within .trEditar,.trLin.aberto .trEditar{opacity:1;pointer-events:auto}
 .trEx{width:100%;padding-left:92px;padding-top:8px;padding-bottom:4px;display:flex;gap:7px;flex-wrap:wrap}
 .trEx .chip{cursor:default;color:var(--tx)}
 .trEx .trSeries{color:var(--ok);border-color:rgba(63,185,80,.4)}
@@ -2769,7 +2770,7 @@ function vTreino(){
     <div class="cab2">Ficha da semana<span class="nota">toque para abrir · arraste para mudar o dia</span></div>
     ${treinoAtual().map(([d,n,ex,c])=>{const series=[...new Set((ex||[]).map(x=>x.s).filter(Boolean))];
       const resumo=c?(series[0]||"mínimo 20 min"):(series.length===1?(series[0]==="3 × 12"?"3 × 12 máx.":series[0]):series.length>1?"séries personalizadas":"3 × 12 máx.");
-      return`<div class="trLin ${d===dsHoje?"hj":""}" data-fichadia="${d}" data-treinoarrasta="${d}" draggable="true" style="flex-wrap:wrap;cursor:pointer" title="Toque para ver os exercícios"><span class="dia">${DIA_SEMANA_N[d]}</span><b>${esc(n)}</b>
+      return`<div class="trLin ${d===dsHoje?"hj":""} ${fichaAberta===d?"aberto":""}" data-fichadia="${d}" data-treinoarrasta="${d}" draggable="true" style="flex-wrap:wrap;cursor:pointer" title="Toque para ver os exercícios"><span class="dia">${DIA_SEMANA_N[d]}</span><b>${esc(n)}</b>
         <span class="trMover" title="Arraste para outro dia">⋮⋮</span><button class="bt ghost trEditar" data-treinoedit="${d}" draggable="false">Editar</button>
         ${fichaAberta===d?`<span class="trEx">${(ex||[]).map(e=>`<span class="chip">${esc(e.n||e)}</span>`).join("")}<span class="chip trSeries">${esc(resumo)}</span></span>`:""}</div>`}).join("")}
     <div class="trLin"><span class="dia">domingo</span><b style="color:var(--dim)">Descanso</b></div>
