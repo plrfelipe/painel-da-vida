@@ -59,10 +59,10 @@ body.min{--w:58px!important}
   display:flex;align-items:center;justify-content:center;padding:0;margin:0;flex:none;line-height:0}
 .recolher:hover{color:var(--tx);background:var(--navHover)}
 .recolher .ico{width:20px;height:20px;fill:currentColor;display:block}
-.logoTx,.nav-t,nav a span:not(.breve),.rodape .rtx,.rodape .ricone,.breve,.temaCx{
+.logoTx,.nav-t,nav a span:not(.breve),.rodape .rtx,.rodape .contaSeta,.breve{
   white-space:nowrap;overflow:hidden;max-width:220px;opacity:1;
   transition:max-width .18s ease,opacity .12s ease .06s}
-body.min .logoTx,body.min .nav-t,body.min nav a span:not(.breve),body.min .rodape .rtx,body.min .rodape .ricone,body.min .breve,body.min .temaCx{
+body.min .logoTx,body.min .nav-t,body.min nav a span:not(.breve),body.min .rodape .rtx,body.min .rodape .contaSeta,body.min .breve{
   max-width:0;opacity:0;border:0;padding-left:0;padding-right:0;margin-left:0;margin-right:0;
   transition:max-width .18s ease,opacity .1s ease}
 body.min nav a{gap:0;width:40px}
@@ -70,7 +70,7 @@ body.min .topo{padding:0;justify-content:center;gap:0}
 body.min .recolher{position:relative;top:2px}
 body.min .logo{display:none}
 body.min .rodape{justify-content:center;gap:0;padding:14px 0}
-body.min .rodape .ricone{display:none}
+body.min .contaMenu{display:none}
 .logoTx{display:inline-flex;align-items:baseline;gap:1px;line-height:22px}
 .logo .logoTx,.logo .logoTx>span{font-size:18px;letter-spacing:-.16px}
 .logo .logoTx{font-weight:600}
@@ -85,20 +85,19 @@ nav a:hover{background:var(--navHover);color:var(--tx)}
 nav a svg{width:20px;height:20px;fill:currentColor;flex:none}
 nav a.on{color:var(--tx);background:var(--navOn)}
 .breve{margin-left:auto;font-size:var(--fs-mini);border:1px solid var(--line);color:var(--dim);border-radius:var(--r-pill);padding:1px 7px}
-.rodape{position:static;padding:0 14px 14px;display:flex;gap:9px;align-items:center}
+.rodape{position:static;margin:0 8px 4px;padding:10px 8px;display:flex;gap:9px;align-items:center;width:244px;border:0;border-radius:var(--r-nav);background:transparent;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.rodape:hover,.rodape[aria-expanded="true"]{background:var(--navHover)}
 .rodape .rtx{min-width:0;flex:1}
-.rodape .ricone{width:28px;height:28px;flex:none;border:1px solid var(--line);border-radius:8px;
-  background:none;color:var(--dim);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
-.rodape .ricone svg{width:14px;height:14px}
-.rodape .ricone:hover{color:var(--tx);border-color:var(--w22)}
+.rodape .contaSeta{width:15px;height:15px;flex:none;color:var(--dim);transition:transform .16s ease}
+.rodape[aria-expanded="true"] .contaSeta{transform:rotate(180deg)}
 .rodape .av{width:30px;height:30px;border-radius:50%;background:var(--w1);flex:none;
   display:flex;align-items:center;justify-content:center;font-weight:600;font-size:var(--fs-corpo)}
 .rodape b{font-size:var(--fs-corpo);font-weight:600;display:block;line-height:1.2;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rodape span{font-size:var(--fs-apoio);color:var(--dim);display:block;line-height:1.3;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rodapeCx{position:absolute;bottom:0;left:0;right:0;display:flex;flex-direction:column;gap:10px;padding-bottom:4px}
-.temaCx{position:static;padding:0 16px}
+.rodapeCx{position:absolute;bottom:0;left:0;right:0;padding-bottom:4px}
+.temaCx{padding:0}
 .temaSel{display:inline-flex;gap:2px;background:var(--bg);border-radius:var(--r-item);padding:2px}
 .temaSel button{width:30px;height:28px;border:none;background:none;border-radius:var(--r-tag);color:var(--dim);
   cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .12s,color .12s}
@@ -106,6 +105,16 @@ nav a.on{color:var(--tx);background:var(--navOn)}
 .temaSel button:hover{color:var(--tx)}
 .temaSel button.on{background:#303030;color:var(--tx)}
 :root.claro .temaSel button.on,:root:not(.escuro) .temaSel button.on{background:var(--navOn)}
+.contaMenu{position:absolute;left:8px;right:8px;top:410px;bottom:77px;z-index:8;display:flex;flex-direction:column;padding:10px;
+  overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:0 14px 36px rgba(0,0,0,.24)}
+.contaMenu[hidden]{display:none}.contaEmail{padding:2px 7px 9px;color:var(--dim);font-size:var(--fs-apoio);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.contaMenu .temaSel{margin:0 7px 8px;width:max-content;background:var(--panel)}
+.contaPerfil{display:flex;align-items:center;gap:9px;padding:7px 8px 9px;min-width:0;width:100%;border:0;border-radius:var(--r-item);background:transparent;color:var(--tx);font:inherit;cursor:pointer}.contaPerfil:hover{background:var(--navHover)}.contaPerfil .av{width:30px;height:30px;border-radius:50%;background:var(--w1);flex:none;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:var(--fs-corpo)}
+.contaPerfil .rtx{min-width:0;flex:1;text-align:left}.contaPerfil b{display:block;font-size:var(--fs-corpo);font-weight:600;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.contaPerfil span{display:block;margin-top:3px;font-size:var(--fs-apoio);line-height:1.3;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.contaMenu hr{border:0;border-top:1px solid var(--line);margin:6px 0}.contaMenu hr.ultimo{margin-top:auto}
+.contaAcao{width:100%;min-height:38px;border:0;border-radius:var(--r-item);background:transparent;color:var(--tx);display:flex;align-items:center;gap:10px;padding:0 9px;font:inherit;font-size:var(--fs-corpo);text-align:left;cursor:pointer}
+.contaAcao:hover{background:var(--navHover)}.contaAcao svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--dim);flex:none}.contaAcao span{flex:1}.contaNovo{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
+body.min .rodape{width:42px;margin:0 8px 4px;justify-content:center;padding:10px 0}.contaInfo p{font-size:var(--fs-corpo);color:var(--dim);line-height:1.65}.contaInfo p+p{margin-top:10px}
 
 main{margin-left:var(--w);transition:margin-left .18s ease;flex:1;min-width:0;padding:30px 33px;max-width:1200px}
 h1{font-size:var(--fs-h1);font-weight:590;letter-spacing:.01em;color:var(--tx);margin-bottom:21px}
@@ -842,13 +851,23 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
       <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M6 5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2V5H6Zm4 0v14h8a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-8ZM3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6Z" clip-rule="evenodd"></path></svg></button>
   </div>
   <nav id="nav"></nav>
+  <section class="contaMenu" id="account-menu" aria-label="Menu da conta" hidden>
+    <div class="contaEmail" id="account-email"></div>
+    <div class="temaCx"><div class="temaSel" id="temaSel">
+      <button data-tema="sistema" title="Seguir o sistema" aria-label="Seguir o sistema"><svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8"/></svg></button>
+      <button data-tema="claro" title="Claro" aria-label="Modo claro"><svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
+      <button data-tema="escuro" title="Escuro" aria-label="Modo escuro"><svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg></button>
+    </div></div>
+    <button class="contaPerfil" data-editarperfil="1" title="Editar seu nome"><div class="av" id="account-menu-initial">P</div><div class="rtx"><b id="account-menu-name">Minha conta</b><span>Meu Painel da Vida</span></div></button>
+    <hr>
+    <button class="contaAcao" data-account-action="configuracoes"><svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 8.94 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.57 15 1.7 1.7 0 0 0 3 14H3v-4h.08A1.7 1.7 0 0 0 4.6 8.94a1.7 1.7 0 0 0-.34-1.88L4.2 7l2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.57 1.7 1.7 0 0 0 10 3V3h4v.08A1.7 1.7 0 0 0 15.06 4.6a1.7 1.7 0 0 0 1.88-.34L17 4.2 19.83 7l-.06.06A1.7 1.7 0 0 0 19.43 9 1.7 1.7 0 0 0 21 10h.08v4H21a1.7 1.7 0 0 0-1.6 1Z"/></svg><span>Configurações</span></button>
+    <button class="contaAcao" data-account-action="novidades"><svg viewBox="0 0 24 24"><path d="m12 3-1.2 4.1a5 5 0 0 1-3.7 3.7L3 12l4.1 1.2a5 5 0 0 1 3.7 3.7L12 21l1.2-4.1a5 5 0 0 1 3.7-3.7L21 12l-4.1-1.2a5 5 0 0 1-3.7-3.7Z"/></svg><span>Novidades do painel</span><i class="contaNovo" aria-label="Há novidades"></i></button>
+    <button class="contaAcao" data-account-action="ajuda"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.5 2.5 0 0 1 4.85.85c0 1.65-2.55 2.05-2.55 3.65M12 17h.01"/></svg><span>Ajuda e suporte</span></button>
+    <hr class="ultimo">
+    <button id="account-logout" class="contaAcao"><svg viewBox="0 0 24 24"><path d="M15 17l5-5-5-5M20 12H9M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/></svg><span>Sair do painel</span></button>
+  </section>
   <div class="rodapeCx">
-  <div class="temaCx"><div class="temaSel" id="temaSel">
-    <button data-tema="sistema" title="Seguir o sistema"><svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8"/></svg></button>
-    <button data-tema="claro" title="Claro"><svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button>
-    <button data-tema="escuro" title="Escuro"><svg viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg></button>
-  </div></div>
-  <div class="rodape"><div class="av" id="account-initial">P</div><div class="rtx" data-editarperfil="1" style="cursor:pointer" title="Editar seu nome"><b id="account-name">Minha conta</b><span>Mapa de Reinicialização · editar nome</span></div><button id="account-logout" class="ricone" title="Sair" aria-label="Sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17l5-5-5-5M20 12H9M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/></svg></button></div>
+  <button class="rodape" id="account-menu-trigger" type="button" aria-expanded="false" aria-controls="account-menu"><div class="av" id="account-initial">P</div><div class="rtx"><b id="account-name">Minha conta</b><span>Meu Painel da Vida</span></div><svg class="contaSeta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m7 10 5 5 5-5"/></svg></button>
   </div>
 </aside>
 <main id="main"></main>
@@ -1162,6 +1181,9 @@ PV.onReady=async user=>{
  USUARIO_NOME=nome;
  document.querySelector("#account-name").textContent=nome;
  document.querySelector("#account-initial").textContent=nome.slice(0,1).toUpperCase();
+ document.querySelector("#account-menu-name").textContent=nome;
+ document.querySelector("#account-menu-initial").textContent=nome.slice(0,1).toUpperCase();
+ document.querySelector("#account-email").textContent=user.email||"";
  await carregar();
 };
 
@@ -1236,6 +1258,15 @@ function abrirModal({titulo,nota="",placeholder="",valor="",aoSalvar}){
   ov.addEventListener("keydown",e=>{if(e.key==="Enter")salvar_();if(e.key==="Escape")fechar()});
   document.body.appendChild(ov);
   ov.querySelector("#pvModalIn").focus()}
+
+function abrirModalInfo(titulo,conteudo){
+  document.querySelector(".pvModalOv")?.remove();
+  const ov=document.createElement("div");ov.className="pvModalOv";
+  ov.innerHTML=`<div class="pvModal"><div class="cab2">${esc(titulo)}</div><div class="pvModalCorpo contaInfo">${conteudo}</div><div class="pvModalBts"><button class="bt" data-mcancela>Entendi</button></div></div>`;
+  const fechar=()=>ov.remove();
+  ov.addEventListener("click",e=>{if(e.target===ov||e.target.closest("[data-mcancela]"))fechar()});
+  ov.addEventListener("keydown",e=>{if(e.key==="Escape")fechar()});
+  document.body.appendChild(ov);ov.querySelector("button").focus()}
 
 
 const fmtRG=v=>"R$"+v.toLocaleString("pt-BR",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
@@ -1512,7 +1543,7 @@ dash:'<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 11
 hab:'<svg class="ico" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5V5M4 19.5h16M8 15.5v-4M12 15.5V8M16 15.5v-6.5M20 15.5V11"/></svg>',
 devo:'<svg class="ico" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.7"><path d="M12 5.5c-1.8-1.6-4.4-2-8-2v13c3.6 0 6.2.4 8 2 1.8-1.6 4.4-2 8-2v-13c-3.6 0-6.2.4-8 2Z"/><path d="M12 5.5v13M9 8.5h1.5M9 11h1.5"/></svg>',
 nofap:'<svg class="ico" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.7"><path d="M12 3c.6 3.2-1.6 4.4-2.8 6.2C8 11 8.4 13 9.6 14c-.3-1.6.5-2.8 1.6-3.5.3 1.9 2.2 2.4 2.6 4.3.3 1.4-.4 2.6-1.3 3.2 2.6-.4 4.5-2.6 4.5-5.4 0-3.6-2.9-5.6-5-9.6Z"/><path d="M12 21a5 5 0 0 1-5-5c0-1.4.6-2.7 1.4-3.8"/></svg>',
-treino:'<svg class="ico" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="6.5" width="3.2" height="11" rx="1.2"/><rect x="13.8" y="6.5" width="3.2" height="11" rx="1.2"/><rect x="3.4" y="9" width="2.4" height="6" rx="1"/><rect x="18.2" y="9" width="2.4" height="6" rx="1"/><path d="M10.2 12h3.6M2 12h1.4M20.6 12H22"/></svg>',
+treino:'<svg class="ico" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.6 12.8a2 2 0 1 0 2.8-2.8l-1.8-1.8a2 2 0 1 0 2.9-2.8l-2.9-2.9a2 2 0 1 0-2.8 2.9L14 3.6a2 2 0 1 0-2.8 2.8Z"/><path d="M5.4 21.5a2 2 0 1 0 2.8-2.9l1.8 1.8a2 2 0 1 0 2.8-2.8l-6.4-6.4A2 2 0 1 0 3.6 14l1.8 1.8a2 2 0 1 0-2.9 2.8Z"/><path d="m9.6 14.4 4.8-4.8M2.5 21.5l1.4-1.4M20.1 3.9l1.4-1.4"/></svg>',
 financas:'<svg class="ico" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 15c0 1.1 1.1 2 2.5 2s2.5-.7 2.5-1.8c0-2.4-5-1-5-3.4 0-1.1 1.1-1.8 2.5-1.8s2.5.9 2.5 2"/></svg>',
 rotina:'<svg class="ico" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
 marcos:'<svg class="ico" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.8"><path d="M5.5 21V4.2M5.5 4.5c3.5-2 6.5 1.6 10 0"/><path d="M5.5 13.5c3.5-2 6.5 1.6 10 0v-9"/></svg>',
@@ -2196,7 +2227,7 @@ function vMarcos(){
     </div>
     ${DESAFIOS.map((t,i)=>`<label class="crow${f.includes(i)?" feito":""}"><input type="checkbox" data-desafio="${i}" ${f.includes(i)?"checked":""}><span>${esc(t)}</span><span class="cdet">${i+1}</span></label>`).join("")}
   </details>`})()}
-  <details class="secao sosDet" style="margin-top:24px">
+  <details class="secao sosDet" id="ajustes-painel" style="margin-top:24px">
     <summary class="cab2" style="cursor:pointer;list-style:none">Ajustes do painel<span class="nota">áreas e questionário</span></summary>
     <div style="border-top:1px solid var(--line)">
       ${[["devocional","Devocional","A Palavra, salmos e diário espiritual"],["nofap","NoFap","Contador de reboot e diário de transmutação"]].map(([id,n,d])=>
@@ -3244,7 +3275,9 @@ function modOn(m){const md=E?.perfil?.modulos;return md&&(m in md)?!!md[m]:true}
 function pintarNav(){
   $("#nav").innerHTML=`<div class="nav-t">Reinicialização</div>`+
     NAV.filter(([id])=>!(id==="devo"&&!modOn("devocional"))&&!(id==="nofap"&&!modOn("nofap")))
-       .map(([id,n])=>`<a data-v="${id}" class="${vista===id?"on":""}">${ICO[id]}<span>${n}</span></a>`).join("")}
+       .map(([id,n])=>`<a data-v="${id}" class="${vista===id?"on":""}">${ICO[id]}<span>${n}</span></a>`).join("");
+  const menu=$("#account-menu"),lateral=document.querySelector("aside"),nav=$("#nav");
+  if(menu&&lateral&&nav)menu.style.top=Math.ceil(nav.getBoundingClientRect().bottom-lateral.getBoundingClientRect().top+12)+"px"}
 function pintar(){
  if((vista==="devo"&&!modOn("devocional"))||(vista==="nofap"&&!modOn("nofap")))vista="dash";
  pintarNav();$("#main").innerHTML=V[vista]();
@@ -3291,6 +3324,19 @@ document.addEventListener("pointerdown",ev=>{
 document.addEventListener("pointermove",ev=>{
   if(segBt&&!ev.target.closest(".hdot[data-hab]")&&!ev.target.closest(".hdot[data-prom]"))soltarHabito()});
 document.addEventListener("click",async ev=>{
+  const menuConta=$("#account-menu"),gatilhoConta=$("#account-menu-trigger");
+  if(ev.target.closest("#account-menu-trigger")){
+    const abrir=menuConta.hidden;menuConta.hidden=!abrir;gatilhoConta.setAttribute("aria-expanded",String(abrir));return}
+  const acaoConta=ev.target.closest("[data-account-action]");
+  if(acaoConta){
+    menuConta.hidden=true;gatilhoConta.setAttribute("aria-expanded","false");
+    if(acaoConta.dataset.accountAction==="configuracoes"){
+      vista="marcos";ls.set("pvVista",vista);pintar();
+      const ajustes=$("#ajustes-painel");if(ajustes){ajustes.open=true;requestAnimationFrame(()=>ajustes.scrollIntoView({behavior:"smooth",block:"start"}))}
+    }else if(acaoConta.dataset.accountAction==="novidades")abrirModalInfo("Novidades do painel","<p>O painel agora tem uma biblioteca inicial com cinco livros, PDFs particulares, treinos editáveis, visão automática do mês e um menu de conta mais completo.</p><p>As melhorias chegam automaticamente para todas as contas.</p>");
+    else abrirModalInfo("Ajuda e suporte","<p>Abra a área relacionada e use os botões de edição para alterar seus dados. Seus registros são salvos na sua conta.</p><p>Se algo não atualizar, use o botão de recarregar no topo do painel.</p>");
+    return}
+  if(!menuConta.hidden&&!ev.target.closest("#account-menu")){menuConta.hidden=true;gatilhoConta.setAttribute("aria-expanded","false")}
   const recarregar=ev.target.closest("[data-recarregar]");
   if(recarregar){
     recarregar.disabled=true;recarregar.classList.add("girando");
@@ -3303,7 +3349,8 @@ document.addEventListener("click",async ev=>{
     abrirModal({titulo:"Seu nome",nota:"usado nas saudações",placeholder:"Como podemos chamar você?",valor:USUARIO_NOME,
       aoSalvar:v=>PV.updateName(v).then(nome=>{
         USUARIO_NOME=nome;document.querySelector("#account-name").textContent=nome;
-        document.querySelector("#account-initial").textContent=nome.slice(0,1).toUpperCase();pintar();toast('<span class="tok">✓</span> Nome atualizado')
+        document.querySelector("#account-initial").textContent=nome.slice(0,1).toUpperCase();
+        document.querySelector("#account-menu-name").textContent=nome;document.querySelector("#account-menu-initial").textContent=nome.slice(0,1).toUpperCase();pintar();toast('<span class="tok">✓</span> Nome atualizado')
       }).catch(error=>toast(`<span class="terr">${esc(error.message||"Não foi possível atualizar seu nome.")}</span>`))});return}
   const db=ev.target.closest("[data-dir]");
   if(db){editDir=db.dataset.dir;pintar();

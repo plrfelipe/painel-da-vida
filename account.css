@@ -9,7 +9,7 @@
 .auth-card input:hover{border-color:var(--w3)}.auth-card input:focus{outline:none;border-color:var(--w45);background:var(--w03)}
 .auth-card .bt{width:100%;justify-content:center;margin-top:16px;min-height:48px;border-radius:11px;background:var(--btBg);color:var(--btTx);font-weight:600}
 .auth-card .bt:hover{background:var(--btHover)}.auth-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:8px}
-.auth-links button,#account-logout,#account-export{border:0;background:none;color:var(--dim);font:inherit;font-size:12px;cursor:pointer;padding:8px 0;text-align:left}
+.auth-links button,#account-export{border:0;background:none;color:var(--dim);font:inherit;font-size:12px;cursor:pointer;padding:8px 0;text-align:left}
 .auth-links button:hover{color:var(--tx);text-decoration:underline;text-underline-offset:3px}
 #account-export{display:block;color:var(--dim)}#auth-message{font-size:13px;line-height:1.5;margin:14px 0 0;transition:opacity .2s}
 #auth-message:empty{display:none}
