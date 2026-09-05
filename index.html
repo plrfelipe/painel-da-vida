@@ -3275,9 +3275,7 @@ function modOn(m){const md=E?.perfil?.modulos;return md&&(m in md)?!!md[m]:true}
 function pintarNav(){
   $("#nav").innerHTML=`<div class="nav-t">Reinicialização</div>`+
     NAV.filter(([id])=>!(id==="devo"&&!modOn("devocional"))&&!(id==="nofap"&&!modOn("nofap")))
-       .map(([id,n])=>`<a data-v="${id}" class="${vista===id?"on":""}">${ICO[id]}<span>${n}</span></a>`).join("");
-  const menu=$("#account-menu"),lateral=document.querySelector("aside"),nav=$("#nav");
-  if(menu&&lateral&&nav)menu.style.top=Math.ceil(nav.getBoundingClientRect().bottom-lateral.getBoundingClientRect().top+12)+"px"}
+       .map(([id,n])=>`<a data-v="${id}" class="${vista===id?"on":""}">${ICO[id]}<span>${n}</span></a>`).join("")}
 function pintar(){
  if((vista==="devo"&&!modOn("devocional"))||(vista==="nofap"&&!modOn("nofap")))vista="dash";
  pintarNav();$("#main").innerHTML=V[vista]();
@@ -3326,7 +3324,11 @@ document.addEventListener("pointermove",ev=>{
 document.addEventListener("click",async ev=>{
   const menuConta=$("#account-menu"),gatilhoConta=$("#account-menu-trigger");
   if(ev.target.closest("#account-menu-trigger")){
-    const abrir=menuConta.hidden;menuConta.hidden=!abrir;gatilhoConta.setAttribute("aria-expanded",String(abrir));return}
+    const abrir=menuConta.hidden;
+    if(abrir){
+      const lateral=document.querySelector("aside"),nav=$("#nav");
+      menuConta.style.top=Math.ceil(nav.getBoundingClientRect().bottom-lateral.getBoundingClientRect().top+12)+"px"}
+    menuConta.hidden=!abrir;gatilhoConta.setAttribute("aria-expanded",String(abrir));return}
   const acaoConta=ev.target.closest("[data-account-action]");
   if(acaoConta){
     menuConta.hidden=true;gatilhoConta.setAttribute("aria-expanded","false");
