@@ -96,6 +96,9 @@ def route(env):
     if method=='GET' and path in ('/static/account.js','/static/account.css','/static/onboarding.js','/static/onboarding.css','/static/editar.js','/static/editar.css'):
         file=ROOT/Path(path).name
         return 200,file.read_bytes(),mimetypes.guess_type(str(file))[0]+'; charset=utf-8'
+    if method=='GET' and path in ('/static/mantra.mp3','/static/mantra-grana.mp3'):
+        # audio binario: sem charset
+        return 200,(ROOT/Path(path).name).read_bytes(),'audio/mpeg'
     if path not in ('/api/estado','/api/falar','/api/biblia','/abrir'):
         raise APIError(404,'Não encontrado.')
     token,user=identity(env)
@@ -134,6 +137,9 @@ def route(env):
     raise APIError(405,'Método não permitido.')
 
 def application(env,start_response):
+    # Monitores de uptime e previas de link usam HEAD; responde como GET, sem corpo.
+    head=env.get('REQUEST_METHOD')=='HEAD'
+    if head: env=dict(env,REQUEST_METHOD='GET')
     try:
         result=route(env);status,payload=result[:2]
         kind=result[2] if len(result)>2 else 'application/json; charset=utf-8'
@@ -142,6 +148,7 @@ def application(env,start_response):
         status=exc.status;kind='application/json; charset=utf-8';data=json.dumps({'erro':exc.message}).encode()
     except Exception:
         status=500;kind='application/json; charset=utf-8';data=b'{"erro":"Falha interna. Tente novamente."}'
+    if head: data=b''
     from http import HTTPStatus
     start_response(f'{status} {HTTPStatus(status).phrase}',[
         ('Content-Type',kind),('Content-Length',str(len(data))),('Cache-Control','no-store'),

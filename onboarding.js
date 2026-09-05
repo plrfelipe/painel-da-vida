@@ -126,10 +126,11 @@ window.ONB = (() => {
   { fase:'4 · Horizontes', titulo:'Daqui a um ano',
     sub:'O que precisa estar verdadeiro para você olhar para trás e falar <b>“valeu a pena”</b>.',
     corpo(){ return `<div class="onbCampo"><label class="onbRot">Suas metas para os próximos 12 meses</label>
-      ${[0,1,2,3].map(i=>`<input type="text" data-meta="${i}" value="${esc((resp.metas||[])[i]||'')}"
-         placeholder="${['Ex.: ler 12 livros','Ex.: juntar R$ 50.000','Ex.: chegar aos 80 kg','Ex.: publicar toda semana'][i]}"
+      ${[0,1,2,3].map(i=>`<input type="text" data-meta="${i}" maxlength="40" value="${esc((resp.metas||[])[i]||'')}"
+         placeholder="${['Ex.: Ler 12 livros','Ex.: Juntar R$ 50.000','Ex.: Chegar aos 80 kg','Ex.: Publicar toda semana'][i]}"
          style="margin-bottom:8px">`).join('')}
-      <div class="onbDica">Quatro no máximo. Meta demais é o mesmo que meta nenhuma.</div></div>` } },
+      <div class="onbDica">Quatro no máximo, e <b>curtas, como um título</b> — não uma frase.
+        Meta com número (livros, R$ ou kg) o painel acompanha sozinho, com barra e porcentagem.</div></div>` } },
 
   { fase:'4 · Horizontes', titulo:'E nas próximas quatro semanas',
     sub:'Se você só conseguisse consertar <b>uma coisa</b> agora, qual seria? É ela que vira a sua primeira semana.',
@@ -166,6 +167,12 @@ window.ONB = (() => {
         <div style="flex:1"><label class="onbRot">Dormir</label>
           <input type="time" data-campo="dormir" value="${esc(resp.dormir||'23:00')}"></div>
       </div>
+      <div class="onbCampo" style="display:flex;gap:14px">
+        <div style="flex:1"><label class="onbRot">Peso atual (kg) — opcional</label>
+          <input type="number" step="0.1" inputmode="decimal" data-campo="peso" value="${esc(resp.peso||'')}" placeholder="82"></div>
+        <div style="flex:1"><label class="onbRot">Meta de peso (kg) — opcional</label>
+          <input type="number" step="0.1" inputmode="decimal" data-campo="pesoMeta" value="${esc(resp.pesoMeta||'')}" placeholder="75"></div>
+      </div>
       <div class="onbCampo"><label class="onbRot">Dias de treino</label>
         <div class="onbEscolhas">${DIAS.map(([d,n])=>
           `<span class="onbOp ${(resp.treino||['1','3','5']).includes(d)?'on':''}" data-dia="${d}">${n}</span>`).join('')}</div></div>
@@ -198,6 +205,20 @@ window.ONB = (() => {
         i<0 ? resp.promessas.push(p) : resp.promessas.splice(i,1);
         o.classList.toggle('on', i<0)}) } },
 
+  { fase:'Sua estrutura', titulo:'O que entra no seu painel',
+    sub:'Duas áreas são opcionais. O que ficar desligado <b>nem aparece no menu</b>.',
+    corpo(){ resp.modulos = resp.modulos || {devocional:true, nofap:false};
+      const OPC=[['devocional','Devocional','A Palavra, salmos e diário espiritual, todo dia'],
+                 ['nofap','NoFap','Contador de reboot e diário de transmutação — bem pessoal: só entra se você quiser']];
+      return `<div class="onbCampo"><label class="onbRot">Toque para ligar ou desligar</label>
+        <div class="onbEscolhas" style="flex-direction:column;align-items:stretch">
+          ${OPC.map(([id,n,d])=>`<span class="onbOp ${resp.modulos[id]?'on':''}" data-mod="${id}" style="display:block;text-align:left">
+            <b>${n}</b> — ${d}</span>`).join('')}
+        </div></div>` },
+    liga(){ raiz.querySelectorAll('[data-mod]').forEach(o=>o.onclick=()=>{
+      resp.modulos[o.dataset.mod]=!resp.modulos[o.dataset.mod];
+      o.classList.toggle('on', resp.modulos[o.dataset.mod]) }) } },
+
   { titulo:'Seu painel está pronto.',
     sub:'É isto que vai te esperar todo dia. Nada aqui é definitivo — tudo se ajusta depois, quando a vida mostrar o que precisa mudar.',
     corpo(){ const p = resumo();
@@ -221,6 +242,8 @@ window.ONB = (() => {
    ['Hábitos', nomes(resp.habitos||[],HABITOS).join(' · ') || '—'],
    ['Promessas', nomes(resp.promessas||[],PROMESSAS).join(' · ') || '—'],
    ['Metas', metas.length ? metas.join(' · ') : 'a definir'],
+   ['Opcionais', [ (resp.modulos?resp.modulos.devocional:true)?'Devocional':null,
+                   (resp.modulos&&resp.modulos.nofap)?'NoFap':null ].filter(Boolean).join(' · ') || 'nenhuma'],
   ];
  }
 
@@ -265,7 +288,10 @@ window.ONB = (() => {
   e.aval = Object.assign({}, e.aval, {[iso(hoje).slice(0,7)]: Object.assign(
     {trabalho:5,dinheiro:5,saude:5,sono:5,social:5,proposito:5}, resp.aval||{})});
 
-  const metas = (resp.metas||[]).filter(m=>m&&m.trim()).map(m=>({n:m.trim(),p:0}));
+  const metas = (resp.metas||[]).filter(m=>m&&m.trim())
+    .map(m=>{let n=m.trim().replace(/[.…]+$/,'');
+      if(n.length>40){n=n.slice(0,40);const c=n.lastIndexOf(' ');if(c>20)n=n.slice(0,c)}
+      return {n,p:0}});
   if(metas.length) e.metas = metas;
 
   const hab = resp.habitos||[];
@@ -274,6 +300,15 @@ window.ONB = (() => {
   const pro = resp.promessas||[];
   if(pro.length) e.promessas = PROMESSAS.filter(p=>pro.includes(p.id))
     .map(p=>{const o={id:p.id,n:p.n,full:p.n}; if(p.auto)o.auto=p.auto; return o});
+
+  e.perfil.modulos = {devocional: resp.modulos ? !!resp.modulos.devocional : true,
+                      nofap: !!(resp.modulos && resp.modulos.nofap)};
+
+  const peso = parseFloat(String(resp.peso||'').replace(',','.'));
+  const pesoMeta = parseFloat(String(resp.pesoMeta||'').replace(',','.'));
+  e.corpo = e.corpo && typeof e.corpo==='object' ? e.corpo : {};
+  if(peso>0){ e.corpo.peso = peso; e.corpo.pesagens = [{d: iso(hoje), kg: peso}] }
+  if(pesoMeta>0) e.corpo.meta = pesoMeta;
 
   e.rotina = rotinaPessoal();
   return e;

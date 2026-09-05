@@ -65,9 +65,23 @@ Para automatizar: `brew install gh && gh auth login`, depois `git init`, remote 
 
 ## Ainda pendente
 
-1. **Os dados do Felipe continuam fixos no código** do site: marcos de set/out/nov,
-   as 3 alavancas, os livros de estudo e a data da volta ao Brasil (24/10).
-   Quem se cadastrar vê esses pedaços. É o próximo passo antes de convidar pessoas.
-2. **O cold start do Render** (item acima) — a primeira impressão de quem chega é uma
-   tela preta do Render.
+1. ~~Os dados do Felipe fixos no código~~ — **resolvido em 05/09**: alavancas nascem da
+   prioridade do questionário, marcos contam 3 meses a partir do cadastro, treino/jejum/
+   rotina/ritual seguem os horários da pessoa, orçamento e meta de peso viraram campos
+   editáveis, e as frases do painel local ("Fale com o Claude", "python3 server.py") saíram.
+   A Leitura ganhou biblioteca inicial de 6 livros + cadastro manual ("+ livro").
+2. **O cold start do Render** — a primeira impressão de quem chega é uma tela preta do
+   Render. Obs.: `HEAD /` e `HEAD /healthz` devolvem 404 (o roteador só trata GET);
+   corrigir antes de ligar um ping externo, que normalmente usa HEAD.
 3. **A tela de entrada não explica o produto**: quem chega sem conta vê só e-mail e senha.
+4. **Celular**: não há media query que recolha a sidebar — em 375px a página rola de lado.
+5. ~~Depois do questionário não dá para adicionar hábito, promessa ou meta~~ — **resolvido
+   em 05/09**: "Editar hábitos" (aba Hábitos), "Editar promessas" (Rotina → Promessas) e
+   "Editar metas" (Dashboard), todos com o mesmo editor da ficha de treino. No mesmo dia:
+   NoFap e Devocional viraram opcionais escolhidos no questionário (desligado some do menu),
+   o questionário pergunta peso atual e meta, "+ pesagem" no Progresso corporal, exames de
+   referência com cadastro manual, lista básica de mercado para conta nova, botões
+   "fiz agora / outro horário" em todos os blocos da rotina, e os áudios do Mantra e da
+   Oração da manhã (mantra.mp3 / mantra-grana.mp3, servidos em /static/).
+6. A view `marcos` (Semana 1 + marcos dos 3 meses) existe e funciona, mas não tem item
+   de menu — decidir se entra na sidebar.
