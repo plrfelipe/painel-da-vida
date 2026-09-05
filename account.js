@@ -8,7 +8,7 @@ window.PV = (() => {
  function showMode(next){
   mode=next;
   el('auth-screen').dataset.mode=mode;
-  el('auth-title').textContent={login:'Entrar',signup:'Criar uma conta',reset:'Recuperar senha',password:'Criar nova senha'}[mode];
+  el('auth-title').textContent={login:'Seu espaço para cuidar da vida.',signup:'Criar uma conta',reset:'Recuperar senha',password:'Criar nova senha'}[mode];
   el('name-field').hidden=mode!=='signup';
   el('auth-name').required=mode==='signup';
   el('email-field').hidden=mode==='password';el('auth-email').required=mode!=='password';
