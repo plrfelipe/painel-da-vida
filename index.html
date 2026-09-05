@@ -272,6 +272,25 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .marco .mcab .mtema{font-size:var(--fs-apoio);color:var(--dim)}
 .marco .mcab .nota{margin-left:auto;font-size:var(--fs-apoio);color:var(--dim);font-variant-numeric:tabular-nums}
 .marco .mbarra{padding:0 18px 14px;margin-top:12px}
+.plTopo{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.plTopo .l{display:block;font-size:var(--fs-mini);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.plTopo h2{font-size:var(--fs-h2);font-weight:600;letter-spacing:-.02em}
+.plTopo p{font-size:var(--fs-apoio);color:var(--dim);margin-top:5px;max-width:560px;line-height:1.5}
+.plGrade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.plCard{padding:17px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.plCard:nth-child(3n){border-right:none}
+.plCard .l{font-size:var(--fs-mini);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.plCard b{display:block;font-size:25px;font-weight:620;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:7px 0 3px}
+.plCard span{font-size:var(--fs-apoio);color:var(--dim);line-height:1.4}
+.plCard .barra{margin-top:10px}
+.plDestaque{display:flex;align-items:flex-start;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line)}
+.plDestaque:last-child{border-bottom:none}
+.plDestaque i{width:8px;height:8px;border-radius:50%;background:var(--dim);opacity:.55;flex:none;margin-top:5px}
+.plDestaque.ok i{background:var(--ok);opacity:1;box-shadow:0 0 0 3px rgba(63,185,80,.10)}
+.plDestaque b{display:block;font-size:var(--fs-corpo);font-weight:570;line-height:1.4}
+.plDestaque span{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:3px;line-height:1.45}
+@media(max-width:720px){.plGrade{grid-template-columns:repeat(2,minmax(0,1fr))}.plCard:nth-child(3n){border-right:1px solid var(--line)}.plCard:nth-child(2n){border-right:none}}
+@media(max-width:440px){.plGrade{grid-template-columns:1fr}.plCard,.plCard:nth-child(2n),.plCard:nth-child(3n){border-right:none}}
 
 .frente{border:1px solid var(--line);border-radius:var(--r-card);margin-bottom:14px;overflow:hidden;background:var(--card)}
 .frente.ativa{border-color:var(--w14)}
@@ -925,18 +944,6 @@ function regrasJejum(){
 const AVAL_DIMS=[["trabalho","Trabalho"],["dinheiro","Dinheiro"],["saude","Saúde"],["sono","Sono"],["social","Social"],["proposito","Propósito"]];
 const AVAL_PADRAO={trabalho:0,dinheiro:0,saude:0,sono:0,social:0,proposito:0};
 
-/* Os três meses do ciclo contam a partir do dia 1 da pessoa, com um tema por mês. */
-const MARCOS_TEMAS=[
- ["Rotina",["25 de 30 dias com sono no horário","Treino nos dias marcados, semana após semana","Uma prioridade pessoal concluída"]],
- ["Entrega",["A tarefa mais difícil definida na véspera, todo dia","Nenhum projeto novo antes de terminar o atual","Um imprevisto atravessado sem perder o horário por mais de 3 dias"]],
- ["Propósito",["A rotina rodando sem precisar de força de vontade","Uma conversa com alguém sobre o que você quer construir","Decisão consciente sobre o próximo ciclo"]]];
-function marcosDe(){
- return MARCOS_TEMAS.map(([tema,itens],i)=>{
-  const d=new Date(INICIO.getFullYear(),INICIO.getMonth()+i,1);
-  return{id:NOME_MES[d.getMonth()].slice(0,3)+"-"+d.getFullYear(),
-    mes:NOME_MES[d.getMonth()].replace(/^./,c=>c.toUpperCase()),
-    mesN:d.getMonth(),ano:d.getFullYear(),tema,itens}})}
-
 const DESAFIOS=[
  "Vá a um restaurante e coma sozinho, sem usar o celular",
  "Vá ao cinema sozinho",
@@ -968,16 +975,6 @@ const DESAFIOS=[
  "Monte um plano para os próximos 5 anos da sua vida",
  "Passe um dia inteiro sem entretenimento (sem TV, redes sociais ou música)",
  "Sente-se sozinho e pergunte: tenho orgulho da pessoa que estou me tornando?"];
-
-const SEMANA1_PADRAO=[
-  "Escolher o horário e colar num papel visível","Dormir no horário, mesmo sem sono",
-  "Acordar no horário, mesmo cansado","Cortar cafeína depois das 16h",
-  "Sem celular nos 30 min ao acordar","Repetir o horário num dia difícil","Revisão de 15 minutos"];
-/* a lista real vem das tarefas que o questionário gravou nos 7 primeiros dias */
-function semana1Lista(){
-  const out=[];
-  for(let i=0;i<7;i++){const d=new Date(INICIO.getTime()+i*DIA_MS);out.push(E.tarefas[iso(d)]||SEMANA1_PADRAO[i])}
-  return out}
 
 const TRILHA=[
  ["Princípios da Mente","Neuroplasticidade","Metacognição","Vieses cognitivos (incl. inconscientes)","Psicologia da atenção","Fadiga de decisão","Ciência da procrastinação"],
@@ -1792,7 +1789,7 @@ function pillsTopo(){
   return`<div class="tbar">
     <span class="tpill" title="${MODO==="server"?"Dados da sua conta":"Conectando à sua conta"}"><i class="${MODO==="server"?"on pulsa":""}"></i>${MODO==="server"?"Minha conta":"Conectando"}</span>
     <span class="tpill">${plano}</span>
-    <span class="tpill" data-vplano="1" style="cursor:pointer" title="Seu ciclo de 90 dias">${brasil}</span></div>`}
+    <span class="tpill" data-vplano="1" style="cursor:pointer" title="Visão geral do seu progresso">${brasil}</span></div>`}
 
 const avisoLocal=()=>"";
 
@@ -2096,33 +2093,71 @@ function rotDirecao(){
   </div>
   <p style="color:var(--dim);font-size:var(--fs-apoio);margin-top:20px">As promessas do chip ao lado nascem daqui: cada uma é um pedaço da anti-visão que você se recusa a repetir.</p>`}
 
+function resumoPlanoMes(){
+  const ag=hoje(),ano=ag.getFullYear(),mes=ag.getMonth(),prefix=`${ano}-${String(mes+1).padStart(2,"0")}`;
+  const datas=[...Array(ag.getDate())].map((_,i)=>iso(new Date(ano,mes,i+1)));
+  const habitos=Array.isArray(E.habitos)?E.habitos:[];
+  const habFeitos=datas.reduce((n,s)=>n+habitos.filter(h=>!!habitosDe(s)[h.id]).length,0);
+  const habTotal=datas.length*habitos.length,pctHab=habTotal?Math.round(habFeitos/habTotal*100):0;
+  const previstos=datas.filter(s=>{const d=deIso(s).getDay();return d>=1&&d<=6});
+  const treinos=previstos.filter(s=>!!habitosDe(s).treino).length;
+  const pctTreino=previstos.length?Math.round(treinos/previstos.length*100):0;
+  const esteira=datas.reduce((n,s)=>n+(+(E.corpo.esteira||{})[s]||0),0);
+  const metaEsteira=Math.max(200,Math.ceil(datas.length/7)*200);
+  const devos=datas.filter(s=>{const r=(E.devocional.historico||{})[s];return r&&((r.estagios||[]).some(Boolean)||r.diario||r.aplicacao)}).length;
+  const txs=(E.financas.transacoes||[]).filter(t=>String(t.data||"").startsWith(prefix));
+  const saldoMes=txs.reduce((n,t)=>n+(t.tipo==="receita"?1:-1)*(+t.valor||0),0);
+  const pesos=[...(E.corpo.pesagens||[])].filter(p=>String(p.d||"").startsWith(prefix)).sort((a,b)=>a.d.localeCompare(b.d));
+  const todosPesos=[...(E.corpo.pesagens||[])].sort((a,b)=>a.d.localeCompare(b.d));
+  const pesoAtual=todosPesos.length?+todosPesos[todosPesos.length-1].kg:+E.corpo.peso||0,metaPeso=+E.corpo.meta||0;
+  const pctPeso=pesoAtual&&metaPeso?Math.round((1-Math.abs(pesoAtual-metaPeso)/Math.max(pesoAtual,metaPeso))*100):0;
+  const temAtividade=s=>{const r=E.dias[s]||{};
+    return Object.values(r.habitos||{}).some(Boolean)||!!r.nota||Object.keys(r.horarios||{}).length>0||
+      +(E.corpo.esteira||{})[s]>0||((E.saude.refeicoes||{})[s]||[]).length>0||
+      !!(E.devocional.historico||{})[s]||txs.some(t=>t.data===s)||pesos.some(p=>p.d===s)};
+  const ativos=datas.filter(temAtividade).length;
+  const porHabito=habitos.map(h=>({n:h.n,qtd:datas.filter(s=>!!habitosDe(s)[h.id]).length})).sort((a,b)=>b.qtd-a.qtd);
+  const paginas=Object.values((E.estudo&&E.estudo.pg)||{}).reduce((n,p)=>n+(+p||0),0);
+  const lidos=(E.biblioteca||[]).filter(b=>b.status==="lidos").length;
+  const destaques=[];
+  if(previstos.length)destaques.push({ok:treinos===previstos.length,
+    t:treinos===previstos.length?"Todos os treinos previstos até hoje foram concluídos":`${treinos} de ${previstos.length} treinos da ficha concluídos`,
+    d:treinos===previstos.length?"Força e cardio estão em dia neste mês.":`Faltam ${previstos.length-treinos} sessões previstas até hoje.`});
+  if(porHabito[0]?.qtd)destaques.push({ok:porHabito[0].qtd/datas.length>=.8,
+    t:`${porHabito[0].n} foi o hábito mais constante`,d:`Registrado em ${porHabito[0].qtd} de ${datas.length} dias deste mês.`});
+  if(esteira)destaques.push({ok:esteira>=metaEsteira,t:`${esteira} minutos de esteira registrados`,
+    d:esteira>=metaEsteira?"Ritmo semanal alcançado até aqui.":`${Math.max(0,metaEsteira-esteira)} minutos para acompanhar a meta semanal.`});
+  if(devos)destaques.push({ok:devos/datas.length>=.7,t:`Devocional presente em ${devos} dias`,d:"Contado diretamente pelo histórico do devocional."});
+  if(pesoAtual)destaques.push({ok:!!metaPeso&&Math.abs(pesoAtual-metaPeso)<.05,t:metaPeso&&Math.abs(pesoAtual-metaPeso)<.05?"Meta de peso alcançada":`Peso atual: ${String(pesoAtual).replace(".",",")} kg`,
+    d:metaPeso?`Meta ${String(metaPeso).replace(".",",")} kg · faltam ${String(+Math.abs(pesoAtual-metaPeso).toFixed(1)).replace(".",",")} kg.`:pesos.length>1?`Mudança de ${String(+(pesoAtual-pesos[0].kg).toFixed(1)).replace(".",",")} kg no mês.`:"Registro acompanhado pelo painel."});
+  if(txs.length)destaques.push({ok:saldoMes>=0,t:`${txs.length} movimentaç${txs.length===1?"ão":"ões"} financeira${txs.length===1?"":"s"}`,
+    d:`Resultado registrado no mês: ${saldoMes<0?"−":""}${fmtRG(Math.abs(saldoMes))}.`});
+  if(paginas||lidos)destaques.push({ok:lidos>0,t:lidos?`${lidos} ${lidos===1?"livro concluído":"livros concluídos"} na biblioteca`:`${paginas} páginas registradas`,
+    d:paginas?`${paginas} páginas acumuladas nos livros em andamento.`:"Progresso vindo da aba Leitura."});
+  return{ag,datas,ativos,habFeitos,habTotal,pctHab,treinos,previstos,pctTreino,esteira,metaEsteira,devos,pesoAtual,metaPeso,pctPeso,destaques}}
+
 function vMarcos(){
-  const s1=semana1Lista();
-  const feitos1=s1.filter((_,i)=>E.semana1[i]).length;
-  const mesAgora=hoje().getMonth();
+  const r=resumoPlanoMes(),mes=NOME_MES[r.ag.getMonth()].replace(/^./,c=>c.toUpperCase());
+  const pesoTx=r.pesoAtual?`${String(r.pesoAtual).replace(".",",")} kg`:"—";
+  const pesoDet=r.metaPeso?`meta ${String(r.metaPeso).replace(".",",")} kg`:"adicione uma pesagem";
   return`
-  <div class="cabecalho"><h1>Marcos</h1>${pillsTopo()}</div>
-  <div class="sub" style="margin-bottom:24px">Três meses, um tema por mês. O critério é binário: aconteceu ou não aconteceu.</div>
+  <div class="cabecalho"><h1>Seu plano</h1>${pillsTopo()}</div>
+  <div class="sub" style="margin-bottom:24px">Uma visão automática do que você está fazendo. Os números vêm dos seus registros no painel.</div>
   <div class="secao">
-    <div class="cab2">Semana 1 — uma coisa por dia<span class="nota">${feitos1} / 7</span></div>
-    ${feitos1===7?`<div class="vazio"><b>Semana 1 concluída</b><span>O motor pegou. Agora é manter o horário.</span></div>`
-    :s1.map((t,i)=>`<label class="crow${E.semana1[i]?" feito":""}"><input type="checkbox" data-s1="${i}" ${E.semana1[i]?"checked":""}><span>${esc(t)}</span><span class="cdet">dia ${i+1}</span></label>`).join("")}
+    <div class="plTopo"><div><span class="l">Resumo de ${mes}</span><h2>Seu mês até agora</h2><p>Sem checklist inventado: esta visão muda conforme você treina, marca hábitos, lê, registra o peso e usa as outras áreas.</p></div><span class="tag verde">ATUALIZA SOZINHO</span></div>
+    <div class="plGrade">
+      <div class="plCard"><span class="l">Dias ativos</span><b>${r.ativos}</b><span>de ${r.datas.length} dias até hoje</span>${barra(r.ativos/r.datas.length*100,r.ativos>0&&r.ativos<r.datas.length)}</div>
+      <div class="plCard"><span class="l">Hábitos</span><b>${r.pctHab}%</b><span>${r.habFeitos} de ${r.habTotal} marcações</span>${barra(r.pctHab,r.pctHab>0&&r.pctHab<100)}</div>
+      <div class="plCard"><span class="l">Treinos da ficha</span><b>${r.treinos}/${r.previstos.length}</b><span>sessões previstas até hoje</span>${barra(r.pctTreino,r.pctTreino>0&&r.pctTreino<100)}</div>
+      <div class="plCard"><span class="l">Esteira</span><b>${r.esteira}<small style="font-size:12px;color:var(--dim);font-weight:400"> min</small></b><span>registrados neste mês</span>${barra(r.esteira/r.metaEsteira*100,r.esteira>0&&r.esteira<r.metaEsteira)}</div>
+      <div class="plCard"><span class="l">Devocional</span><b>${r.devos}</b><span>${r.devos===1?"dia registrado":"dias registrados"}</span>${barra(r.devos/r.datas.length*100,r.devos>0&&r.devos<r.datas.length)}</div>
+      <div class="plCard"><span class="l">Peso</span><b>${pesoTx}</b><span>${pesoDet}</span>${barra(r.pctPeso,r.pctPeso>0&&r.pctPeso<100)}</div>
+    </div>
   </div>
-  ${marcosDe().map(mc=>{
-    const feitos=mc.itens.filter((_,i)=>E.marcos[mc.id+"-"+i]).length;
-    const corrente=mesAgora===mc.mesN&&hoje().getFullYear()===mc.ano&&hoje()>=INICIO;
-    return`<div class="marco${corrente?" corrente":""}">
-      <div class="mcab"><b>${mc.mes}</b><span class="mtema">— ${mc.tema}</span>${corrente?'<span class="tag verde" style="margin-left:10px">MÊS ATUAL</span>':""}<span class="nota">${feitos} / ${mc.itens.length}</span></div>
-      ${mc.itens.map((t,i)=>`<label class="crow${E.marcos[mc.id+"-"+i]?" feito":""}"><input type="checkbox" data-marco="${mc.id}-${i}" ${E.marcos[mc.id+"-"+i]?"checked":""}><span>${esc(t)}</span></label>`).join("")}
-      <div class="mbarra">${barra(feitos/mc.itens.length*100,corrente&&feitos<mc.itens.length)}</div>
-    </div>`}).join("")}
   <div class="secao">
-    <div class="cab2">Áreas do painel<span class="nota">o que fica no menu</span>
-      <button class="linkEd" data-refazerq="1">refazer o questionário</button></div>
-    ${[["devocional","Devocional","A Palavra, salmos e diário espiritual"],
-       ["nofap","NoFap","Contador de reboot e diário de transmutação"]].map(([id,n,d])=>
-      `<label class="crow${modOn(id)?" feito":""}"><input type="checkbox" data-modulo="${id}" ${modOn(id)?"checked":""}>
-        <span>${n}<span class="cdet" style="display:block;font-weight:400">${d}</span></span></label>`).join("")}
+    <div class="cab2">Marcos do mês<span class="nota">gerados pelo que aconteceu</span></div>
+    ${r.destaques.length?r.destaques.map(x=>`<div class="plDestaque${x.ok?" ok":""}"><i></i><div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></div>`).join("")
+      :`<div class="vazio"><b>Os primeiros marcos aparecem com o uso</b><span>Marque um hábito, treino, leitura ou pesagem e esta visão começa a ganhar forma.</span></div>`}
   </div>
   ${(()=>{
     const f=E.desafios.feitos,n=f.length;
@@ -2133,7 +2168,15 @@ function vMarcos(){
       <p style="font-size:var(--fs-apoio);color:var(--dim);margin-top:10px">Sem prazo, sem ordem. Cada um marcado é uma prova de que você aguenta a própria companhia.</p>
     </div>
     ${DESAFIOS.map((t,i)=>`<label class="crow${f.includes(i)?" feito":""}"><input type="checkbox" data-desafio="${i}" ${f.includes(i)?"checked":""}><span>${esc(t)}</span><span class="cdet">${i+1}</span></label>`).join("")}
-  </details>`})()}`}
+  </details>`})()}
+  <details class="secao sosDet" style="margin-top:24px">
+    <summary class="cab2" style="cursor:pointer;list-style:none">Ajustes do painel<span class="nota">áreas e questionário</span></summary>
+    <div style="border-top:1px solid var(--line)">
+      ${[["devocional","Devocional","A Palavra, salmos e diário espiritual"],["nofap","NoFap","Contador de reboot e diário de transmutação"]].map(([id,n,d])=>
+        `<label class="crow${modOn(id)?" feito":""}"><input type="checkbox" data-modulo="${id}" ${modOn(id)?"checked":""}><span>${n}<span class="cdet" style="display:block;font-weight:400">${d}</span></span></label>`).join("")}
+      <div style="padding:14px 18px"><button class="bt ghost" data-refazerq="1">Refazer o questionário</button></div>
+    </div>
+  </details>`}
 
 const LIVRO_CATS=[
   ["cat:dinheiro","Dinheiro & Negócios"],
