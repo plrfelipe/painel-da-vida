@@ -1256,6 +1256,9 @@ function abrirModalLivro(id){
       <div><label>Status</label><select id="lvS">
         ${["fila","lendo","lidos","reco","desejos"].map(st=>`<option value="${st}" ${ed&&ed.status===st?"selected":""}>${ST_NOME[st]}</option>`).join("")}
       </select></div>
+      <div><label>Capa (link da imagem) — opcional</label>
+        <input id="lvCapa" type="url" inputmode="url" placeholder="Cole o endereço de uma imagem de capa" value="${ed?esc(ed.capa||""):""}">
+        <div style="font-size:11px;color:var(--dim);margin-top:5px">Busque a capa no Google Imagens, clique com o botão direito e escolha “Copiar endereço da imagem”. Sem capa, o card mostra o título.</div></div>
     </div>
     <div class="pvModalBts">${ed?`<button class="bt ghost" data-mapaga style="margin-right:auto;color:var(--err);border-color:rgba(248,81,73,.35)">Apagar</button>`:""}<button class="bt ghost" data-mcancela>Cancelar</button><button class="bt" data-msalva>Salvar</button></div>
   </div>`;
@@ -1265,11 +1268,12 @@ function abrirModalLivro(id){
     const a=ov.querySelector("#lvA").value.trim();
     const pgs=Math.max(1,parseInt(ov.querySelector("#lvP").value,10)||0);
     const cat=ov.querySelector("#lvC").value, status=ov.querySelector("#lvS").value;
+    const capa=urlCapa(ov.querySelector("#lvCapa").value);
     if(!t||!pgs)return;
-    if(ed){Object.assign(ed,{t,a,pgs,cat,status});
+    if(ed){Object.assign(ed,{t,a,pgs,cat,status,capa});
       if(E.estudo.pg&&E.estudo.pg[ed.id]>pgs)E.estudo.pg[ed.id]=pgs;
       salvar();fechar();pintar();toast(`<span class="tok">✓</span> ${esc(t)} atualizado`);return}
-    E.biblioteca.push({id:idLivro(t),t,a,pgs,cat,status});
+    E.biblioteca.push({id:idLivro(t),t,a,pgs,cat,status,capa});
     if(filtroLivro!==status&&!filtroLivro.startsWith("cat:")){filtroLivro=status;ls.set("pvFiltroLivro",filtroLivro)}
     salvar();fechar();pintar();
     toast(`<span class="tok">✓</span> ${esc(t)} entrou na sua biblioteca`)};
@@ -1284,6 +1288,10 @@ function abrirModalLivro(id){
     else if(e.target.closest("[data-msalva]"))salvar_()});
   ov.addEventListener("keydown",e=>{if(e.key==="Enter")salvar_();if(e.key==="Escape")fechar()});
   document.body.appendChild(ov);ov.querySelector("#lvT").focus()}
+
+/* so aceita imagem por http(s); qualquer outra coisa vira capa vazia */
+function urlCapa(v){const u=String(v||"").trim();
+  return /^https?:\/\/[^\s"'<>]+$/i.test(u)?u:""}
 
 /* id curto e único a partir do título — é a chave das páginas lidas */
 /* itens editáveis (hábitos/promessas) precisam de id estável a partir do nome */
@@ -1695,7 +1703,7 @@ function pillsTopo(){
   return`<div class="tbar">
     <span class="tpill" title="${MODO==="server"?"Dados da sua conta":"Conectando à sua conta"}"><i class="${MODO==="server"?"on pulsa":""}"></i>${MODO==="server"?"Minha conta":"Conectando"}</span>
     <span class="tpill">${plano}</span>
-    <span class="tpill">${brasil}</span></div>`}
+    <span class="tpill" data-vplano="1" style="cursor:pointer" title="Seu ciclo de 90 dias">${brasil}</span></div>`}
 
 const avisoLocal=()=>"";
 
@@ -2019,6 +2027,13 @@ function vMarcos(){
       ${mc.itens.map((t,i)=>`<label class="crow${E.marcos[mc.id+"-"+i]?" feito":""}"><input type="checkbox" data-marco="${mc.id}-${i}" ${E.marcos[mc.id+"-"+i]?"checked":""}><span>${esc(t)}</span></label>`).join("")}
       <div class="mbarra">${barra(feitos/mc.itens.length*100,corrente&&feitos<mc.itens.length)}</div>
     </div>`}).join("")}
+  <div class="secao">
+    <div class="cab2">Áreas do painel<span class="nota">o que fica no menu</span></div>
+    ${[["devocional","Devocional","A Palavra, salmos e diário espiritual"],
+       ["nofap","NoFap","Contador de reboot e diário de transmutação"]].map(([id,n,d])=>
+      `<label class="crow${modOn(id)?" feito":""}"><input type="checkbox" data-modulo="${id}" ${modOn(id)?"checked":""}>
+        <span>${n}<span class="cdet" style="display:block;font-weight:400">${d}</span></span></label>`).join("")}
+  </div>
   ${(()=>{
     const f=E.desafios.feitos,n=f.length;
     return`<details class="secao sosDet" style="margin-top:24px" data-detdesafios="1" ${desafiosAberto?"open":""}>
@@ -2069,7 +2084,7 @@ function vEstudo(){
     ${lista.length?lista.map(b=>{
       const p=Math.min(pg[b.id]||0,b.pgs),pct=b.pgs?Math.round(p/b.pgs*100):0;
       return`<div class="bCard" draggable="true" data-arrasta="${b.id}">
-        <div class="bCapa"><span class="bPgs">${b.pgs}p</span>${b.capa?`<img src="${b.capa}" alt="${esc(b.t)}" loading="lazy">`
+        <div class="bCapa"><span class="bPgs">${b.pgs}p</span>${urlCapa(b.capa)?`<img src="${urlCapa(b.capa)}" alt="${esc(b.t)}" loading="lazy">`
           :`<span class="semCapa">${esc(b.t)}</span>`}</div>
         <div class="bInfo">
           <span class="bt2">${esc(b.t)}</span>
@@ -3082,6 +3097,12 @@ document.addEventListener("click",ev=>{
     E.biblioteca.splice(i,1);
     if(E.estudo.pg)delete E.estudo.pg[b.id];
     salvar();pintar();toast(`${esc(b.t)} removido da biblioteca`);return}
+  if(ev.target.closest("[data-vplano]")){vista="marcos";ls.set("pvVista",vista);pintar();return}
+  const md=ev.target.closest("[data-modulo]");
+  if(md){const k=md.dataset.modulo;
+    E.perfil=E.perfil||{};E.perfil.modulos=E.perfil.modulos||{devocional:true,nofap:true};
+    E.perfil.modulos[k]=!modOn(k);salvar();pintar();
+    toast(`${k==="nofap"?"NoFap":"Devocional"} ${E.perfil.modulos[k]?"ligado":"desligado"}`);return}
   const tged=ev.target.closest("[data-toggleedit]");
   if(tged){const k=tged.dataset.toggleedit;
     if(k==="hab")habEditAberto=!habEditAberto;
