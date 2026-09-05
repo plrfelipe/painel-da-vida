@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" role="img" aria-label="Rápido e Devagar — Daniel Kahneman">
+<rect width="400" height="600" fill="#3a2f1c"/>
+<path d="M44 122 L74 66 L104 122 Z" fill="#e0a33c"/><circle cx="140" cy="96" r="28" fill="none" stroke="#e0a33c" stroke-width="4" stroke-opacity=".55"/>
+<text x="44" y="170" font-family="Plus Jakarta Sans,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="46" font-weight="700" letter-spacing="-1.2" fill="#faf4e6">Rápido</text><text x="44" y="225" font-family="Plus Jakarta Sans,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="46" font-weight="700" letter-spacing="-1.2" fill="#faf4e6">e Devagar</text>
+<line x1="44" y1="502" x2="356" y2="502" stroke="#faf4e6" stroke-opacity=".3" stroke-width="1"/>
+<text x="44" y="534" font-family="Plus Jakarta Sans,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="19" font-weight="500" fill="#faf4e6" fill-opacity=".8">Daniel Kahneman</text>
+</svg>

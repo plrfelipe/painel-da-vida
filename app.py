@@ -99,6 +99,13 @@ def route(env):
     if method=='GET' and path in ('/static/mantra.mp3','/static/mantra-grana.mp3'):
         # audio binario: sem charset
         return 200,(ROOT/Path(path).name).read_bytes(),'audio/mpeg'
+    if method=='GET' and path.startswith('/static/capas/'):
+        # capas dos livros iniciais: so nomes simples dentro de capas/, nada de subir diretorio
+        nome=path[len('/static/capas/'):]
+        if not re.fullmatch(r'[a-z0-9-]{1,40}\.svg',nome): raise APIError(404,'Nao encontrado.')
+        arquivo=ROOT/'capas'/nome
+        if not arquivo.is_file(): raise APIError(404,'Nao encontrado.')
+        return 200,arquivo.read_bytes(),'image/svg+xml; charset=utf-8'
     if path not in ('/api/estado','/api/falar','/api/biblia','/abrir'):
         raise APIError(404,'Não encontrado.')
     token,user=identity(env)

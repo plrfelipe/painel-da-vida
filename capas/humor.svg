@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" role="img" aria-label="A Mente Vencendo o Humor — Greenberger &amp; Padesky">
+<rect width="400" height="600" fill="#152e33"/>
+<polyline points="44,124 74,110 104,116 134,84 164,66" fill="none" stroke="#4fb0bd" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="164" cy="66" r="6" fill="#4fb0bd"/>
+<text x="44" y="170" font-family="Plus Jakarta Sans,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="42" font-weight="700" letter-spacing="-1.2" fill="#e9f6f7">A Mente</text><text x="44" y="221" font-family="Plus Jakarta Sans,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="42" font-weight="700" letter-spacing="-1.2" fill="#e9f6f7">Vencendo</text><text x="44" y="272" font-family="Plus Jakarta Sans,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="42" font-weight="700" letter-spacing="-1.2" fill="#e9f6f7">o Humor</text>
+<line x1="44" y1="502" x2="356" y2="502" stroke="#e9f6f7" stroke-opacity=".3" stroke-width="1"/>
+<text x="44" y="534" font-family="Plus Jakarta Sans,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="19" font-weight="500" fill="#e9f6f7" fill-opacity=".8">Greenberger &amp; Padesky</text>
+</svg>

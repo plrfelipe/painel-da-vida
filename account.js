@@ -59,6 +59,36 @@ window.PV = (() => {
   if(!response.ok){const j=await response.json().catch(()=>({}));const e=new Error(j.erro||'Não foi possível concluir.');e.status=response.status;throw e}
   return response;
  };
+ pv.uploadPdf=async(file,bookId)=>{
+  if(!client||!user)throw new Error('Entre novamente para enviar o PDF.');
+  if(!file||!(file.type==='application/pdf'||/\.pdf$/i.test(file.name||'')))throw new Error('Escolha um arquivo PDF.');
+  if(file.size>25*1024*1024)throw new Error('O PDF pode ter no máximo 25 MB.');
+  const safe=String(bookId||'livro').toLowerCase().replace(/[^a-z0-9-]/g,'-').slice(0,60)||'livro';
+  const path=`${user.id}/${safe}.pdf`;
+  const {error}=await client.storage.from('reading-pdfs').upload(path,file,
+    {upsert:true,contentType:'application/pdf',cacheControl:'3600'});
+  if(error)throw new Error('Não foi possível enviar o PDF. Tente novamente.');
+  return path;
+ };
+ pv.pdfUrl=async path=>{
+  if(!client||!user||!String(path||'').startsWith(user.id+'/'))throw new Error('PDF inválido.');
+  const {data,error}=await client.storage.from('reading-pdfs').createSignedUrl(path,3600);
+  if(error||!data?.signedUrl)throw new Error('Não foi possível abrir o PDF.');
+  return data.signedUrl;
+ };
+ pv.deletePdf=async path=>{
+  if(!client||!user||!String(path||'').startsWith(user.id+'/'))return;
+  const {error}=await client.storage.from('reading-pdfs').remove([path]);
+  if(error)throw new Error('Não foi possível remover o PDF.');
+ };
+ pv.updateName=async name=>{
+  if(!client||!user)throw new Error('Entre novamente para editar seu nome.');
+  const clean=String(name||'').trim().slice(0,60);
+  if(!clean)throw new Error('Digite seu nome.');
+  const {data,error}=await client.auth.updateUser({data:{...(user.user_metadata||{}),name:clean}});
+  if(error)throw new Error('Não foi possível atualizar seu nome.');
+  user=data.user;return clean;
+ };
  pv.start=async()=>{
   el('auth-register').onclick=()=>showMode('signup');el('auth-reset').onclick=()=>showMode('reset');el('auth-back').onclick=()=>showMode('login');
   const btExp=el('account-export'); if(btExp)btExp.onclick=exportData;   // sai da barra; a exportação vive na mensagem de erro

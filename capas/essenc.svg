@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" role="img" aria-label="Essencia- lismo — Greg McKeown">
+<rect width="400" height="600" fill="#1d2b38"/>
+<rect x="44" y="66" width="4" height="56" fill="#5fb3a1" fill-opacity="0.25"/><rect x="61" y="66" width="4" height="49" fill="#5fb3a1" fill-opacity="0.38"/><rect x="78" y="66" width="4" height="42" fill="#5fb3a1" fill-opacity="0.51"/><rect x="95" y="66" width="4" height="35" fill="#5fb3a1" fill-opacity="0.64"/><rect x="112" y="66" width="4" height="28" fill="#5fb3a1" fill-opacity="0.77"/><rect x="129" y="66" width="4" height="21" fill="#5fb3a1" fill-opacity="0.90"/><rect x="145" y="66" width="4" height="56" fill="#5fb3a1"/>
+<text x="44" y="170" font-family="Plus Jakarta Sans,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="46" font-weight="700" letter-spacing="-1.2" fill="#f2f5f7">Essencia-</text><text x="44" y="225" font-family="Plus Jakarta Sans,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="46" font-weight="700" letter-spacing="-1.2" fill="#f2f5f7">lismo</text>
+<line x1="44" y1="502" x2="356" y2="502" stroke="#f2f5f7" stroke-opacity=".3" stroke-width="1"/>
+<text x="44" y="534" font-family="Plus Jakarta Sans,Helvetica Neue,Helvetica,Arial,sans-serif" font-size="19" font-weight="500" fill="#f2f5f7" fill-opacity=".8">Greg McKeown</text>
+</svg>
