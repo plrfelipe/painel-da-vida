@@ -115,6 +115,21 @@ body.min .rodape{justify-content:center;gap:0;padding:14px 0}.contaInfo p{font-s
 body.min .contaMenu:not([hidden]){display:flex;left:64px}
 .privProtecao{display:flex;gap:14px;padding:18px}.privProtecao>svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--ok);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.privProtecao b{display:block;font-size:var(--fs-h3);font-weight:600;margin-bottom:5px}.privProtecao p{max-width:680px;color:var(--dim);font-size:var(--fs-corpo);line-height:1.65}.privSelos{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.privSelos span{border:1px solid var(--line);border-radius:var(--r-pill);padding:4px 10px;color:var(--dim);font-size:var(--fs-apoio)}
 .privLinha{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line)}.privLinha>div{min-width:0;flex:1}.privLinha b{display:block;font-size:var(--fs-corpo);font-weight:600}.privLinha span{display:block;color:var(--dim);font-size:var(--fs-apoio);margin-top:2px;overflow:hidden;text-overflow:ellipsis}.privLinha .bt{flex:none}.privLinha.perigo .bt{color:var(--err);border-color:color-mix(in srgb,var(--err) 35%,transparent)}
+/* Novidades: linha do tempo que sobe — o item mais novo fica no alto, com o ponto verde */
+.novTl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column-reverse;gap:16px}
+.novTl li{position:relative;padding-left:23px;opacity:0;animation:novSobe .42s cubic-bezier(.16,1,.3,1) both}
+.novTl li::before{content:"";position:absolute;left:4px;top:16px;bottom:-19px;width:1px;background:var(--line)}
+.novTl li:first-child::before{display:none}
+.novPt{position:absolute;left:0;top:5px;width:9px;height:9px;border-radius:50%;border:1px solid var(--line);background:var(--card)}
+.novTl li:last-child .novPt{border-color:transparent;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 16%,transparent)}
+.novTopo{display:flex;align-items:baseline;gap:9px}
+.novTopo b{font-size:var(--fs-corpo);font-weight:600;color:var(--tx)}
+.novTopo time{margin-left:auto;flex:none;font-size:var(--fs-mini);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.novTl p{margin-top:3px;font-size:var(--fs-apoio);color:var(--dim);line-height:1.6}
+@keyframes novSobe{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.ajudaMail{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 13px;border:1px solid var(--line);border-radius:var(--r-pill);color:var(--tx);font-size:var(--fs-corpo);font-weight:600;text-decoration:none}
+.ajudaMail:hover{border-color:var(--w22)}
+.ajudaMail i{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
 .av.comFoto,.configAvatar.comFoto{background-position:center;background-size:cover;background-repeat:no-repeat;color:transparent}.configFotoInfo{display:flex;align-items:center;gap:12px}.configFotoInfo .configAvatar{width:46px;height:46px;border-radius:50%;background-color:var(--w1);display:flex;align-items:center;justify-content:center;flex:none;font-size:var(--fs-h3);font-weight:600}.configFotoAcoes{display:flex;flex:none!important;gap:7px;justify-content:flex-end}.configFotoAcoes .bt{white-space:nowrap}@media(max-width:640px){.configFotoLinha{align-items:flex-start;flex-direction:column}.configFotoAcoes{justify-content:flex-start;width:100%}}
 
 main{margin-left:var(--w);transition:margin-left .18s ease;flex:1;min-width:0;padding:30px 33px;max-width:1200px}
@@ -866,7 +881,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
     <hr>
     <button class="contaAcao"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2V5Zm9-2h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5V3Z"/></svg><span>Documentação</span></button>
     <button class="contaAcao" data-account-action="privacidade"><svg viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.5c0 5.2-3.4 8.4-8 10-4.6-1.6-8-4.8-8-10V6l8-3.5Zm0 2.2L6 7.3v4.2c0 3.9 2.3 6.5 6 7.9 3.7-1.4 6-4 6-7.9V7.3l-6-2.6Zm-1 5.1h2v5h-2v-5Zm0-2.7h2v1.7h-2V7.1Z"/></svg><span>Privacidade</span></button>
-    <button class="contaAcao"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10S2 17.523 2 12Zm10-3a1.5 1.5 0 0 0-1.5 1.5 1 1 0 1 1-2 0A3.5 3.5 0 1 1 13 13.663V14a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1 1.5 1.5 0 1 0 0-3Zm0 9a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 12 18Z" clip-rule="evenodd"/></svg><span>Ajuda</span></button>
+    <button class="contaAcao" data-account-action="ajuda"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10S2 17.523 2 12Zm10-3a1.5 1.5 0 0 0-1.5 1.5 1 1 0 1 1-2 0A3.5 3.5 0 1 1 13 13.663V14a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1 1.5 1.5 0 1 0 0-3Zm0 9a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 12 18Z" clip-rule="evenodd"/></svg><span>Ajuda</span></button>
     <hr class="ultimo">
     <button id="account-logout" class="contaAcao"><svg viewBox="0 0 24 24"><path d="M4 5a3 3 0 0 1 3-3h5a1 1 0 1 1 0 2H7a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5a1 1 0 1 1 0 2H7a3 3 0 0 1-3-3V5Zm12.293 3.293a1 1 0 0 1 1.414 0l3 3a1 1 0 0 1 0 1.414l-3 3a1 1 0 0 1-1.414-1.414L17.586 13H10a1 1 0 1 1 0-2h7.586l-1.293-1.293a1 1 0 0 1 0-1.414Z"/></svg><span>Sair do painel</span></button>
   </section>
@@ -1110,6 +1125,7 @@ function aplicarAtualizacoesGlobais(){
     mudou=true;
   }
   return mudou}
+const EMAIL_CONTATO="suporte@odarkflow.online";
 const mesIso=d=>iso(d).slice(0,7);
 const NOME_MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 let E=normalizar({}),MODO="cloud",ultimoTexto="",USUARIO_NOME="",USUARIO_EMAIL="",USUARIO_AVATAR="";
@@ -1301,6 +1317,22 @@ function abrirModalInfo(titulo,conteudo){
   ov.addEventListener("click",e=>{if(e.target===ov||e.target.closest("[data-mcancela]"))fechar()});
   ov.addEventListener("keydown",e=>{if(e.key==="Escape")fechar()});
   document.body.appendChild(ov);ov.querySelector("button").focus()}
+
+/* As tres ultimas novidades, da mais antiga para a mais nova: o CSS inverte a
+   ordem e a lista sobe, deixando a mais recente no alto com o ponto verde.
+   Ao publicar algo novo, acrescente no fim e apague a primeira. */
+const NOVIDADES=[
+ {d:"05 set",t:"Biblioteca com os seus PDFs",p:"Seis livros para começar, capa por link e o arquivo do livro guardado privado na sua conta."},
+ {d:"05 set",t:"Hábitos, promessas e metas editáveis",p:"O questionário deixou de ser a última palavra: dá para acrescentar, renomear e apagar quando quiser."},
+ {d:"06 set",t:"Foto de perfil",p:"Envie a sua foto em Configurações → Conta. Ela aparece na lateral e no menu, e fica visível só para você."}];
+function novidadesHTML(){
+ return`<ol class="novTl">${NOVIDADES.slice(-3).map((n,i)=>
+  `<li style="animation-delay:${i*110}ms"><span class="novPt"></span>
+    <div class="novTopo"><b>${esc(n.t)}</b><time>${esc(n.d)}</time></div>
+    <p>${esc(n.p)}</p></li>`).join("")}</ol>`}
+function ajudaHTML(){
+ return`<p>Ficou com dúvida em alguma parte do painel, achou um erro ou quer pedir algo específico? Escreva contando o que você tentou fazer e em que tela — assim a resposta vai direto ao ponto.</p>
+  <a class="ajudaMail" href="mailto:${EMAIL_CONTATO}"><i></i>${EMAIL_CONTATO}</a>`}
 
 
 const fmtRG=v=>"R$"+v.toLocaleString("pt-BR",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
@@ -3396,7 +3428,8 @@ document.addEventListener("click",async ev=>{
       vista="config";ls.set("pvVista",vista);pintar();scrollTo({top:0,behavior:"smooth"})
     }else if(acaoConta.dataset.accountAction==="privacidade"){
       vista="privacidade";ls.set("pvVista",vista);pintar();scrollTo({top:0,behavior:"smooth"})
-    }else if(acaoConta.dataset.accountAction==="novidades")abrirModalInfo("Novidades do painel","<p>O painel agora tem uma biblioteca inicial com cinco livros, PDFs particulares, treinos editáveis, visão automática do mês e um menu de conta mais completo.</p><p>As melhorias chegam automaticamente para todas as contas.</p>");
+    }else if(acaoConta.dataset.accountAction==="novidades")abrirModalInfo("Novidades do painel",novidadesHTML());
+    else if(acaoConta.dataset.accountAction==="ajuda")abrirModalInfo("Ajuda",ajudaHTML());
     return}
   if(!menuConta.hidden&&!ev.target.closest("#account-menu")){menuConta.hidden=true;gatilhoConta.setAttribute("aria-expanded","false")}
   const recarregar=ev.target.closest("[data-recarregar]");
