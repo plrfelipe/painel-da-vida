@@ -1,4 +1,5 @@
 .auth-locked>aside,.auth-locked>main,.auth-locked>.micBt{display:none!important}
+.auth-checking>#auth-screen{visibility:hidden}
 #auth-screen{min-height:100dvh;display:grid;place-items:center;padding:36px 24px;background:var(--bg);color:var(--tx);width:100%}
 #auth-screen[hidden]{display:none}.auth-card{width:min(100%,360px);padding:0;border:0;border-radius:0;background:transparent}
 .auth-card .logoTx{display:block;margin-bottom:42px;color:var(--tx);font-size:15px;font-weight:600;letter-spacing:-.1px}

@@ -31,15 +31,15 @@ window.PV = (() => {
  }
  async function unlock(session){
   if(opening)return;
-  if(!session){document.body.classList.add('auth-locked');el('auth-screen').hidden=false;return;}
+  if(!session){document.body.classList.add('auth-locked');document.body.classList.remove('auth-checking');el('auth-screen').hidden=false;return;}
   if(user&&user.id!==session.user.id){location.replace('/');return;}
-  if(recovering){user=session.user;showMode('password');return;}
+  if(recovering){user=session.user;document.body.classList.remove('auth-checking');showMode('password');return;}
   if(user?.id===session.user.id&&!document.body.classList.contains('auth-locked'))return;
   opening=true;user=session.user;
   try{
    await pv.onReady(user);
    el('auth-password').value='';
-   document.body.classList.remove('auth-locked');el('auth-screen').hidden=true;feedback('');
+   document.body.classList.remove('auth-locked','auth-checking');el('auth-screen').hidden=true;feedback('');
   }catch(error){feedback(error.message||friendly(error),true)}
   finally{opening=false}
  }
@@ -103,8 +103,8 @@ window.PV = (() => {
   el('auth-submit').disabled=true;
   try{
    const response=await fetch('/api/config',{cache:'no-store'});const config=await response.json();
-   if(!response.ok){feedback(config.erro||'Publicação em preparação.',true);return}
-   if(!window.supabase){feedback('Não foi possível carregar o acesso. Recarregue a página.',true);return}
+   if(!response.ok){document.body.classList.remove('auth-checking');feedback(config.erro||'Publicação em preparação.',true);return}
+   if(!window.supabase){document.body.classList.remove('auth-checking');feedback('Não foi possível carregar o acesso. Recarregue a página.',true);return}
    // A conta permanece conectada automaticamente neste aparelho.
    try{const k='painel-web-auth',antiga=sessionStorage.getItem(k);
      if(!localStorage.getItem(k)&&antiga)localStorage.setItem(k,antiga);sessionStorage.removeItem(k)}catch(_){}
@@ -147,7 +147,7 @@ window.PV = (() => {
    if(recovering&&!data.session)feedback('Abra o link de recuperação enviado para seu e-mail.',true);
    else{feedback('');await unlock(data.session)}
    el('auth-submit').disabled=false;
-  }catch(error){feedback('Não foi possível conectar. Recarregue a página para tentar novamente.',true)}
+  }catch(error){document.body.classList.remove('auth-checking');feedback('Não foi possível conectar. Recarregue a página para tentar novamente.',true)}
  };
  return pv;
 })();

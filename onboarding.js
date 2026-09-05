@@ -15,8 +15,7 @@ window.ONB = (() => {
   ov.innerHTML=`<div class="onbTransCentro"><div class="onbTransMarca">Painel <span>da Vida</span><i></i></div>
     <div class="onbTransLinha"><i></i></div><p>Preparando seu recomeço.</p></div>`;
   document.body.appendChild(ov);
-  const reduz=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  return new Promise(resolve=>setTimeout(()=>{ov.remove();resolve()},reduz?350:5050));
+  return new Promise(resolve=>setTimeout(()=>{ov.remove();resolve()},5000));
  }
 
  const HABITOS = [
