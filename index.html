@@ -2144,7 +2144,7 @@ function vMarcos(){
   <div class="cabecalho"><h1>Seu plano</h1>${pillsTopo()}</div>
   <div class="sub" style="margin-bottom:24px">Uma visão automática do que você está fazendo. Os números vêm dos seus registros no painel.</div>
   <div class="secao">
-    <div class="plTopo"><div><span class="l">Resumo de ${mes}</span><h2>Seu mês até agora</h2><p>Sem checklist inventado: esta visão muda conforme você treina, marca hábitos, lê, registra o peso e usa as outras áreas.</p></div><span class="tag verde">ATUALIZA SOZINHO</span></div>
+    <div class="plTopo"><div><span class="l">Resumo de ${mes}</span><h2>Seu mês até agora</h2><p>Seu progresso, registrado no dia a dia.</p></div><span class="tag verde">ATUALIZA SOZINHO</span></div>
     <div class="plGrade">
       <div class="plCard"><span class="l">Dias ativos</span><b>${r.ativos}</b><span>de ${r.datas.length} dias até hoje</span>${barra(r.ativos/r.datas.length*100,r.ativos>0&&r.ativos<r.datas.length)}</div>
       <div class="plCard"><span class="l">Hábitos</span><b>${r.pctHab}%</b><span>${r.habFeitos} de ${r.habTotal} marcações</span>${barra(r.pctHab,r.pctHab>0&&r.pctHab<100)}</div>
