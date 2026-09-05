@@ -1337,7 +1337,7 @@ function confeteNoCard(s){
  grade.appendChild(camada);
  // o estouro nasce no card que fechou e sobe para o vazio acima da semana
  const rg=grade.getBoundingClientRect(),rc=card.getBoundingClientRect();
- const larg=Math.min(Math.max(rc.width*3.4,340),rg.width+300);
+ const larg=Math.max(rc.width*1.5,170);   // estouro do tamanho do card
  cx.style.width=Math.round(larg)+"px";
  cx.style.left=Math.round(rc.left-rg.left+rc.width/2-larg/2)+"px";
  cx.style.bottom=Math.round(rg.bottom-rc.top-(larg*752/940)/2)+"px";   // centro do estouro na boca do card
