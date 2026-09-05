@@ -85,18 +85,16 @@ nav a:hover{background:var(--navHover);color:var(--tx)}
 nav a svg{width:20px;height:20px;fill:currentColor;flex:none}
 nav a.on{color:var(--tx);background:var(--navOn)}
 .breve{margin-left:auto;font-size:var(--fs-mini);border:1px solid var(--line);color:var(--dim);border-radius:var(--r-pill);padding:1px 7px}
-.rodape{position:static;margin:0 8px 4px;padding:10px 8px;display:flex;gap:9px;align-items:center;width:244px;border:0;border-radius:var(--r-nav);background:transparent;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
-.rodape:hover,.rodape[aria-expanded="true"]{background:var(--navHover)}
+.rodape{position:absolute;bottom:0;left:0;right:0;padding:14px 20px;display:flex;gap:10px;align-items:center;border:0;border-radius:var(--r-item);background:transparent;color:var(--tx);font:inherit;text-align:left;cursor:pointer;transition:background .12s}
+.rodape:hover{background:var(--navHover)}
 .rodape .rtx{min-width:0;flex:1}
-.rodape .contaSeta{width:15px;height:15px;flex:none;color:var(--dim);transition:transform .16s ease}
-.rodape[aria-expanded="true"] .contaSeta{transform:rotate(180deg)}
 .rodape .av{width:30px;height:30px;border-radius:50%;background:var(--w1);flex:none;
   display:flex;align-items:center;justify-content:center;font-weight:600;font-size:var(--fs-corpo)}
 .rodape b{font-size:var(--fs-corpo);font-weight:600;display:block;line-height:1.2;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rodape span{font-size:var(--fs-apoio);color:var(--dim);display:block;line-height:1.3;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rodapeCx{position:absolute;bottom:0;left:0;right:0;padding-bottom:4px}
+.rodapeCx{position:static}
 .temaCx{padding:0}
 .temaSel{display:inline-flex;gap:2px;background:var(--bg);border-radius:var(--r-item);padding:2px}
 .temaSel button{width:30px;height:28px;border:none;background:none;border-radius:var(--r-tag);color:var(--dim);
@@ -105,16 +103,16 @@ nav a.on{color:var(--tx);background:var(--navOn)}
 .temaSel button:hover{color:var(--tx)}
 .temaSel button.on{background:#303030;color:var(--tx)}
 :root.claro .temaSel button.on,:root:not(.escuro) .temaSel button.on{background:var(--navOn)}
-.contaMenu{position:absolute;left:8px;right:8px;top:410px;bottom:77px;z-index:8;display:flex;flex-direction:column;padding:10px;
-  overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:0 14px 36px rgba(0,0,0,.24)}
-.contaMenu[hidden]{display:none}.contaEmail{padding:2px 7px 9px;color:var(--dim);font-size:var(--fs-apoio);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.contaMenu .temaSel{margin:0 7px 8px;width:max-content;background:var(--panel)}
-.contaPerfil{display:flex;align-items:center;gap:9px;padding:7px 8px 9px;min-width:0;width:100%;border:0;border-radius:var(--r-item);background:transparent;color:var(--tx);font:inherit;cursor:pointer}.contaPerfil:hover{background:var(--navHover)}.contaPerfil .av{width:30px;height:30px;border-radius:50%;background:var(--w1);flex:none;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:var(--fs-corpo)}
+.contaMenu{position:fixed;left:8px;bottom:72px;width:250px;z-index:40;display:flex;flex-direction:column;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.contaMenu[hidden]{display:none}.contaEmail{padding:8px 10px 6px;color:#8f8f8f;font-size:var(--fs-nav);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.contaMenu .temaSel{margin:0 10px 6px;width:max-content;background:var(--bg)}
+.contaPerfil{display:flex;align-items:center;gap:10px;padding:8px 12px;min-width:0;width:100%;border:0;border-radius:var(--r-item);background:transparent;color:var(--tx);font:inherit;cursor:pointer}.contaPerfil:hover{background:var(--navHover)}.contaPerfil .av{width:28px;height:28px;border-radius:50%;background:var(--w1);flex:none;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:var(--fs-corpo)}
 .contaPerfil .rtx{min-width:0;flex:1;text-align:left}.contaPerfil b{display:block;font-size:var(--fs-corpo);font-weight:600;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.contaPerfil span{display:block;margin-top:3px;font-size:var(--fs-apoio);line-height:1.3;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .contaMenu hr{border:0;border-top:1px solid var(--line);margin:6px 0}.contaMenu hr.ultimo{margin-top:auto}
-.contaAcao{width:100%;min-height:38px;border:0;border-radius:var(--r-item);background:transparent;color:var(--tx);display:flex;align-items:center;gap:10px;padding:0 9px;font:inherit;font-size:var(--fs-corpo);text-align:left;cursor:pointer}
-.contaAcao:hover{background:var(--navHover)}.contaAcao svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--dim);flex:none}.contaAcao span{flex:1}.contaNovo{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
-body.min .rodape{width:42px;margin:0 8px 4px;justify-content:center;padding:10px 0}.contaInfo p{font-size:var(--fs-corpo);color:var(--dim);line-height:1.65}.contaInfo p+p{margin-top:10px}
+.contaAcao{width:100%;border:0;border-radius:var(--r-item);background:transparent;color:var(--tx);display:flex;align-items:center;gap:10px;padding:8px 12px;font:inherit;font-size:var(--fs-nav);letter-spacing:-.16px;text-align:left;cursor:pointer}
+.contaAcao:hover{background:var(--navHover)}.contaAcao svg{width:20px;height:20px;fill:currentColor;stroke:none;color:var(--tx);flex:none}.contaAcao span{flex:1}
+body.min .rodape{justify-content:center;gap:0;padding:14px 0}.contaInfo p{font-size:var(--fs-corpo);color:var(--dim);line-height:1.65}.contaInfo p+p{margin-top:10px}
+body.min .contaMenu:not([hidden]){display:flex;left:64px}
 
 main{margin-left:var(--w);transition:margin-left .18s ease;flex:1;min-width:0;padding:30px 33px;max-width:1200px}
 h1{font-size:var(--fs-h1);font-weight:590;letter-spacing:.01em;color:var(--tx);margin-bottom:21px}
@@ -860,14 +858,14 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
     </div></div>
     <button class="contaPerfil" data-editarperfil="1" title="Editar seu nome"><div class="av" id="account-menu-initial">P</div><div class="rtx"><b id="account-menu-name">Minha conta</b><span>Meu Painel da Vida</span></div></button>
     <hr>
-    <button class="contaAcao" data-account-action="configuracoes"><svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 8.94 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.57 15 1.7 1.7 0 0 0 3 14H3v-4h.08A1.7 1.7 0 0 0 4.6 8.94a1.7 1.7 0 0 0-.34-1.88L4.2 7l2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.57 1.7 1.7 0 0 0 10 3V3h4v.08A1.7 1.7 0 0 0 15.06 4.6a1.7 1.7 0 0 0 1.88-.34L17 4.2 19.83 7l-.06.06A1.7 1.7 0 0 0 19.43 9 1.7 1.7 0 0 0 21 10h.08v4H21a1.7 1.7 0 0 0-1.6 1Z"/></svg><span>Configurações</span></button>
-    <button class="contaAcao" data-account-action="novidades"><svg viewBox="0 0 24 24"><path d="m12 3-1.2 4.1a5 5 0 0 1-3.7 3.7L3 12l4.1 1.2a5 5 0 0 1 3.7 3.7L12 21l1.2-4.1a5 5 0 0 1 3.7-3.7L21 12l-4.1-1.2a5 5 0 0 1-3.7-3.7Z"/></svg><span>Novidades do painel</span><i class="contaNovo" aria-label="Há novidades"></i></button>
-    <button class="contaAcao" data-account-action="ajuda"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.5 2.5 0 0 1 4.85.85c0 1.65-2.55 2.05-2.55 3.65M12 17h.01"/></svg><span>Ajuda e suporte</span></button>
+    <button class="contaAcao" data-account-action="configuracoes"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M11.568 3.5a1 1 0 0 0-.863.494l-.811 1.381A3.001 3.001 0 0 1 7.33 6.856l-1.596.013a1 1 0 0 0-.858.501l-.439.761a1 1 0 0 0-.004.992l.792 1.4a3 3 0 0 1 0 2.954l-.792 1.4a1 1 0 0 0 .004.992l.439.76a1 1 0 0 0 .858.502l1.596.013a3 3 0 0 1 2.564 1.48l.811 1.382a1 1 0 0 0 .863.494h.87a1 1 0 0 0 .862-.494l.812-1.381a3.001 3.001 0 0 1 2.563-1.481l1.596-.013a1 1 0 0 0 .86-.501l.438-.761a1 1 0 0 0 .004-.992l-.793-1.4a3 3 0 0 1 0-2.954l.793-1.4a1 1 0 0 0-.004-.992l-.439-.76a1 1 0 0 0-.858-.502l-1.597-.013a3 3 0 0 1-2.563-1.48L13.3 3.993a1 1 0 0 0-.862-.494h-.87ZM8.98 2.981A3.001 3.001 0 0 1 11.568 1.5h.87c1.064 0 2.049.564 2.588 1.481l.811 1.382a1 1 0 0 0 .855.494l1.596.013a3 3 0 0 1 2.575 1.502l.44.76a3 3 0 0 1 .011 2.975l-.792 1.4a1 1 0 0 0 0 .985l.792 1.401a3 3 0 0 1-.012 2.974l-.439.761a3.001 3.001 0 0 1-2.575 1.503l-1.597.012a1 1 0 0 0-.854.494l-.811 1.382a3.001 3.001 0 0 1-2.588 1.481h-.87a3.001 3.001 0 0 1-2.588-1.481l-.811-1.382a1 1 0 0 0-.855-.494l-1.596-.012a3.001 3.001 0 0 1-2.576-1.503l-.438-.76a3 3 0 0 1-.013-2.975l.793-1.4a1 1 0 0 0 0-.985l-.793-1.4a3 3 0 0 1 .013-2.975l.438-.761A3.001 3.001 0 0 1 5.718 4.87l1.596-.013a1 1 0 0 0 .855-.494l.81-1.382Z" clip-rule="evenodd"/><path fill-rule="evenodd" d="M12.003 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM8.502 12a3.5 3.5 0 1 1 7 .001 3.5 3.5 0 0 1-7-.001Z" clip-rule="evenodd"/></svg><span>Configurações</span></button>
+    <button class="contaAcao" data-account-action="novidades"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2V5Zm9-2h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5V3Z"/></svg><span>Novidades do painel</span></button>
+    <button class="contaAcao" data-account-action="ajuda"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10S2 17.523 2 12Zm10-3a1.5 1.5 0 0 0-1.5 1.5 1 1 0 1 1-2 0A3.5 3.5 0 1 1 13 13.663V14a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1 1.5 1.5 0 1 0 0-3Zm0 9a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 12 18Z" clip-rule="evenodd"/></svg><span>Ajuda e suporte</span></button>
     <hr class="ultimo">
-    <button id="account-logout" class="contaAcao"><svg viewBox="0 0 24 24"><path d="M15 17l5-5-5-5M20 12H9M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/></svg><span>Sair do painel</span></button>
+    <button id="account-logout" class="contaAcao"><svg viewBox="0 0 24 24"><path d="M4 5a3 3 0 0 1 3-3h5a1 1 0 1 1 0 2H7a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5a1 1 0 1 1 0 2H7a3 3 0 0 1-3-3V5Zm12.293 3.293a1 1 0 0 1 1.414 0l3 3a1 1 0 0 1 0 1.414l-3 3a1 1 0 0 1-1.414-1.414L17.586 13H10a1 1 0 1 1 0-2h7.586l-1.293-1.293a1 1 0 0 1 0-1.414Z"/></svg><span>Sair do painel</span></button>
   </section>
   <div class="rodapeCx">
-  <button class="rodape" id="account-menu-trigger" type="button" aria-expanded="false" aria-controls="account-menu"><div class="av" id="account-initial">P</div><div class="rtx"><b id="account-name">Minha conta</b><span>Meu Painel da Vida</span></div><svg class="contaSeta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m7 10 5 5 5-5"/></svg></button>
+  <button class="rodape" id="account-menu-trigger" type="button" aria-expanded="false" aria-controls="account-menu"><div class="av" id="account-initial">P</div><div class="rtx"><b id="account-name">Minha conta</b><span>Meu Painel da Vida</span></div></button>
   </div>
 </aside>
 <main id="main"></main>
@@ -3325,9 +3323,6 @@ document.addEventListener("click",async ev=>{
   const menuConta=$("#account-menu"),gatilhoConta=$("#account-menu-trigger");
   if(ev.target.closest("#account-menu-trigger")){
     const abrir=menuConta.hidden;
-    if(abrir){
-      const lateral=document.querySelector("aside"),nav=$("#nav");
-      menuConta.style.top=Math.ceil(nav.getBoundingClientRect().bottom-lateral.getBoundingClientRect().top+12)+"px"}
     menuConta.hidden=!abrir;gatilhoConta.setAttribute("aria-expanded",String(abrir));return}
   const acaoConta=ev.target.closest("[data-account-action]");
   if(acaoConta){
