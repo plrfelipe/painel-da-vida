@@ -166,6 +166,7 @@ h1{font-size:var(--fs-h1);font-weight:590;letter-spacing:.01em;color:var(--tx);m
 .bt{border:none;border-radius:var(--r-pill);padding:8px 14px;font:500 12px "Plus Jakarta Sans",helvetica,sans-serif;
     cursor:pointer;background:var(--btBg);color:var(--btTx);text-align:center}
 .bt:hover{background:var(--btHover)}
+.bt:disabled{opacity:.35;cursor:default;pointer-events:none}
 .bt.ghost{background:none;border:1px solid var(--line);color:var(--dim)}
 .bt.ghost:hover{border-color:var(--w4);color:var(--tx);background:none}
 
@@ -1105,19 +1106,32 @@ function abrirQuestionario(){
 }
 function refazerQuestionario(){
   if(!window.ONB){toast('<span class="terr">Questionário indisponível.</span> Recarregue a página.');return}
-  if(!confirm("Refazer o questionário?\n\nHábitos, promessas, metas, rotina e direção passam a valer pelas novas respostas.\n\nSeu histórico continua: dias marcados, notas, diário, finanças, leitura, peso e devocional."))return;
-  const inicio=E.perfil&&E.perfil.inicio;
-  ONB.abrir(async montar=>{
-    E=normalizar(montar(E));
-    if(inicio)E.perfil.inicio=inicio;                 // não reinicia a contagem dos 90 dias
-    if(!E.biblioteca.length)E.biblioteca=BIBLIOTECA_INICIAL.map(b=>({...b}));
-    if(!E.mercado.itens.length)E.mercado.itens=MERCADO_BASE.map(i=>({...i}));
-    aplicarEstado(E);
-    salvar(); await flushSave();
-    if(PV.hasPending())throw new Error("Não foi possível salvar as respostas. Tente de novo.");
-    vista="dash"; ls.set("pvVista",vista); pintar();
-    toast('<span class="tok">✓</span> Questionário refeito');
-  });
+  document.querySelector(".pvModalOv")?.remove();
+  const ov=document.createElement("div");ov.className="pvModalOv";
+  ov.innerHTML=`<div class="pvModal"><div class="cab2">Reiniciar questionário<span class="nota">trava de segurança</span></div>
+    <div class="pvModalCorpo campo">
+      <p style="font-size:var(--fs-corpo);line-height:1.55;margin-bottom:14px">Você voltará à primeira tela. Rotina, hábitos, promessas, metas, direção e ficha de treino serão configurados novamente.</p>
+      <p style="font-size:var(--fs-apoio);line-height:1.5;color:var(--dim);margin-bottom:14px">Seu histórico de dias, finanças, leitura, devocional, desafios e pesagens será preservado.</p>
+      <label>Digite <b style="color:var(--tx)">RESET</b> para continuar</label><input id="resetPalavra" autocomplete="off" autocapitalize="characters" placeholder="RESET">
+      <div id="resetErro" style="font-size:11px;color:var(--err);margin-top:7px"></div>
+    </div>
+    <div class="pvModalBts"><button class="bt ghost" data-mcancela>Cancelar</button><button class="bt" data-resetconfirmar disabled>Reiniciar</button></div></div>`;
+  const fechar=()=>ov.remove(),inp=ov.querySelector("#resetPalavra"),bt=ov.querySelector("[data-resetconfirmar]");
+  inp.addEventListener("input",()=>{bt.disabled=inp.value.trim().toUpperCase()!=="RESET"});
+  const confirmar=async()=>{
+    if(inp.value.trim().toUpperCase()!=="RESET")return;
+    bt.disabled=true;bt.textContent="Reiniciando…";
+    E.perfil=E.perfil&&typeof E.perfil==="object"?E.perfil:{};
+    for(const k of ["onboarding","acordar","dormir","treinoDias","distracao","mapa","modulos"])delete E.perfil[k];
+    E.direcao={anti:"",visao:""};E.metas=[];E.habitos=[];E.promessas=[];
+    delete E.rotina;delete E.treinos;if(E.corpo)delete E.corpo.meta;
+    salvar();await flushSave();
+    if(PV.hasPending()){ov.querySelector("#resetErro").textContent="Não foi possível salvar o reinício. Tente novamente.";bt.disabled=false;bt.textContent="Reiniciar";return}
+    vista="dash";ls.set("pvVista",vista);fechar();await abrirQuestionario()
+  };
+  ov.addEventListener("click",e=>{if(e.target===ov||e.target.closest("[data-mcancela]"))fechar();else if(e.target.closest("[data-resetconfirmar]"))confirmar()});
+  ov.addEventListener("keydown",e=>{if(e.key==="Escape")fechar();if(e.key==="Enter"&&!bt.disabled)confirmar()});
+  document.body.appendChild(ov);inp.focus();
 }
 function salvar(){pendente=J(E);saveError=false;clearTimeout(salvarTimer);salvarTimer=setTimeout(flushSave,300)}
 async function flushSave(){
@@ -2174,7 +2188,7 @@ function vMarcos(){
     <div style="border-top:1px solid var(--line)">
       ${[["devocional","Devocional","A Palavra, salmos e diário espiritual"],["nofap","NoFap","Contador de reboot e diário de transmutação"]].map(([id,n,d])=>
         `<label class="crow${modOn(id)?" feito":""}"><input type="checkbox" data-modulo="${id}" ${modOn(id)?"checked":""}><span>${n}<span class="cdet" style="display:block;font-weight:400">${d}</span></span></label>`).join("")}
-      <div style="padding:14px 18px"><button class="bt ghost" data-refazerq="1">Refazer o questionário</button></div>
+      <div style="padding:14px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="bt ghost" data-refazerq="1">Reiniciar questionário</button><span class="nota">exige digitar RESET</span></div>
     </div>
   </details>`}
 

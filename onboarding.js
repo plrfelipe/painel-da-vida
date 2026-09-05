@@ -312,7 +312,12 @@ window.ONB = (() => {
   const peso = parseFloat(String(resp.peso||'').replace(',','.'));
   const pesoMeta = parseFloat(String(resp.pesoMeta||'').replace(',','.'));
   e.corpo = e.corpo && typeof e.corpo==='object' ? e.corpo : {};
-  if(peso>0){ e.corpo.peso = peso; e.corpo.pesagens = [{d: iso(hoje), kg: peso}] }
+  if(peso>0){
+    e.corpo.peso = peso;
+    e.corpo.pesagens = Array.isArray(e.corpo.pesagens) ? e.corpo.pesagens.filter(p=>p.d!==iso(hoje)) : [];
+    e.corpo.pesagens.push({d: iso(hoje), kg: peso});
+    e.corpo.pesagens.sort((a,b)=>a.d.localeCompare(b.d));
+  }
   if(pesoMeta>0) e.corpo.meta = pesoMeta;
 
   e.rotina = rotinaPessoal();
