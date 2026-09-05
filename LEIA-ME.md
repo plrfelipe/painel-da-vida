@@ -21,6 +21,8 @@ A área Saúde mantém a disposição original dos cartões, com o registro de r
 
 Os cinco livros iniciais incluem capa e PDF, acessível somente depois de entrar na conta. PDFs adicionados pela pessoa ficam privados no Supabase Storage. A integração com o Handy no Mac não está no pacote. NVI não está configurada; a leitura bíblica tenta a alternativa pública Almeida. Não há sincronização automática por consulta periódica: outra tela recebe os dados ao recarregar; se tentar salvar uma versão antiga, verá um conflito e poderá exportar suas alterações.
 
+Atualizações de conteúdo padrão usam uma versão gravada em `state.sistema.atualizacoes`. Cada atualização é aplicada uma única vez nas contas existentes e nas novas, acrescentando itens ausentes sem sobrescrever personalizações do usuário.
+
 Não existe modo offline nesta versão. A sessão fica no armazenamento da aba; fechar a aba pode exigir novo login. O aplicativo não guarda o estado pessoal no cache local.
 
 ## Publicar sem contratar VPS

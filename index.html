@@ -1052,6 +1052,16 @@ function normalizar(e){e=e&&typeof e==="object"?e:{};
   e.nofap={inicio:nf.inicio||hojeIso(),recaidas:Array.isArray(nf.recaidas)?nf.recaidas:[],
            recorde:+nf.recorde||0,transmutacao:nf.transmutacao||{}};
   return e}
+function aplicarAtualizacoesGlobais(){
+  E.sistema=E.sistema&&typeof E.sistema==="object"?E.sistema:{};
+  E.sistema.atualizacoes=E.sistema.atualizacoes&&typeof E.sistema.atualizacoes==="object"?E.sistema.atualizacoes:{};
+  if((+E.sistema.atualizacoes.bibliotecaPadrao||0)>=1)return false;
+  const titulo=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  for(const livro of BIBLIOTECA_INICIAL){
+    if(!E.biblioteca.some(atual=>atual.id===livro.id||titulo(atual.t)===titulo(livro.t)))E.biblioteca.push({...livro});
+  }
+  E.sistema.atualizacoes.bibliotecaPadrao=1;
+  return true}
 const mesIso=d=>iso(d).slice(0,7);
 const NOME_MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 let E=normalizar({}),MODO="cloud",ultimoTexto="",USUARIO_NOME="";
@@ -1064,8 +1074,8 @@ function aplicarEstado(e){
 }
 async function carregar(){
  const r=await PV.api("/api/estado"); const j=await r.json();
- PV.revision=j.revision; aplicarEstado(j.state); MODO="server"; pintar();
- if(j.revision===0){salvar();await flushSave();if(PV.hasPending())throw new Error("Não foi possível preparar sua conta. Tente entrar novamente.")}
+ PV.revision=j.revision; aplicarEstado(j.state); const atualizou=aplicarAtualizacoesGlobais();MODO="server"; pintar();
+ if(j.revision===0||atualizou){salvar();await flushSave();if(PV.hasPending())throw new Error("Não foi possível preparar sua conta. Tente entrar novamente.")}
  // conta nova: o questionário nasce antes do painel e é ele quem preenche tudo
  if(!E.perfil||!E.perfil.onboarding) await abrirQuestionario();
 }
