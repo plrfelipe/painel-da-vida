@@ -113,6 +113,8 @@ nav a.on{color:var(--tx);background:var(--navOn)}
 .contaAcao:hover{background:var(--navHover)}.contaAcao svg{width:20px;height:20px;fill:currentColor;stroke:none;color:var(--tx);flex:none}.contaAcao span{flex:1}
 body.min .rodape{justify-content:center;gap:0;padding:14px 0}.contaInfo p{font-size:var(--fs-corpo);color:var(--dim);line-height:1.65}.contaInfo p+p{margin-top:10px}
 body.min .contaMenu:not([hidden]){display:flex;left:64px}
+.privProtecao{display:flex;gap:14px;padding:18px}.privProtecao>svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--ok);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.privProtecao b{display:block;font-size:var(--fs-h3);font-weight:600;margin-bottom:5px}.privProtecao p{max-width:680px;color:var(--dim);font-size:var(--fs-corpo);line-height:1.65}.privSelos{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.privSelos span{border:1px solid var(--line);border-radius:var(--r-pill);padding:4px 10px;color:var(--dim);font-size:var(--fs-apoio)}
+.privLinha{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line)}.privLinha>div{min-width:0;flex:1}.privLinha b{display:block;font-size:var(--fs-corpo);font-weight:600}.privLinha span{display:block;color:var(--dim);font-size:var(--fs-apoio);margin-top:2px;overflow:hidden;text-overflow:ellipsis}.privLinha .bt{flex:none}.privLinha.perigo .bt{color:var(--err);border-color:color-mix(in srgb,var(--err) 35%,transparent)}
 
 main{margin-left:var(--w);transition:margin-left .18s ease;flex:1;min-width:0;padding:30px 33px;max-width:1200px}
 h1{font-size:var(--fs-h1);font-weight:590;letter-spacing:.01em;color:var(--tx);margin-bottom:21px}
@@ -860,7 +862,10 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
     <hr>
     <button class="contaAcao" data-account-action="configuracoes"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M11.568 3.5a1 1 0 0 0-.863.494l-.811 1.381A3.001 3.001 0 0 1 7.33 6.856l-1.596.013a1 1 0 0 0-.858.501l-.439.761a1 1 0 0 0-.004.992l.792 1.4a3 3 0 0 1 0 2.954l-.792 1.4a1 1 0 0 0 .004.992l.439.76a1 1 0 0 0 .858.502l1.596.013a3 3 0 0 1 2.564 1.48l.811 1.382a1 1 0 0 0 .863.494h.87a1 1 0 0 0 .862-.494l.812-1.381a3.001 3.001 0 0 1 2.563-1.481l1.596-.013a1 1 0 0 0 .86-.501l.438-.761a1 1 0 0 0 .004-.992l-.793-1.4a3 3 0 0 1 0-2.954l.793-1.4a1 1 0 0 0-.004-.992l-.439-.76a1 1 0 0 0-.858-.502l-1.597-.013a3 3 0 0 1-2.563-1.48L13.3 3.993a1 1 0 0 0-.862-.494h-.87ZM8.98 2.981A3.001 3.001 0 0 1 11.568 1.5h.87c1.064 0 2.049.564 2.588 1.481l.811 1.382a1 1 0 0 0 .855.494l1.596.013a3 3 0 0 1 2.575 1.502l.44.76a3 3 0 0 1 .011 2.975l-.792 1.4a1 1 0 0 0 0 .985l.792 1.401a3 3 0 0 1-.012 2.974l-.439.761a3.001 3.001 0 0 1-2.575 1.503l-1.597.012a1 1 0 0 0-.854.494l-.811 1.382a3.001 3.001 0 0 1-2.588 1.481h-.87a3.001 3.001 0 0 1-2.588-1.481l-.811-1.382a1 1 0 0 0-.855-.494l-1.596-.012a3.001 3.001 0 0 1-2.576-1.503l-.438-.76a3 3 0 0 1-.013-2.975l.793-1.4a1 1 0 0 0 0-.985l-.793-1.4a3 3 0 0 1 .013-2.975l.438-.761A3.001 3.001 0 0 1 5.718 4.87l1.596-.013a1 1 0 0 0 .855-.494l.81-1.382Z" clip-rule="evenodd"/><path fill-rule="evenodd" d="M12.003 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM8.502 12a3.5 3.5 0 1 1 7 .001 3.5 3.5 0 0 1-7-.001Z" clip-rule="evenodd"/></svg><span>Configurações</span></button>
     <button class="contaAcao" data-account-action="novidades"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2V5Zm9-2h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5V3Z"/></svg><span>Novidades do painel</span></button>
-    <button class="contaAcao" data-account-action="ajuda"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10S2 17.523 2 12Zm10-3a1.5 1.5 0 0 0-1.5 1.5 1 1 0 1 1-2 0A3.5 3.5 0 1 1 13 13.663V14a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1 1.5 1.5 0 1 0 0-3Zm0 9a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 12 18Z" clip-rule="evenodd"/></svg><span>Ajuda e suporte</span></button>
+    <hr>
+    <button class="contaAcao"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2V5Zm9-2h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5V3Z"/></svg><span>Documentação</span></button>
+    <button class="contaAcao" data-account-action="privacidade"><svg viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.5c0 5.2-3.4 8.4-8 10-4.6-1.6-8-4.8-8-10V6l8-3.5Zm0 2.2L6 7.3v4.2c0 3.9 2.3 6.5 6 7.9 3.7-1.4 6-4 6-7.9V7.3l-6-2.6Zm-1 5.1h2v5h-2v-5Zm0-2.7h2v1.7h-2V7.1Z"/></svg><span>Privacidade</span></button>
+    <button class="contaAcao"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10S2 17.523 2 12Zm10-3a1.5 1.5 0 0 0-1.5 1.5 1 1 0 1 1-2 0A3.5 3.5 0 1 1 13 13.663V14a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1 1.5 1.5 0 1 0 0-3Zm0 9a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 12 18Z" clip-rule="evenodd"/></svg><span>Ajuda</span></button>
     <hr class="ultimo">
     <button id="account-logout" class="contaAcao"><svg viewBox="0 0 24 24"><path d="M4 5a3 3 0 0 1 3-3h5a1 1 0 1 1 0 2H7a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5a1 1 0 1 1 0 2H7a3 3 0 0 1-3-3V5Zm12.293 3.293a1 1 0 0 1 1.414 0l3 3a1 1 0 0 1 0 1.414l-3 3a1 1 0 0 1-1.414-1.414L17.586 13H10a1 1 0 1 1 0-2h7.586l-1.293-1.293a1 1 0 0 1 0-1.414Z"/></svg><span>Sair do painel</span></button>
   </section>
@@ -1098,7 +1103,7 @@ function aplicarAtualizacoesGlobais(){
   return true}
 const mesIso=d=>iso(d).slice(0,7);
 const NOME_MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-let E=normalizar({}),MODO="cloud",ultimoTexto="",USUARIO_NOME="";
+let E=normalizar({}),MODO="cloud",ultimoTexto="",USUARIO_NOME="",USUARIO_EMAIL="";
 let salvarTimer=null,salvando=false,pendente=null,saveError=false;
 function aplicarEstado(e){
  E=normalizar(e); ultimoTexto=J(E);
@@ -1157,6 +1162,21 @@ function refazerQuestionario(){
   ov.addEventListener("keydown",e=>{if(e.key==="Escape")fechar();if(e.key==="Enter"&&!bt.disabled)confirmar()});
   document.body.appendChild(ov);inp.focus();
 }
+function excluirConta(){
+  document.querySelector(".pvModalOv")?.remove();
+  const ov=document.createElement("div");ov.className="pvModalOv";
+  ov.innerHTML=`<div class="pvModal"><div class="cab2">Excluir minha conta<span class="nota">ação permanente</span></div>
+    <div class="pvModalCorpo campo"><p style="font-size:var(--fs-corpo);line-height:1.55;margin-bottom:14px">Sua conta, registros e PDFs particulares serão removidos. Esta ação não pode ser desfeita.</p>
+    <label>Digite <b style="color:var(--tx)">EXCLUIR</b> para confirmar</label><input id="excluirPalavra" autocomplete="off" autocapitalize="characters" placeholder="EXCLUIR"><div id="excluirErro" style="font-size:11px;color:var(--err);margin-top:7px"></div></div>
+    <div class="pvModalBts"><button class="bt ghost" data-mcancela>Cancelar</button><button class="bt" data-excluirconfirmar disabled>Excluir conta</button></div></div>`;
+  const fechar=()=>ov.remove(),inp=ov.querySelector("#excluirPalavra"),bt=ov.querySelector("[data-excluirconfirmar]");
+  inp.addEventListener("input",()=>{bt.disabled=inp.value.trim().toUpperCase()!=="EXCLUIR"});
+  const confirmar=async()=>{if(bt.disabled)return;bt.disabled=true;bt.textContent="Excluindo…";
+    try{await PV.deleteAccount()}catch(error){ov.querySelector("#excluirErro").textContent=error.message||"Não foi possível excluir a conta.";bt.disabled=false;bt.textContent="Excluir conta"}};
+  ov.addEventListener("click",e=>{if(e.target===ov||e.target.closest("[data-mcancela]"))fechar();else if(e.target.closest("[data-excluirconfirmar]"))confirmar()});
+  ov.addEventListener("keydown",e=>{if(e.key==="Escape")fechar();if(e.key==="Enter"&&!bt.disabled)confirmar()});
+  document.body.appendChild(ov);inp.focus();
+}
 function salvar(){pendente=J(E);saveError=false;clearTimeout(salvarTimer);salvarTimer=setTimeout(flushSave,300)}
 async function flushSave(){
  clearTimeout(salvarTimer);
@@ -1176,7 +1196,7 @@ PV.hasPending=()=>pendente!==null||salvando;
 PV.flush=flushSave; PV.exportState=()=>E;
 PV.onReady=async user=>{
  const nome=(user.user_metadata?.name||"").trim()||"Minha conta";
- USUARIO_NOME=nome;
+ USUARIO_NOME=nome;USUARIO_EMAIL=user.email||"";
  document.querySelector("#account-name").textContent=nome;
  document.querySelector("#account-initial").textContent=nome.slice(0,1).toUpperCase();
  document.querySelector("#account-menu-name").textContent=nome;
@@ -2224,15 +2244,37 @@ function vMarcos(){
       <p style="font-size:var(--fs-apoio);color:var(--dim);margin-top:10px">Sem prazo, sem ordem. Cada um marcado é uma prova de que você aguenta a própria companhia.</p>
     </div>
     ${DESAFIOS.map((t,i)=>`<label class="crow${f.includes(i)?" feito":""}"><input type="checkbox" data-desafio="${i}" ${f.includes(i)?"checked":""}><span>${esc(t)}</span><span class="cdet">${i+1}</span></label>`).join("")}
-  </details>`})()}
-  <details class="secao sosDet" id="ajustes-painel" style="margin-top:24px">
-    <summary class="cab2" style="cursor:pointer;list-style:none">Ajustes do painel<span class="nota">áreas e questionário</span></summary>
-    <div style="border-top:1px solid var(--line)">
-      ${[["devocional","Devocional","A Palavra, salmos e diário espiritual"],["nofap","NoFap","Contador de reboot e diário de transmutação"]].map(([id,n,d])=>
-        `<label class="crow${modOn(id)?" feito":""}"><input type="checkbox" data-modulo="${id}" ${modOn(id)?"checked":""}><span>${n}<span class="cdet" style="display:block;font-weight:400">${d}</span></span></label>`).join("")}
-      <div style="padding:14px 18px"><button class="bt ghost" data-refazerq="1">Reiniciar questionário</button></div>
-    </div>
-  </details>`}
+  </details>`})()}`}
+
+function vConfiguracoes(){return`
+  <div class="cabecalho"><h1>Configurações</h1>${pillsTopo()}</div>
+  <div class="sub">Personalize sua conta e as áreas que aparecem no painel.</div>
+  <div class="secao">
+    <div class="cab2">Conta<span class="nota">informações do perfil</span></div>
+    <div class="privLinha"><div><b>Nome</b><span>${esc(USUARIO_NOME||"Minha conta")}</span></div><button class="bt ghost" data-editarperfil="1">Editar</button></div>
+    <div class="privLinha"><div><b>E-mail</b><span>${esc(USUARIO_EMAIL||"—")}</span></div></div>
+  </div>
+  <div class="secao" style="margin-top:24px">
+    <div class="cab2">Áreas do painel<span class="nota">mostre apenas o que você usa</span></div>
+    ${[["devocional","Devocional","A Palavra, salmos e diário espiritual"],["nofap","NoFap","Contador de reboot e diário de transmutação"]].map(([id,n,d])=>
+      `<label class="crow${modOn(id)?" feito":""}"><input type="checkbox" data-modulo="${id}" ${modOn(id)?"checked":""}><span>${n}<span class="cdet" style="display:block;font-weight:400">${d}</span></span></label>`).join("")}
+  </div>`}
+
+function vPrivacidade(){return`
+  <div class="cabecalho"><h1>Privacidade</h1>${pillsTopo()}</div>
+  <div class="sub">Controle seus registros e as informações ligadas à sua conta.</div>
+  <div class="secao">
+    <div class="privProtecao"><svg viewBox="0 0 24 24"><path d="M12 3 20 6.5v5c0 5-3.4 8.1-8 9.5-4.6-1.4-8-4.5-8-9.5v-5L12 3Z"/><path d="m8.7 12 2.1 2.1 4.6-4.7"/></svg><div><b>Seus dados são protegidos</b><p>As informações trafegam por conexão criptografada e ficam armazenadas com criptografia. Cada conta acessa somente os próprios registros por meio de regras de segurança.</p><div class="privSelos"><span>Conexão segura</span><span>Dados criptografados</span><span>Acesso isolado por conta</span></div></div></div>
+  </div>
+  <div class="secao" style="margin-top:24px">
+    <div class="cab2">Dados da conta<span class="nota">${esc(USUARIO_EMAIL||"")}</span></div>
+    <div class="privLinha"><div><b>Exportar meus dados</b><span>Baixe uma cópia dos registros deste painel.</span></div><button class="bt ghost" data-exportarconta="1">Exportar</button></div>
+  </div>
+  <div class="secao" style="margin-top:24px">
+    <div class="cab2">Área de segurança<span class="nota">ações protegidas por confirmação</span></div>
+    <div class="privLinha"><div><b>Reiniciar o painel</b><span>Apaga todo o progresso e volta ao questionário inicial.</span></div><button class="bt ghost" data-refazerq="1">Reiniciar</button></div>
+    <div class="privLinha perigo"><div><b>Excluir minha conta</b><span>Remove permanentemente a conta e todos os registros.</span></div><button class="bt ghost" data-excluirconta="1">Excluir</button></div>
+  </div>`}
 
 const LIVRO_CATS=[
   ["cat:dinheiro","Dinheiro & Negócios"],
@@ -3262,7 +3304,7 @@ function vSaude(){
       aoMudar:m=>{if(m)salvar();pintar()},add:"adicionar exame"})}</div>
   </details>`}
 
-const V={dash:vDash,hab:vHab,devo:vDevocional,nofap:vNofap,treino:vTreino,saude:vSaude,rotina:vRotina,marcos:vMarcos,estudo:vEstudo,financas:vFinancas};
+const V={dash:vDash,hab:vHab,devo:vDevocional,nofap:vNofap,treino:vTreino,saude:vSaude,rotina:vRotina,marcos:vMarcos,estudo:vEstudo,financas:vFinancas,config:vConfiguracoes,privacidade:vPrivacidade};
 let vista=ls.get("pvVista")||"dash";
 let habEditAberto=false,promEditAberto=false,metaEditAberto=false;
 if(!(vista in V)){vista="dash";ls.del("pvVista")}
@@ -3328,10 +3370,10 @@ document.addEventListener("click",async ev=>{
   if(acaoConta){
     menuConta.hidden=true;gatilhoConta.setAttribute("aria-expanded","false");
     if(acaoConta.dataset.accountAction==="configuracoes"){
-      vista="marcos";ls.set("pvVista",vista);pintar();
-      const ajustes=$("#ajustes-painel");if(ajustes){ajustes.open=true;requestAnimationFrame(()=>ajustes.scrollIntoView({behavior:"smooth",block:"start"}))}
+      vista="config";ls.set("pvVista",vista);pintar();scrollTo({top:0,behavior:"smooth"})
+    }else if(acaoConta.dataset.accountAction==="privacidade"){
+      vista="privacidade";ls.set("pvVista",vista);pintar();scrollTo({top:0,behavior:"smooth"})
     }else if(acaoConta.dataset.accountAction==="novidades")abrirModalInfo("Novidades do painel","<p>O painel agora tem uma biblioteca inicial com cinco livros, PDFs particulares, treinos editáveis, visão automática do mês e um menu de conta mais completo.</p><p>As melhorias chegam automaticamente para todas as contas.</p>");
-    else abrirModalInfo("Ajuda e suporte","<p>Abra a área relacionada e use os botões de edição para alterar seus dados. Seus registros são salvos na sua conta.</p><p>Se algo não atualizar, use o botão de recarregar no topo do painel.</p>");
     return}
   if(!menuConta.hidden&&!ev.target.closest("#account-menu")){menuConta.hidden=true;gatilhoConta.setAttribute("aria-expanded","false")}
   const recarregar=ev.target.closest("[data-recarregar]");
@@ -3393,6 +3435,8 @@ document.addEventListener("click",async ev=>{
     if(E.estudo.pg)delete E.estudo.pg[b.id];
     salvar();pintar();toast(`${esc(b.t)} removido da biblioteca`);return}
   if(ev.target.closest("[data-refazerq]")){refazerQuestionario();return}
+  if(ev.target.closest("[data-exportarconta]")){PV.exportData();return}
+  if(ev.target.closest("[data-excluirconta]")){excluirConta();return}
   if(ev.target.closest("[data-vplano]")){vista="marcos";ls.set("pvVista",vista);pintar();return}
   const md=ev.target.closest("[data-modulo]");
   if(md){const k=md.dataset.modulo;

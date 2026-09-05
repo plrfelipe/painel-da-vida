@@ -52,6 +52,7 @@ window.PV = (() => {
   const blob=new Blob([JSON.stringify(pv.exportState(),null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='meu-painel-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
+ pv.exportData=exportData;
  pv.api=async(path,options={})=>{
   const {data,error}=await client.auth.getSession();
   if(error||!data.session){const e=new Error('Sua sessão expirou. Exporte alterações pendentes e entre novamente.');e.status=401;throw e}
@@ -87,6 +88,19 @@ window.PV = (() => {
   if(!client||!user||!String(path||'').startsWith(user.id+'/'))return;
   const {error}=await client.storage.from('reading-pdfs').remove([path]);
   if(error)throw new Error('Não foi possível remover o PDF.');
+ };
+ pv.deleteAccount=async()=>{
+  if(!client||!user)throw new Error('Entre novamente para excluir sua conta.');
+  const {data:files,error:listError}=await client.storage.from('reading-pdfs').list(user.id,{limit:1000});
+  if(listError)throw new Error('Não foi possível verificar seus PDFs.');
+  if(files?.length){
+   const paths=files.map(file=>`${user.id}/${file.name}`);
+   const {error:removeError}=await client.storage.from('reading-pdfs').remove(paths);
+   if(removeError)throw new Error('Não foi possível remover seus PDFs.');
+  }
+  const {error}=await client.rpc('delete_own_account');
+  if(error)throw new Error('Não foi possível excluir sua conta. Tente novamente.');
+  await client.auth.signOut({scope:'local'}).catch(()=>{});location.replace('/');
  };
  pv.updateName=async name=>{
   if(!client||!user)throw new Error('Entre novamente para editar seu nome.');

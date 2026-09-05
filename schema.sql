@@ -38,6 +38,18 @@ $$;
 revoke all on function public.save_panel_state(jsonb,bigint) from public,anon;
 grant execute on function public.save_panel_state(jsonb,bigint) to authenticated;
 
+-- A própria pessoa pode excluir sua conta. O vínculo on delete cascade remove o estado do painel.
+create or replace function public.delete_own_account()
+returns void language plpgsql security definer set search_path='' as $$
+declare own_id uuid := auth.uid();
+begin
+ if own_id is null then raise insufficient_privilege; end if;
+ delete from auth.users where id=own_id;
+end;
+$$;
+revoke all on function public.delete_own_account() from public,anon;
+grant execute on function public.delete_own_account() to authenticated;
+
 -- PDFs da biblioteca: bucket privado e uma pasta isolada por usuário.
 insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
 values ('reading-pdfs','reading-pdfs',false,26214400,array['application/pdf'])
