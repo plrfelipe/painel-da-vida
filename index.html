@@ -597,8 +597,13 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .trLin{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line);font-size:var(--fs-corpo)}
 .trLin:last-child{border-bottom:none}
 .trLin.hj{background:var(--w03)}
+.trLin[draggable]{cursor:grab}
+.trLin[draggable].arrastando{opacity:.45;cursor:grabbing}
+.trLin.alvoTreino{background:rgba(63,185,80,.06);box-shadow:inset 3px 0 0 var(--ok)}
 .trLin .dia{width:80px;color:var(--dim);flex:none;text-transform:capitalize}
 .trLin b{flex:1}
+.trMover{color:var(--dim);font-size:12px;letter-spacing:-3px;width:10px;overflow:hidden;opacity:.55;cursor:grab;user-select:none}
+.trEditar{margin-left:auto;font-size:9px!important;padding:5px 9px!important;flex:none}
 .trEx{width:100%;padding-left:92px;padding-top:8px;padding-bottom:4px;display:flex;gap:7px;flex-wrap:wrap}
 .trEx .chip{cursor:default;color:var(--tx)}
 .trEx .trSeries{color:var(--ok);border-color:rgba(63,185,80,.4)}
@@ -1165,9 +1170,8 @@ function metaInfo(mt){
       return{p:Math.min(100,Math.round(sld/alvo*100)),d:`R$ ${sld.toLocaleString("pt-BR")} em caixa`}}}
   m=nome.match(/(\d+(?:[.,]\d+)?)\s*kg/i);
   if(m){const alvo=parseFloat(m[1].replace(",",".")),peso=+E.corpo.peso||0;
-    const partida=+((E.corpo.pesagens||[])[0]?.kg)||0;
-    if(peso&&partida&&partida!==alvo){
-      const p=Math.max(0,Math.min(100,Math.round((partida-peso)/(partida-alvo)*100)));
+    if(peso&&alvo){
+      const p=Math.max(0,Math.min(100,Math.round((1-Math.abs(peso-alvo)/Math.max(peso,alvo))*100)));
       return{p,d:`${String(peso).replace(".",",")} kg agora`}}
     return{p:mt.p||0,d:peso?`${String(peso).replace(".",",")} kg agora`:""}}
   return{p:mt.p||0,d:""}}
@@ -2236,14 +2240,68 @@ function treinosPadrao(){
     return[d,n,ex.slice()]});}
 const DIA_SEMANA_N=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 
-
-const TREINO_GRUPOS={
-  1:["CHEST","TRICEPS"],                        // Peito e tríceps
-  2:[],                                          // Cardio
-  3:["UPPER_BACK","LOWER_BACK","TRAPEZIUS","BICEPS"], // Costas e bíceps
-  4:[],                                          // Cardio
-  5:["QUADRICEPS","HAMSTRING","GLUTEAL","FRONT_DELTOIDS","BACK_DELTOIDS"], // Pernas e ombros
-  6:[]};                                         // Cardio
+function gruposDoTreino(treino){
+  if(!treino||treino[3])return[];
+  const n=String(treino[1]||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const grupos=[];
+  if(/peito|chest/.test(n))grupos.push("CHEST");
+  if(/tricep/.test(n))grupos.push("TRICEPS");
+  if(/costa|dorsal|back/.test(n))grupos.push("UPPER_BACK","LOWER_BACK","TRAPEZIUS");
+  if(/bicep/.test(n))grupos.push("BICEPS");
+  if(/perna|quadricep/.test(n))grupos.push("QUADRICEPS","HAMSTRING");
+  if(/glute/.test(n))grupos.push("GLUTEAL");
+  if(/ombro|deltoide/.test(n))grupos.push("FRONT_DELTOIDS","BACK_DELTOIDS");
+  if(/inteiro|full/.test(n))grupos.push("CHEST","TRICEPS","UPPER_BACK","LOWER_BACK","BICEPS","QUADRICEPS","HAMSTRING","GLUTEAL","FRONT_DELTOIDS","BACK_DELTOIDS");
+  return [...new Set(grupos)]}
+function atualizarDiasDeForca(){
+  E.perfil=E.perfil||{};
+  E.perfil.treinoDias=garanteTreinos().filter(t=>!t[3]).map(t=>t[0]).sort((a,b)=>a-b)}
+function moverTreino(de,para){
+  if(de===para)return false;
+  const treinos=garanteTreinos(),origem=treinos.find(t=>t[0]===de),destino=treinos.find(t=>t[0]===para);
+  if(!origem)return false;
+  origem[0]=para;if(destino)destino[0]=de;
+  treinos.sort((a,b)=>a[0]-b[0]);atualizarDiasDeForca();return true}
+function abrirModalTreino(d){
+  const treino=garanteTreinos().find(t=>t[0]===d);if(!treino)return;
+  document.querySelector(".pvModalOv")?.remove();
+  let exercicios=(treino[2]||[]).map(x=>({n:x.n||String(x),s:x.s||"3 × 12"}));
+  const ov=document.createElement("div");ov.className="pvModalOv";
+  ov.innerHTML=`<div class="pvModal" style="width:min(560px,92vw);max-height:90vh;overflow:auto"><div class="cab2">Editar treino<span class="nota">${DIA_SEMANA_N[d]}</span></div>
+    <div class="pvModalCorpo campo" style="display:flex;flex-direction:column;gap:12px">
+      <div><label>Nome do treino</label><input id="trNome" list="trModelos" value="${esc(treino[1])}" placeholder="Ex.: Costas e bíceps">
+        <datalist id="trModelos">${[...TREINO_FORCA.map(x=>x[0]),"Cardio"].map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+        <div style="font-size:11px;color:var(--dim);margin-top:5px">Ao escolher um modelo sugerido, os exercícios também acompanham o novo treino.</div></div>
+      <div><label>Dia da semana</label><select id="trDia">${[1,2,3,4,5,6].map(x=>`<option value="${x}" ${x===d?"selected":""}>${DIA_SEMANA_N[x]}</option>`).join("")}</select></div>
+      <div><label>Exercícios e séries</label><div id="trExLista"></div>
+        <button class="bt ghost" data-trexadd style="margin-top:8px;font-size:10px;padding:5px 10px">+ exercício</button></div>
+    </div>
+    <div class="pvModalBts"><button class="bt ghost" data-mcancela>Cancelar</button><button class="bt" data-msalva>Salvar</button></div></div>`;
+  const fechar=()=>ov.remove();
+  const lerExercicios=()=>[...ov.querySelectorAll("[data-trex]")].map(l=>({
+    n:l.querySelector("[data-trexnome]").value.trim(),s:l.querySelector("[data-trexseries]").value.trim()})).filter(x=>x.n);
+  const mostrarExercicios=()=>{ov.querySelector("#trExLista").innerHTML=exercicios.map((x,i)=>`<div data-trex="${i}" style="display:grid;grid-template-columns:minmax(0,1fr) 115px 28px;gap:7px;margin-top:7px">
+    <input data-trexnome value="${esc(x.n)}" aria-label="Exercício"><input data-trexseries value="${esc(x.s)}" aria-label="Séries e repetições" placeholder="3 × 12">
+    <button class="bt ghost" data-trexdel="${i}" title="Remover exercício" style="padding:4px">×</button></div>`).join("")};
+  mostrarExercicios();
+  const salvar_=()=>{
+    const nome=ov.querySelector("#trNome").value.trim(),dia=+ov.querySelector("#trDia").value;if(!nome)return;
+    const nomeAnterior=treino[1],modelo=TREINO_FORCA.find(([n])=>n.toLowerCase()===nome.toLowerCase());
+    treino[1]=nome;
+    if(nome.toLowerCase()==="cardio"&&nomeAnterior.toLowerCase()!=="cardio"){
+      treino[2]=[{n:"Esteira ou rua · 30 min",s:"mínimo 20 min"}];treino[3]=1}
+    else if(modelo&&nomeAnterior.toLowerCase()!==nome.toLowerCase()){
+      treino[2]=modelo[1].map(n=>({n,s:"3 × 12"}));treino[3]=0}
+    else{treino[2]=lerExercicios();if(nome.toLowerCase()!=="cardio")treino[3]=0}
+    moverTreino(d,dia);atualizarDiasDeForca();fichaAberta=dia;salvar();fechar();pintar();
+    toast(`<span class="tok">✓</span> ${esc(nome)} · ${DIA_SEMANA_N[dia]}`)};
+  ov.addEventListener("click",e=>{
+    if(e.target===ov||e.target.closest("[data-mcancela]"))fechar();
+    else if(e.target.closest("[data-trexadd]")){exercicios=lerExercicios();exercicios.push({n:"",s:"3 × 12"});mostrarExercicios();ov.querySelector("[data-trex]:last-child [data-trexnome]")?.focus()}
+    else if(e.target.closest("[data-trexdel]")){exercicios=lerExercicios();exercicios.splice(+e.target.closest("[data-trexdel]").dataset.trexdel,1);mostrarExercicios()}
+    else if(e.target.closest("[data-msalva]"))salvar_()});
+  ov.addEventListener("keydown",e=>{if(e.key==="Enter")salvar_();if(e.key==="Escape")fechar()});
+  document.body.appendChild(ov);ov.querySelector("#trNome").select()}
 
 
 const CORPO_ANT={
@@ -2624,7 +2682,7 @@ function vTreino(){
   const dsHoje=hoje().getDay(),h=hojeIso(),feitoHoje=!!habitosDe(h).treino;
   const dHoje=treinoAtual().find(([d])=>d===dsHoje);
   const dsAmanha=(dsHoje+1)%7,dAmanha=treinoAtual().find(([d])=>d===dsAmanha);
-  const mostra=dHoje||dAmanha,dsMostra=dHoje?dsHoje:dsAmanha;
+  const mostra=dHoje||dAmanha;
   const st=streakHabito("treino");
   return`
   <div class="cabecalho"><h1>Treino</h1>${pillsTopo()}</div>
@@ -2643,7 +2701,7 @@ function vTreino(){
       </div>`:""}
     </div>
     <div class="trCorpo">
-      <div class="corpoWrap">${corpoSVG(TREINO_GRUPOS[dsMostra]||[])}</div>
+      <div class="corpoWrap">${corpoSVG(gruposDoTreino(mostra))}</div>
       
     </div>
   </div>
@@ -2657,7 +2715,7 @@ function vTreino(){
     const partida=ps.length?ps[0].kg:atual;
     const batida=meta?(meta>=partida?atual>=meta:atual<=meta):false;
     const falta=meta?+Math.abs(atual-meta).toFixed(1):0;
-    const pctMeta=meta?(partida===meta?100:Math.max(0,Math.min(100,Math.round((partida-atual)/(partida-meta)*100)))):0;
+    const pctMeta=meta&&atual?Math.max(0,Math.min(100,Math.round((1-Math.abs(atual-meta)/Math.max(atual,meta))*100))):0;
     const fmtKg=v=>String(v).replace(".",",");
     const ult=ps.slice(-10);
     let spark="";
@@ -2708,15 +2766,12 @@ function vTreino(){
     </div>`})()}
   </div>`})()}
   <div class="secao">
-    <div class="cab2">Ficha da semana<span class="nota">toque no dia para abrir · na linha para editar</span></div>
-    ${treinoAtual().map(([d,n,ex])=>`<div class="trLin ${d===dsHoje?"hj":""}" data-fichadia="${d}" style="flex-wrap:wrap;cursor:pointer" title="Toque para ver os exercícios"><span class="dia">${DIA_SEMANA_N[d]}</span><b>${esc(n)}</b>
-      ${fichaAberta===d?`<div style="flex-basis:100%;margin-top:6px">${Edit.lista({
-          itens: exerciciosDe(d),
-          campos:[{k:"n",r:"Exercício",largo:1},{k:"s",r:"Séries e reps",ph:"4 × 10"}],
-          add:"adicionar exercício",
-          valida:o=>!!o.n,
-          aoMudar:mudou=>{if(mudou){gravarTreino(d);salvar()}pintar()}
-        })}</div>`:""}</div>`).join("")}
+    <div class="cab2">Ficha da semana<span class="nota">toque para abrir · arraste para mudar o dia</span></div>
+    ${treinoAtual().map(([d,n,ex,c])=>{const series=[...new Set((ex||[]).map(x=>x.s).filter(Boolean))];
+      const resumo=c?(series[0]||"mínimo 20 min"):(series.length===1?(series[0]==="3 × 12"?"3 × 12 máx.":series[0]):series.length>1?"séries personalizadas":"3 × 12 máx.");
+      return`<div class="trLin ${d===dsHoje?"hj":""}" data-fichadia="${d}" data-treinoarrasta="${d}" draggable="true" style="flex-wrap:wrap;cursor:pointer" title="Toque para ver os exercícios"><span class="dia">${DIA_SEMANA_N[d]}</span><b>${esc(n)}</b>
+        <span class="trMover" title="Arraste para outro dia">⋮⋮</span><button class="bt ghost trEditar" data-treinoedit="${d}" draggable="false">Editar</button>
+        ${fichaAberta===d?`<span class="trEx">${(ex||[]).map(e=>`<span class="chip">${esc(e.n||e)}</span>`).join("")}<span class="chip trSeries">${esc(resumo)}</span></span>`:""}</div>`}).join("")}
     <div class="trLin"><span class="dia">domingo</span><b style="color:var(--dim)">Descanso</b></div>
   </div>
   ${(()=>{
@@ -3332,6 +3387,8 @@ document.addEventListener("click",ev=>{
   if(kb){if(kb.dataset.kit==="porque")kitPorque=!kitPorque;else kitComo=!kitComo;pintar();return}
   const tg=ev.target.closest("[data-trgrupo]");
   if(tg){const g=tg.dataset.trgrupo;trilhaGrupos.has(g)?trilhaGrupos.delete(g):trilhaGrupos.add(g);pintar();return}
+  const tre=ev.target.closest("[data-treinoedit]");
+  if(tre){abrirModalTreino(+tre.dataset.treinoedit);return}
   const fd=ev.target.closest("[data-fichadia]");
   if(fd){const d=+fd.dataset.fichadia;fichaAberta=fichaAberta===d?null:d;pintar();return}
   if(ev.target.closest("[data-treinohoje]")){
@@ -3452,6 +3509,25 @@ document.addEventListener("drop",ev=>{
   E.biblioteca.splice(para,0,mov);
   arrastando=null;salvar();pintar();
   toast(`<span class="tok">✓</span> ${esc(mov.t)} movido`)});
+let treinoArrastando=null;
+document.addEventListener("dragstart",ev=>{
+  const linha=ev.target.closest?.("[data-treinoarrasta]");if(!linha)return;
+  treinoArrastando=+linha.dataset.treinoarrasta;linha.classList.add("arrastando");
+  ev.dataTransfer.effectAllowed="move";ev.dataTransfer.setData("text/plain",String(treinoArrastando))});
+document.addEventListener("dragend",()=>{
+  document.querySelectorAll(".trLin.arrastando,.trLin.alvoTreino").forEach(e=>e.classList.remove("arrastando","alvoTreino"));
+  treinoArrastando=null});
+document.addEventListener("dragover",ev=>{
+  const linha=ev.target.closest?.("[data-treinoarrasta]");if(!linha||treinoArrastando==null)return;
+  ev.preventDefault();ev.dataTransfer.dropEffect="move";
+  document.querySelectorAll(".trLin.alvoTreino").forEach(e=>e.classList.remove("alvoTreino"));
+  if(+linha.dataset.treinoarrasta!==treinoArrastando)linha.classList.add("alvoTreino")});
+document.addEventListener("drop",ev=>{
+  const linha=ev.target.closest?.("[data-treinoarrasta]");if(!linha||treinoArrastando==null)return;
+  ev.preventDefault();const origem=garanteTreinos().find(t=>t[0]===treinoArrastando),destino=+linha.dataset.treinoarrasta;
+  if(origem&&moverTreino(treinoArrastando,destino)){
+    fichaAberta=destino;salvar();pintar();toast(`<span class="tok">✓</span> ${esc(origem[1])} movido para ${DIA_SEMANA_N[destino]}`)}
+  treinoArrastando=null});
 document.addEventListener("mouseover",ev=>{
   const d=ev.target.closest?.(".gDot");if(!d)return;
   const w=d.closest("svg").parentElement;
