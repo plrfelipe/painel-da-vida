@@ -16,7 +16,8 @@ window.ONB = (() => {
   return new Promise(resolve=>{
    const ov=document.createElement('div');ov.className='introVideo';ov.setAttribute('aria-hidden','true');
    const v=document.createElement('video');
-   v.muted=true;v.playsInline=true;v.autoplay=true;v.preload='auto';v.src='/static/intro.webm';
+   v.muted=true;v.playsInline=true;v.autoplay=true;v.preload='auto';
+   v.src=matchMedia('(orientation: portrait)').matches?'/static/intro-mobile.webm':'/static/intro.webm';
    ov.appendChild(v);document.body.appendChild(ov);
    let fimFeito=false,guarda=null;
    const fim=()=>{if(fimFeito)return;fimFeito=true;clearTimeout(guarda);
