@@ -1167,7 +1167,8 @@ function abrirQuestionario(){
    pintar();
    // A animação cobre primeiro a tela final; só então o questionário sai.
    // Assim o painel já montado aparece apenas quando a animação termina.
-   const animacao=ONB.transicao("Seu painel está pronto.");
+   // a vinheta em vídeo toca só aqui, no fim do questionário; o texto fica de reserva
+   const animacao=(window.ONB&&ONB.introVideo)?ONB.introVideo():ONB.transicao("Seu painel está pronto.");
    document.body.classList.remove("onb-aberto");
    const telaOnb=document.getElementById("onb"); if(telaOnb)telaOnb.hidden=true;
    await animacao;
