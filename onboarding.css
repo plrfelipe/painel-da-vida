@@ -1,5 +1,5 @@
 /* Questionário de Reinicialização — primeira entrada na conta */
-.introVideo{position:fixed;inset:0;z-index:70;background:#f6f6f3;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease}
+.introVideo{position:fixed;inset:0;z-index:70;background:#0a0a0a;display:flex;align-items:center;justify-content:center;transition:opacity .45s ease}
 .introVideo.saindo{opacity:0}
 .introVideo video{width:100%;height:100%;object-fit:cover}
 #onb{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;
