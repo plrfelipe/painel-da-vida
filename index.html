@@ -741,7 +741,11 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 @media(max-width:900px){.fnStats{grid-template-columns:repeat(2,1fr)}
   .fnStat:nth-child(2){border-right:none}.fnStat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 .fnCatGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-bottom:24px}
-.fnCat{border:1px solid var(--line);border-radius:var(--r-card);padding:14px 16px;background:var(--card)}
+.fnCat{position:relative;border:1px solid var(--line);border-radius:var(--r-card);padding:14px 16px;background:var(--card)}
+.fnCat .catEd{position:absolute;top:10px;right:10px;border:none;background:none;color:var(--dim);
+  font:500 10px "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;padding:3px 6px;
+  border-radius:var(--r-tag);opacity:0;transition:opacity .12s}
+.fnCat:hover .catEd{opacity:1}.fnCat .catEd:hover{color:var(--tx);background:var(--w08)}
 .fnCat .l2{font-size:var(--fs-apoio);color:var(--dim)}
 .fnCat b{display:block;font-size:var(--fs-corpo);font-weight:600;margin:6px 0}
 .fnCat .s2{font-size:var(--fs-mini);color:var(--dim);margin-top:6px;display:block}
@@ -1417,7 +1421,7 @@ function abrirModalFixo(ix){
           <option value="semana" ${ed&&ed.freq==="semana"?"selected":""}>por semana</option>
           <option value="ano" ${ed&&ed.freq==="ano"?"selected":""}>por ano</option></select></div>
         <div style="flex:1"><label>Categoria</label><select id="fxCat">
-          ${FIN_CAT.map(c=>`<option ${ed&&ed.cat===c[0]?"selected":""}>${esc(c[0])}</option>`).join("")}</select></div>
+          ${finCats().map(c=>`<option ${ed&&ed.cat===c?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
       </div>
       <div style="display:flex;gap:10px">
         <div style="flex:1"><label>Pausar de (opcional)</label><input id="fxDe" type="date" value="${ed&&ed.pausaDe?ed.pausaDe:""}"></div>
@@ -1574,7 +1578,7 @@ function abrirModalTx(tipo,ix){
     <div class="pvModalCorpo campo" style="display:flex;flex-direction:column;gap:10px">
       <div><label>Descrição</label><input id="txDesc" placeholder="${tipo==="receita"?"Ex.: salário, freela, venda":"Ex.: mercado da semana"}" value="${ed?esc(ed.desc):""}"></div>
       <div><label>Valor (R$)</label><input id="txValor" placeholder="2500 ou 2.500,00" inputmode="decimal" value="${ed?String(ed.valor).replace(".",","):""}"></div>
-      ${tipo==="despesa"?`<div><label>Categoria</label><select id="txCat">${FIN_CAT.map(c=>`<option ${ed&&ed.cat===c[0]?"selected":""}>${esc(c[0])}</option>`).join("")}</select></div>`:""}
+      ${tipo==="despesa"?`<div><label>Categoria</label><select id="txCat">${finCats().map(c=>`<option ${ed&&ed.cat===c?"selected":""}>${esc(c)}</option>`).join("")}</select></div>`:""}
     </div>
     <div class="pvModalBts">${ed?`<button class="bt ghost" data-mapaga style="margin-right:auto;color:var(--err);border-color:rgba(248,81,73,.35)">Apagar</button>`:""}<button class="bt ghost" data-mcancela>Cancelar</button><button class="bt" data-msalva>Salvar</button></div>
   </div>`;
@@ -2629,6 +2633,42 @@ function corpoSVG(ativos){
   </div>`}
 
 const FIN_CAT=[["Moradia"],["Alimentação"],["Transporte"],["Entretenimento"],["Ferramentas"],["Saúde"],["Educação"],["Outros"]];
+/* categorias editáveis pela pessoa; sem edição, valem os padrões */
+function finCats(){
+  const proprias=E.financas&&Array.isArray(E.financas.categorias)?E.financas.categorias.filter(n=>n&&n.trim()):[];
+  return proprias.length?proprias:FIN_CAT.map(([n])=>n)}
+function abrirModalCategoria(nome){
+  document.querySelector(".pvModalOv")?.remove();
+  const ed=nome||null;
+  const ov=document.createElement("div");ov.className="pvModalOv";
+  ov.innerHTML=`<div class="pvModal"><div class="cab2">${ed?"Editar categoria":"Nova categoria"}<span class="nota">${ed?esc(ed):"finanças"}</span></div>
+    <div class="pvModalCorpo campo"><label>Nome</label><input id="catNome" autocomplete="off" placeholder="Ex.: Assinaturas" value="${ed?esc(ed):""}">
+      ${ed?`<div style="font-size:11px;color:var(--dim);margin-top:8px">Renomear atualiza os lançamentos e fixos que já usam esta categoria. Apagar move o que existe para “Outros”.</div>`:""}</div>
+    <div class="pvModalBts">${ed?`<button class="bt ghost" data-mapaga style="margin-right:auto;color:var(--err);border-color:rgba(248,81,73,.35)">Apagar</button>`:""}<button class="bt ghost" data-mcancela>Cancelar</button><button class="bt" data-msalva>Salvar</button></div></div>`;
+  const fechar=()=>ov.remove();
+  const aplicar=(deNome,paraNome)=>{
+    (E.financas.transacoes||[]).forEach(t=>{if(t.cat===deNome)t.cat=paraNome});
+    (E.financas.fixos||[]).forEach(f=>{if(f.cat===deNome)f.cat=paraNome})};
+  const salvar_=()=>{
+    const novo=ov.querySelector("#catNome").value.trim().slice(0,30);
+    if(!novo)return;
+    const lista=finCats().slice();
+    if(lista.some(n=>n.toLowerCase()===novo.toLowerCase()&&n!==ed)){toast('<span class="terr">Já existe uma categoria com esse nome.</span>');return}
+    if(ed){const i=lista.indexOf(ed);if(i>=0)lista[i]=novo;aplicar(ed,novo)}
+    else lista.push(novo);
+    E.financas.categorias=lista;salvar();fechar();pintar();
+    toast(`<span class="tok">✓</span> ${esc(novo)}`)};
+  ov.addEventListener("click",e=>{
+    if(e.target===ov||e.target.closest("[data-mcancela]"))fechar();
+    else if(e.target.closest("[data-mapaga]")){
+      const lista=finCats().filter(n=>n!==ed);
+      if(!lista.length){toast('<span class="terr">Deixe ao menos uma categoria.</span>');return}
+      if(!lista.includes("Outros")&&(E.financas.transacoes||[]).concat(E.financas.fixos||[]).some(x=>x.cat===ed))lista.push("Outros");
+      aplicar(ed,"Outros");
+      E.financas.categorias=lista;salvar();fechar();pintar();toast(`${esc(ed)} apagada — o que havia foi para Outros`)}
+    else if(e.target.closest("[data-msalva]"))salvar_()});
+  ov.addEventListener("keydown",e=>{if(e.key==="Enter")salvar_();if(e.key==="Escape")fechar()});
+  document.body.appendChild(ov);const inp=ov.querySelector("#catNome");inp.focus();inp.select()}
 
 const NF_MARCOS=[[7,"Primeira semana"],[14,"Duas semanas"],[30,"Um mês"],[60,"Dois meses"],[90,"Noventa dias"],[180,"Meio ano"],[365,"Um ano"]];
 const NF_FASES=[[0,"Reboot — dia zero","O contador zera e o sistema reinicia. O que vale é o próximo dia, não o anterior."],
@@ -3148,13 +3188,17 @@ function vFinancas(){
         </div>`})()}
     </div>
   </div>
-  <div class="secTit">Categorias<span>para onde o dinheiro foi</span></div>
+  <div class="secTit">Categorias<span>para onde o dinheiro foi</span><button class="linkEd" data-catnova="1">+ categoria</button></div>
   <div class="fnCatGrid">
-    ${(()=>{const totSaiu=totalFixos+despesas;return FIN_CAT.map(([n])=>{
+    ${(()=>{const totSaiu=totalFixos+despesas;
+      const usadas=[...new Set(doMes.filter(t=>t.tipo==="despesa"&&t.cat).map(t=>t.cat)
+        .concat((E.financas.fixos||[]).filter(f=>!pausado(f)&&f.cat).map(f=>f.cat)))];
+      const nomes=[...finCats(),...usadas.filter(n=>!finCats().includes(n))];
+      return nomes.map(n=>{
       const gasto=doMes.filter(t=>t.tipo==="despesa"&&t.cat===n).reduce((s,t)=>s+t.valor,0)
         +(E.financas.fixos||[]).filter(f=>f.cat===n&&!pausado(f)).reduce((s,f)=>s+mensalFixo(f),0);
       const pct=totSaiu?Math.round(gasto/totSaiu*100):0;
-      return`<div class="fnCat"><span class="l2">${esc(n)}</span><b>${fmtR(gasto)}</b>
+      return`<div class="fnCat"><button class="catEd" data-catedit="${esc(n)}" title="Editar categoria">editar</button><span class="l2">${esc(n)}</span><b>${fmtR(gasto)}</b>
         ${barra(pct,pct>0&&pct<100)}<span class="s2">${pct}% do que saiu no mês</span></div>`}).join("")})()}
   </div>
   ${(()=>{
@@ -3758,6 +3802,9 @@ document.addEventListener("click",async ev=>{
   if(ev.target.closest("[data-novareceita]")){abrirModalTx("receita");return}
   if(ev.target.closest("[data-novadespesa]")){abrirModalTx("despesa");return}
   if(ev.target.closest("[data-caixaedit]")){abrirModalCaixa();return}
+  const catEd=ev.target.closest("[data-catedit]");
+  if(catEd){abrirModalCategoria(catEd.dataset.catedit);return}
+  if(ev.target.closest("[data-catnova]")){abrirModalCategoria(null);return}
   const ce=ev.target.closest("[data-contaedit]");
   if(ce){const c=E.financas.contas[+ce.dataset.contaedit];
     abrirModal({titulo:`Saldo — ${c.n}`,nota:c.usd?`US$ ${c.usd.toLocaleString("pt-BR")} convertidos`:"o número que está no app do banco",
