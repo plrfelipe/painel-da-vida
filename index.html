@@ -188,6 +188,7 @@ h1{font-size:var(--fs-h1);font-weight:590;letter-spacing:.01em;color:var(--tx);m
 .mcard b{font-size:var(--fs-h3);font-weight:600;color:var(--tx);letter-spacing:-.01em;margin-top:6px}
 .mcard p{font-size:var(--fs-apoio);color:var(--dim);margin-top:6px;line-height:1.45}
 .mcard .mnum{font-size:var(--fs-num);font-weight:650;font-variant-numeric:tabular-nums;margin-top:6px}
+.mcard .metaNome{display:block;color:var(--tx);font-size:var(--fs-corpo);font-weight:500;line-height:1.35;margin-top:6px}
 .mcard .mbar{margin-top:auto;padding-top:12px}
 .scard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 18px}
 .scard b{font-size:var(--fs-corpo);font-weight:600;display:block;margin-bottom:5px}
@@ -1280,6 +1281,16 @@ function metaInfo(mt){
       return{p,d:`${String(peso).replace(".",",")} kg agora`}}
     return{p:mt.p||0,d:peso?`${String(peso).replace(".",",")} kg agora`:""}}
   return{p:mt.p||0,d:""}}
+const META_CATEGORIAS={intelectual:"Intelectual / espiritual",renda:"Renda mensal",patrimonio:"Patrimônio",corpo:"Corpo"};
+function metaCategoria(mt,i){
+ const c=mt.c;if(META_CATEGORIAS[c])return c;
+ const n=String(mt.n||"");
+ if(/livr|leitur|estud|curso|devoc|espirit/i.test(n))return"intelectual";
+ if(/kg|peso|corpo|treino|corr|força/i.test(n))return"corpo";
+ if(/junt|patrim|reserva|caixa|invest/i.test(n))return"patrimonio";
+ if(/renda|ganhar|fatur|canal|monetiz|cliente/i.test(n))return"renda";
+ return["intelectual","renda","patrimonio","corpo"][i%4];
+}
 
 function efeitoLuz(){
   if(document.querySelector(".luzOv"))return;
@@ -1990,10 +2001,10 @@ function vDash(){
   </div>
   <div class="secTit">Metas do ano<button class="linkEd" data-toggleedit="meta">${metaEditAberto?"fechar":"editar"}</button></div>
   <div class="mrow">
-    ${E.metas.map(mt=>{const mi=metaInfo(mt);return`<div class="mcard"><span class="l2">${esc(mt.n)}</span><b class="mnum">${mi.p}%</b>${mi.d?`<span class="l2" style="text-transform:none;letter-spacing:0">${mi.d}</span>`:""}<div class="mbar">${barra(mi.p,mi.p>0&&mi.p<100)}</div></div>`}).join("")}
+    ${E.metas.map((mt,i)=>{const mi=metaInfo(mt),cat=metaCategoria(mt,i);return`<div class="mcard"><span class="l2">${META_CATEGORIAS[cat]}</span><span class="metaNome">${esc(mt.n)}</span><b class="mnum">${mi.p}%</b>${mi.d?`<span class="l2" style="text-transform:none;letter-spacing:0">${mi.d}</span>`:""}<div class="mbar">${barra(mi.p,mi.p>0&&mi.p<100)}</div></div>`}).join("")}
   </div>
   ${metaEditAberto?`<div class="secao" style="margin-bottom:24px"><div style="padding:6px 0">${Edit.lista({itens:E.metas,
-      campos:[{k:"n",r:"Meta",largo:1,ph:"Ex.: Ler 12 livros"},{k:"p",r:"% concluído (as automáticas ignoram)",tipo:"number"}],
+      campos:[{k:"c",r:"Área",tipo:"opcoes",opcoes:Object.entries(META_CATEGORIAS).map(([v,n])=>({v,n}))},{k:"n",r:"Meta",largo:1,ph:"Ex.: Ler 12 livros"},{k:"p",r:"% concluído (as automáticas ignoram)",tipo:"number"}],
       aoMudar:m=>{E.metas.forEach(x=>{x.p=Math.max(0,Math.min(100,+x.p||0))});if(m)salvar();pintar()},add:"adicionar meta"})}</div></div>`:""}
   <div class="secTit">As três alavancas</div>
   <div class="mrow">

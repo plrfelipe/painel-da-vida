@@ -54,6 +54,12 @@ window.ONB = (() => {
   {id:'foco',    n:'Cortar as distrações'},
   {id:'proposito',n:'Achar propósito no que faço'}];
 
+ const META_CATEGORIAS = [
+  {id:'intelectual', n:'Intelectual ou espiritual', ph:'Ex.: Ler 12 livros'},
+  {id:'renda', n:'Renda mensal', ph:'Ex.: Ganhar R$ 20 mil por mês'},
+  {id:'patrimonio', n:'Patrimônio', ph:'Ex.: Juntar R$ 100 mil'},
+  {id:'corpo', n:'Corpo', ph:'Ex.: Chegar aos 80 kg'}];
+
  const DIAS = [['1','Seg'],['2','Ter'],['3','Qua'],['4','Qui'],['5','Sex'],['6','Sáb'],['0','Dom']];
 
  const esc = t => String(t==null?'':t).replace(/[&<>"']/g, c =>
@@ -114,12 +120,9 @@ window.ONB = (() => {
 
   { fase:'4 · Metas', titulo:'O que você quer alcançar',
     sub:'O que precisa estar verdadeiro para você olhar para trás e falar <b>“valeu a pena”</b>.',
-    corpo(){ return `<div class="onbCampo"><label class="onbRot">Suas metas para os próximos 12 meses</label>
-      ${[0,1,2].map(i=>`<input type="text" data-meta="${i}" maxlength="40" value="${esc((resp.metas||[])[i]||'')}"
-         placeholder="${['Ex.: Ganhar R$ 20 mil por mês','Ex.: Chegar aos 80 kg','Ex.: Ler 12 livros'][i]}"
-         style="margin-bottom:8px">`).join('')}
-      <div class="onbDica">Três no máximo, curtas e concretas.
-        Meta com número (livros, R$ ou kg) o painel acompanha sozinho, com barra e porcentagem.</div></div>` } },
+    corpo(){ return `<div class="onbCampo"><label class="onbRot">Uma meta clara para cada área</label>
+      <div class="onbMetas">${META_CATEGORIAS.map((cat,i)=>`<label class="onbMeta"><span>${cat.n}</span><input type="text" data-meta="${i}" maxlength="40" value="${esc((resp.metas||[])[i]||'')}" placeholder="${cat.ph}"></label>`).join('')}</div>
+      <div class="onbDica">Quatro direções: evolução interior, renda recorrente, patrimônio e corpo. Metas com número são acompanhadas automaticamente quando possível.</div></div>` } },
 
   { fase:'5 · Estrutura', titulo:'O relógio do seu dia',
     sub:'O horário é a alavanca que sustenta o resto. <b>A rotina inteira do painel nasce daqui</b>, ajustada a você.',
@@ -250,10 +253,11 @@ window.ONB = (() => {
   e.aval = Object.assign({}, e.aval, {[iso(hoje).slice(0,7)]: Object.assign(
     {trabalho:5,dinheiro:5,saude:5,sono:5,social:5,proposito:5}, resp.aval||{})});
 
-  const metas = (resp.metas||[]).filter(m=>m&&m.trim())
-    .map(m=>{let n=m.trim().replace(/[.…]+$/,'');
+  const metaTipos = META_CATEGORIAS.map(c=>c.id);
+  const metas = (resp.metas||[]).map((m,i)=>({texto:m||'',c:metaTipos[i]||''})).filter(m=>m.texto.trim())
+    .map(m=>{let n=m.texto.trim().replace(/[.…]+$/,'');
       if(n.length>40){n=n.slice(0,40);const c=n.lastIndexOf(' ');if(c>20)n=n.slice(0,c)}
-      return {n,p:0}});
+      return {n,p:0,c:m.c}});
   if(metas.length) e.metas = metas;
 
   const hab = resp.habitos||[];
