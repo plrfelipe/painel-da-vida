@@ -97,6 +97,9 @@ def route(env):
     if method=='GET' and path in ('/static/account.js','/static/account.css','/static/onboarding.js','/static/onboarding.css','/static/editar.js','/static/editar.css'):
         file=ROOT/Path(path).name
         return 200,file.read_bytes(),mimetypes.guess_type(str(file))[0]+'; charset=utf-8'
+    if method=='GET' and path=='/static/intro.webm':
+        # vinheta de abertura: binario, sem charset
+        return 200,(ROOT/'intro.webm').read_bytes(),'video/webm'
     if method=='GET' and path=='/static/confetti.json':
         return 200,(ROOT/'confetti.json').read_bytes(),'application/json; charset=utf-8'
     if method=='GET' and path in ('/static/mantra.mp3','/static/mantra-grana.mp3','/static/click.mp3'):

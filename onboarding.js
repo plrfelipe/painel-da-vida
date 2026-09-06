@@ -9,6 +9,24 @@ window.ONB = (() => {
  somClique.preload = 'auto'; somClique.volume = .58;
  const tocarClique = () => { try{ somClique.currentTime = 0; somClique.play().catch(()=>{}); }catch(_){} };
 
+ /* vinheta de abertura em vídeo: entra por cima, toca uma vez e some.
+    Qualquer falha (rede, autoplay, codec) resolve na hora — o login nunca fica preso. */
+ function introVideo(){
+  if(document.querySelector('.introVideo'))return Promise.resolve();
+  return new Promise(resolve=>{
+   const ov=document.createElement('div');ov.className='introVideo';ov.setAttribute('aria-hidden','true');
+   const v=document.createElement('video');
+   v.muted=true;v.playsInline=true;v.autoplay=true;v.preload='auto';v.src='/static/intro.webm';
+   ov.appendChild(v);document.body.appendChild(ov);
+   let fimFeito=false,guarda=null;
+   const fim=()=>{if(fimFeito)return;fimFeito=true;clearTimeout(guarda);
+     ov.classList.add('saindo');setTimeout(()=>{ov.remove();resolve()},450)};
+   v.addEventListener('ended',fim);v.addEventListener('error',fim);
+   guarda=setTimeout(fim,7000);
+   const p=v.play();if(p&&p.catch)p.catch(fim);
+  });
+ }
+
  /* frase opcional: a entrada normal fala em preparar, o fim do questionário fala em pronto */
  function transicao(frase){
   if(document.querySelector('.onbTransicao'))return Promise.resolve();
@@ -398,6 +416,6 @@ window.ONB = (() => {
  }
 
  /* aplicar(fn) recebe uma função que transforma o estado e o grava */
- return { tocarClique,transicao,abrir(aplicar){ terminar = aplicar; resp = {}; passo = 0;
+ return { tocarClique,transicao,introVideo,abrir(aplicar){ terminar = aplicar; resp = {}; passo = 0;
    document.body.classList.add('onb-aberto'); raiz.hidden = false; pinta() } };
 })();
