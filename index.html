@@ -1160,11 +1160,12 @@ function abrirQuestionario(){
    salvar(); await flushSave();
    if(PV.hasPending()) throw new Error("Não foi possível salvar suas respostas. Tente de novo.");
    pintar();
-   // fecha o questionário e sobe a animação por cima: ela cobre a troca de tela
-   // e some já com o painel montado atrás
+   // A animação cobre primeiro a tela final; só então o questionário sai.
+   // Assim o painel já montado aparece apenas quando a animação termina.
+   const animacao=ONB.transicao("Seu painel está pronto.");
    document.body.classList.remove("onb-aberto");
    const telaOnb=document.getElementById("onb"); if(telaOnb)telaOnb.hidden=true;
-   ONB.transicao("Seu painel está pronto.");
+   await animacao;
    resolve();
   });
  });
