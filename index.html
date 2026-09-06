@@ -1265,14 +1265,23 @@ function semanaPct(){
   let m=0;for(let i=0;i<7;i++)m+=nMarcadas(iso(new Date(hoje().getTime()-i*DIA_MS)));
   return Math.round(m/35*100)}
 
-function metaInfo(mt){
+function receitasDoMes(){
+  const mes=hojeIso().slice(0,7);
+  return (E.financas?.transacoes||[]).filter(t=>t.tipo==="receita"&&String(t.data||"").startsWith(mes))
+    .reduce((soma,t)=>soma+(+t.valor||0),0)}
+function metaInfo(mt,ix){
   const nome=mt.n||"";
   let m=nome.match(/(\d+)\s*livros/i);
   if(m){const alvo=+m[1],lidos=E.biblioteca.filter(b=>b.status==="lidos").length;
     return{p:Math.min(100,Math.round(lidos/alvo*100)),d:`${lidos} / ${alvo} lidos`}}
   m=nome.match(/R\$\s*([\d.]+(?:,\d+)?)\s*(mil)?/i)||nome.match(/([\d.]+)\s*(mil|k)\b/i);
   if(m){let alvo=parseFloat(m[1].replace(/\./g,"").replace(",","."));if(m[2])alvo*=1000;
-    if(alvo>0){const sld=(E.financas?.contas||[]).reduce((x,c)=>x+(+c.saldo||0),0);
+    if(alvo>0){
+      // renda mensal se mede pelas receitas do mês corrente; patrimônio, pelo caixa
+      const mensal=/\bm[êe]s\b|mensal|por m[êe]s|sal[áa]ri/i.test(nome)||metaCategoria(mt,ix==null?2:ix)==="renda";
+      if(mensal){const rec=receitasDoMes();
+        return{p:Math.min(100,Math.round(rec/alvo*100)),d:`R$ ${rec.toLocaleString("pt-BR")} este mês`}}
+      const sld=(E.financas?.contas||[]).reduce((x,c)=>x+(+c.saldo||0),0);
       return{p:Math.min(100,Math.round(sld/alvo*100)),d:`R$ ${sld.toLocaleString("pt-BR")} em caixa`}}}
   m=nome.match(/(\d+(?:[.,]\d+)?)\s*kg/i);
   if(m){const alvo=parseFloat(m[1].replace(",",".")),peso=+E.corpo.peso||0;
@@ -2001,7 +2010,7 @@ function vDash(){
   </div>
   <div class="secTit">Metas do ano<button class="linkEd" data-toggleedit="meta">${metaEditAberto?"fechar":"editar"}</button></div>
   <div class="mrow">
-    ${E.metas.map((mt,i)=>{const mi=metaInfo(mt),cat=metaCategoria(mt,i);return`<div class="mcard"><span class="l2">${META_CATEGORIAS[cat]}</span><span class="metaNome">${esc(mt.n)}</span><b class="mnum">${mi.p}%</b>${mi.d?`<span class="l2" style="text-transform:none;letter-spacing:0">${mi.d}</span>`:""}<div class="mbar">${barra(mi.p,mi.p>0&&mi.p<100)}</div></div>`}).join("")}
+    ${E.metas.map((mt,i)=>{const mi=metaInfo(mt,i),cat=metaCategoria(mt,i);return`<div class="mcard"><span class="l2">${META_CATEGORIAS[cat]}</span><span class="metaNome">${esc(mt.n)}</span><b class="mnum">${mi.p}%</b>${mi.d?`<span class="l2" style="text-transform:none;letter-spacing:0">${mi.d}</span>`:""}<div class="mbar">${barra(mi.p,mi.p>0&&mi.p<100)}</div></div>`}).join("")}
   </div>
   ${metaEditAberto?`<div class="secao" style="margin-bottom:24px"><div style="padding:6px 0">${Edit.lista({itens:E.metas,
       campos:[{k:"c",r:"Área",tipo:"opcoes",opcoes:Object.entries(META_CATEGORIAS).map(([v,n])=>({v,n}))},{k:"n",r:"Meta",largo:1,ph:"Ex.: Ler 12 livros"},{k:"p",r:"% concluído (as automáticas ignoram)",tipo:"number"}],
@@ -3167,8 +3176,9 @@ function vFinancas(){
   <div class="secao" style="margin-bottom:0">
     <div class="cab2">Banco</div>
     ${E.financas.contas.map((c,i)=>`<div class="fnTx" data-contaedit="${i}" style="cursor:pointer" title="Toque para editar o saldo"><b>${esc(c.n)}${c.usd?`<span class="s3" style="font-weight:400">US$ ${c.usd.toLocaleString("pt-BR")} · câmbio ${String(c.cotacao).replace(".",",")}</span>`:""}</b><span class="v">${fmtR(c.saldo||0)}</span></div>`).join("")}
-    ${(()=>{const md=E.metas.find(x=>/R\$\s*\d|\d\s*(mil|k)\b/i.test(x.n||""));if(!md)return"";
-      const mi=metaInfo(md);return`<div style="padding:10px 18px 14px">
+    ${(()=>{const éGrana=x=>/R\$\s*\d|\d\s*(mil|k)\b/i.test(x.n||"");
+      const md=E.metas.find((x,ix)=>éGrana(x)&&metaCategoria(x,ix)==="patrimonio")||E.metas.find(éGrana);if(!md)return"";
+      const mi=metaInfo(md,E.metas.indexOf(md));return`<div style="padding:10px 18px 14px">
       <div style="font-size:11px;color:var(--dim);margin-bottom:6px">${esc(md.n)} · <b style="color:var(--tx)">${mi.p}%</b></div>
       ${barra(mi.p,true)}</div>`})()}
   </div>
