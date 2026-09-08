@@ -2177,15 +2177,6 @@ function rotBlocos(){
   const h=hojeIso(),hor=(E.dias[h]||{}).horarios||{};
   const comHist=Object.keys(E.dias).filter(s2=>E.dias[s2].horarios&&Object.keys(E.dias[s2].horarios).length).sort().reverse().slice(0,14);
   return`
-  ${comHist.length?`<details class="secao sosDet" data-dethorarios="1" ${horariosAberto?"open":""}>
-    <summary class="cab2" style="cursor:pointer;list-style:none">Histórico<span class="nota">toque para abrir · ${comHist.length} ${comHist.length===1?"dia":"dias"}</span></summary>
-    <table class="rotTb" style="border:none">
-      <tr><th>Dia</th>${HORARIOS_DIA.map(x=>`<th>${x[1]}</th>`).join("")}</tr>
-      ${comHist.map(s2=>{const hx=E.dias[s2].horarios||{};
-        return`<tr><td class="tdh" style="text-transform:none">${fmtCurta(deIso(s2))}${s2===h?' <span class="tag verde" style="margin-left:6px">HOJE</span>':""}</td>
-        ${HORARIOS_DIA.map(x=>`<td style="font-variant-numeric:tabular-nums">${hx[x[0]]||"—"}</td>`).join("")}</tr>`}).join("")}
-    </table>
-  </details>`:""}
   <table class="rotTb">
     <tr><th>Horário</th><th>Bloco</th></tr>
     ${(()=>{const alvoH=atual.h;
@@ -2204,7 +2195,16 @@ function rotBlocos(){
       return`<tr class="pvBloco ${r.h===alvoH?"agoraLin":""}" data-blocolembrete="${esc(lembreteKey(r,indice))}" tabindex="-1">
       <td class="tdh">${r.h===alvoH?'<span class="dot on"></span>':""}${r.h}</td>
       <td><div class="pvBlocoLinha"><div class="pvBlocoTexto">${r.destaque?"<b>":""}${esc(r.t)}${r.destaque?"</b>":""}${r.t==="Dormir"?'<span class="tag verde" style="margin-left:8px">ÂNCORA</span>':""}<span class="det">${esc(r.d)}</span></div><div class="pvBlocoAcoes">${acao}${lembreteBotao(r,indice)}</div></div></td></tr>`}).join("")})()}
-  </table>`}
+  </table>
+  ${comHist.length?`<details class="secao sosDet" data-dethorarios="1" style="margin-top:18px" ${horariosAberto?"open":""}>
+    <summary class="cab2" style="cursor:pointer;list-style:none">Histórico<span class="nota">toque para abrir · ${comHist.length} ${comHist.length===1?"dia":"dias"}</span></summary>
+    <table class="rotTb" style="border:none">
+      <tr><th>Dia</th>${HORARIOS_DIA.map(x=>`<th>${x[1]}</th>`).join("")}</tr>
+      ${comHist.map(s2=>{const hx=E.dias[s2].horarios||{};
+        return`<tr><td class="tdh" style="text-transform:none">${fmtCurta(deIso(s2))}${s2===h?' <span class="tag verde" style="margin-left:6px">HOJE</span>':""}</td>
+        ${HORARIOS_DIA.map(x=>`<td style="font-variant-numeric:tabular-nums">${hx[x[0]]||"—"}</td>`).join("")}</tr>`}).join("")}
+    </table>
+  </details>`:""}`}
 
 
 function rotPromessas(){
