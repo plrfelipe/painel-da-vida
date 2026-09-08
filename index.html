@@ -2033,7 +2033,7 @@ function vDash(){
   </div>
   <div class="duas" style="margin-bottom:24px">
   <div class="secao pvFoldCard${E.preferencias?.cardsOcultos?.autoavaliacao?' pvRecolhido':''}" data-card="autoavaliacao" style="margin-bottom:0">
-    <div class="cab2"><button class="pvCardToggle" data-cardtoggle="autoavaliacao" aria-controls="cardAutoavaliacao" aria-expanded="${!E.preferencias?.cardsOcultos?.autoavaliacao}" title="Mostrar ou ocultar autoavaliação">Autoavaliação</button><span class="nota">radar mensal · consistência diária</span></div>
+    <div class="cab2 pvCardHeader" data-cardheader><button class="pvCardToggle" data-cardtoggle="autoavaliacao" aria-controls="cardAutoavaliacao" aria-expanded="${!E.preferencias?.cardsOcultos?.autoavaliacao}" title="Mostrar ou ocultar autoavaliação">Autoavaliação</button><span class="nota">radar mensal · consistência diária</span></div>
     <div id="cardAutoavaliacao" class="radarCx" data-cardcorpo ${E.preferencias?.cardsOcultos?.autoavaliacao?'hidden':''}>
       ${radarSVG()}
       ${(()=>{
@@ -2048,7 +2048,7 @@ function vDash(){
     </div>
   </div>
   <div class="secao pvFoldCard${E.preferencias?.cardsOcultos?.mantra?' pvRecolhido':''}" data-card="mantra" style="margin-bottom:0">
-    <div class="cab2"><button class="pvCardToggle" data-cardtoggle="mantra" aria-controls="cardMantra" aria-expanded="${!E.preferencias?.cardsOcultos?.mantra}" title="Mostrar ou ocultar mantra">Mantra</button><button class="btAudio" data-audio="/static/mantra-grana.mp3" title="Ouvir" aria-label="Ouvir ou pausar mantra">▶</button><span class="nota">todo dia, de preferência de manhã</span></div>
+    <div class="cab2 pvCardHeader" data-cardheader><button class="pvCardToggle" data-cardtoggle="mantra" aria-controls="cardMantra" aria-expanded="${!E.preferencias?.cardsOcultos?.mantra}" title="Mostrar ou ocultar mantra">Mantra</button><button class="btAudio" data-audio="/static/mantra-grana.mp3" title="Ouvir" aria-label="Ouvir ou pausar mantra">▶</button><span class="nota">todo dia, de preferência de manhã</span></div>
     <div id="cardMantra" data-cardcorpo ${E.preferencias?.cardsOcultos?.mantra?'hidden':''} style="padding:16px 18px">
       <p class="dvTexto" style="margin:0">"O dinheiro vem até mim de infinitas fontes e diversas bases, em quantidades cada vez maiores, e comigo fica para a construção da minha riqueza."</p>
     </div>

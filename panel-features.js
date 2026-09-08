@@ -18,7 +18,8 @@ function pvDialog(title,html,save,label='Salvar'){
 function prefs(){return E.preferencias||(E.preferencias={})}
 const horaAgora=()=>hhmm(new Date().getHours()*60+new Date().getMinutes());
 document.addEventListener('click',async ev=>{
- const cardToggle=ev.target.closest('[data-cardtoggle]');
+ const cardHeader=ev.target.closest('[data-cardheader]');
+ const cardToggle=ev.target.closest('[data-cardtoggle]')||(cardHeader&&!ev.target.closest('button,a,input,select,textarea')?cardHeader.querySelector('[data-cardtoggle]'):null);
  if(cardToggle){const key=cardToggle.dataset.cardtoggle;if(!['autoavaliacao','mantra'].includes(key))return;const p=prefs();p.cardsOcultos=p.cardsOcultos||{};const hidden=!p.cardsOcultos[key];p.cardsOcultos[key]=hidden;const corpo=document.getElementById(cardToggle.getAttribute('aria-controls'));if(corpo)corpo.hidden=hidden;cardToggle.setAttribute('aria-expanded',String(!hidden));cardToggle.closest('[data-card]')?.classList.toggle('pvRecolhido',hidden);salvar();return}
  const toggle=ev.target.closest('[data-oracaotoggle]');
  if(toggle){const hidden=!prefs().oracaoOculta;prefs().oracaoOculta=hidden;const texto=document.getElementById('oracaoTexto');if(texto)texto.hidden=hidden;toggle.setAttribute('aria-expanded',String(!hidden));salvar();return}

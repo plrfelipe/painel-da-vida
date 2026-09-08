@@ -14,5 +14,6 @@
 .pvOracaoToggle,.pvCardToggle{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
 .pvOracaoToggle:focus-visible,.pvCardToggle:focus-visible{outline:1px solid var(--line);outline-offset:4px;border-radius:3px}
 .pvFoldCard.pvRecolhido{align-self:start}
+.pvCardHeader{cursor:pointer}
 [data-cardcorpo][hidden]{display:none!important}
 #oracaoTexto[hidden]{display:none!important}
