@@ -48,3 +48,13 @@ test('audio button renders aligned SVG and preserves the current playback state 
  html=ctx.pvAudioBotao('/static/mantra-grana.mp3','mantra');assert.match(html,/aria-label="Ouvir mantra"/);assert.match(html,/aria-pressed="false"/);
  ctx.audioEl.paused=true;html=ctx.pvAudioBotao('/static/mantra.mp3','oração');assert.match(html,/aria-label="Ouvir oração"/);assert.match(html,/<path/);
 });
+test('reminder controls live in settings and alerts do not inherit sidebar layout',()=>{
+ const html=fs.readFileSync('index.html','utf8'),js=fs.readFileSync('panel-features.js','utf8');
+ const rotina=html.slice(html.indexOf('function rotBlocos()'),html.indexOf('function rotPromessas()'));
+ const config=html.slice(html.indexOf('function vConfiguracoes()'),html.indexOf('function vPrivacidade()'));
+ assert.doesNotMatch(rotina,/lembreteResumo\(\)/);assert.match(config,/lembreteResumo\(\)/);assert.match(rotina,/class="pvBloco/);
+ assert.match(js,/box=document.createElement\('div'\)/);assert.doesNotMatch(js,/createElement\('aside'\)/);
+ const ctx={document:{addEventListener:()=>{}},setInterval:()=>{},E:{lembretes:{'0:Acordar':{enabled:true,time:'07:15'}}},esc:s=>s};
+ vm.createContext(ctx);vm.runInContext(js,ctx);
+ const chip=ctx.lembreteBotao({t:'Acordar'},0);assert.match(chip,/pvLembreteChip/);assert.match(chip,/Editar lembrete de Acordar/);assert.match(chip,/07:15/);
+});

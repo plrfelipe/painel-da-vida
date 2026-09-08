@@ -2177,7 +2177,6 @@ function rotBlocos(){
   const h=hojeIso(),hor=(E.dias[h]||{}).horarios||{};
   const comHist=Object.keys(E.dias).filter(s2=>E.dias[s2].horarios&&Object.keys(E.dias[s2].horarios).length).sort().reverse().slice(0,14);
   return`
-  ${lembreteResumo()}
   ${comHist.length?`<details class="secao sosDet" data-dethorarios="1" ${horariosAberto?"open":""}>
     <summary class="cab2" style="cursor:pointer;list-style:none">Histórico<span class="nota">toque para abrir · ${comHist.length} ${comHist.length===1?"dia":"dias"}</span></summary>
     <table class="rotTb" style="border:none">
@@ -2203,7 +2202,7 @@ function rotBlocos(){
           return marcado?`<span class="tag verde" style="height:28px;padding:0 12px;font-size:11px">${marcado}</span><button class="bt ghost" data-horaedit="${rb[0]}" style="${st};padding:0 14px">Corrigir</button>`
                  :`<button class="bt ghost" data-horaedit="${rb[0]}" style="${st};padding:0 14px">Outro horário</button>
                    <button class="bt" data-horaja="${rb[0]}" style="${st};padding:0 14px">${rb[1]} agora</button>`})()}</span>`:"";
-      return`<tr class="${r.h===alvoH?"agoraLin":""}">
+      return`<tr class="pvBloco ${r.h===alvoH?"agoraLin":""}">
       <td class="tdh">${r.h===alvoH?'<span class="dot on"></span>':""}${r.h}</td>
       <td><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:0">${r.destaque?"<b>":""}${esc(r.t)}${r.destaque?"</b>":""}${r.t==="Dormir"?'<span class="tag verde" style="margin-left:8px">ÂNCORA</span>':""}<span class="det">${esc(r.d)}</span></div>${acao}${lembreteBotao(r,indice)}</div></td></tr>`}).join("")})()}
   </table>`}
@@ -2362,6 +2361,7 @@ function vMarcos(){
 function vConfiguracoes(){return`
   <div class="cabecalho"><h1>Configurações</h1>${pillsTopo()}</div>
   <div class="sub">Personalize sua conta e as áreas que aparecem no painel.</div>
+  ${lembreteResumo()}
   <div class="secao">
     <div class="cab2">Conta<span class="nota">informações do perfil</span></div>
     <div class="privLinha configFotoLinha"><div class="configFotoInfo"><div class="configAvatar" id="config-avatar">${esc((USUARIO_NOME||"P").slice(0,1).toUpperCase())}</div><div><b>Foto de perfil</b><span>JPG, PNG ou WebP · máximo de 5 MB</span></div></div><div class="configFotoAcoes"><input type="file" accept="image/jpeg,image/png,image/webp" data-fotoinput hidden><button class="bt ghost" data-escolherfoto="1">${USUARIO_AVATAR?"Trocar foto":"Escolher foto"}</button>${USUARIO_AVATAR?'<button class="bt ghost" data-removerfoto="1">Remover</button>':""}</div></div>
