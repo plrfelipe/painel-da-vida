@@ -46,7 +46,7 @@
 .rotTb tr:focus-within .rotAcao{opacity:1;pointer-events:auto}
 .rotTb .pvLembreteChip{opacity:0;pointer-events:none;transition:opacity .15s}
 .pvBloco:hover .pvLembreteChip,.pvBloco:focus-within .pvLembreteChip,.pvLembreteChip:focus-visible{opacity:1;pointer-events:auto}
-#pvReminderAlerts{inset:auto 16px 16px auto;width:min(320px,calc(100vw - 32px));height:auto;max-height:calc(100dvh - 32px);padding:0;border:0;background:transparent;gap:8px;align-content:end}
+#pvReminderAlerts{inset:16px 16px auto auto;width:min(320px,calc(100vw - 32px));height:auto;max-height:calc(100dvh - 32px);padding:0;border:0;background:transparent;gap:8px;align-content:start}
 #pvReminderAlerts .pvAlert{min-height:0;height:auto;padding:12px 14px;border-radius:var(--r-card);box-shadow:0 4px 18px #0002;font-size:var(--fs-corpo);overflow-wrap:anywhere}
 #pvReminderAlerts .pvAlert p{margin:5px 0 10px;font-size:var(--fs-apoio);color:var(--dim)}
 #pvReminderAlerts .pvAlert>div{gap:6px;flex-wrap:wrap}
