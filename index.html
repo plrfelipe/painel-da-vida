@@ -371,13 +371,6 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 @media (min-width:1200px){.hero{padding-right:470px;min-height:330px}}
 @media (min-width:1001px) and (max-width:1199px){.hero{padding-right:360px;min-height:300px}.heroConstel{width:340px;height:260px;right:16px}}
 @media (max-width:1000px){.heroConstel{display:none}.hero{padding-right:34px}}
-/* Card do mapa: a moldura compacta da referência, sem perder o desenho nem
-   as animações. Em telas estreitas, conserva a proporção 634 × 514. */
-.hero.mapaCompacto{width:min(634px,100%);aspect-ratio:634/514;min-height:0;padding:0;margin-left:auto;margin-right:auto;
-  align-items:center;justify-content:center;overflow:hidden;background:var(--bg)}
-.mapaCompacto .heroConstel{position:static;display:block;width:100%;height:100%;margin:0;transform:none}
-.mapaCompacto .heroConstel.csCompleta{animation-name:csRespiraCentro}
-@keyframes csRespiraCentro{0%,100%{transform:scale(1)}45%{transform:scale(1.02)}}
 .radarCx{display:flex;gap:26px;align-items:center;justify-content:space-between;padding:12px 30px 12px 18px;flex-wrap:wrap}
 .radarLeg{font-size:var(--fs-apoio);color:var(--dim);display:flex;gap:12px;margin-top:4px;justify-content:center}
 .radarLeg i{width:10px;height:2px;display:inline-block;background:var(--dim);vertical-align:middle;margin-right:5px}
@@ -2033,8 +2026,16 @@ function vDash(){
   return`
   <div class="cabecalho"><h1>Dashboard</h1>${pillsTopo()}</div>
   ${avisoLocal()}
-  <div class="hero mapaCompacto">
+  <div class="hero">
     ${constelacaoSVG()}
+    <span class="selo"><i></i>Mapa de Reinicialização · 90 dias</span>
+    <div class="heroTitulo">${fraseHero()}</div>
+    <div class="heroSub">${(c=>`“${esc(c[0])}”<span class="heroFonte">${esc(c[1])}</span>`)(citacao())}</div>
+    <div class="heroStats">
+      <div class="hstat"><span class="l">Hoje</span><b>${m}<small> / ${E.habitos.length}</small></b><span class="s">hábitos marcados</span></div>
+      <div class="hstat"><span class="l">Reboot</span><b>${nfDias}<small> ${nfDias===1?"dia":"dias"}</small></b><span class="s">desde ${fmtCurta(deIso(E.nofap.inicio))}</span></div>
+      <div class="hstat"><span class="l">Plano</span><b>${Math.max(0,difDias(FIM,hoje()))}<small> dias</small></b><span class="s">para concluir o ciclo</span></div>
+    </div>
   </div>
   ${falhas.length&&!(E.dias[h]||{}).nota?`<div class="alerta"><div><b>Regra dos dois dias.</b> Falhou ontem e anteontem: ${falhas.map(esc).join(" · ")}.<span>Um dia é ruído. Dois seguidos pedem o motivo — escreva na Nota do dia (aba Hábitos) e este aviso sai.</span></div></div>`:""}
   <div class="duas" style="margin-bottom:24px">
