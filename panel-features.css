@@ -4,3 +4,13 @@
 .pvNotaExcluir:hover{color:var(--tx);background:var(--w05)}
 .pvNotaExcluir:focus-visible{outline:1px solid var(--line);outline-offset:2px}
 @media(hover:none){.pvNotaExcluir{opacity:1;pointer-events:auto}}
+.pvDialog.pvModal{position:fixed;inset:0;margin:auto;width:min(420px,calc(100vw - 32px));height:fit-content;max-height:calc(100dvh - 32px);padding:0;border-color:var(--w14);border-radius:var(--r-card);font:inherit}
+.pvDialog.pvModal h2.cab2{margin:0;font-size:var(--fs-corpo);font-weight:600;letter-spacing:0}
+.pvDialog.pvModal label:not(.pvCheck){font-size:var(--fs-apoio);gap:6px;margin-bottom:12px}
+.pvDialog.pvModal .campo input:not([type=checkbox]),.pvDialog.pvModal .campo textarea{font:inherit;font-size:var(--fs-corpo);padding:9px 11px;border-radius:var(--r-item);background:var(--buscaBg);border-color:var(--w25)}
+.pvDialog.pvModal .campo input:focus-visible,.pvDialog.pvModal .campo textarea:focus-visible{outline:none;border-color:var(--w3)}
+.pvDialog.pvModal .pvModalCorpo>label:last-of-type{margin-bottom:0}
+.pvDialog.pvModal .pvError:empty{display:none}
+.pvOracaoToggle{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.pvOracaoToggle span{color:var(--dim);font-weight:400}.pvOracaoToggle:focus-visible{outline:1px solid var(--line);outline-offset:4px;border-radius:3px}
+#oracaoTexto[hidden],#oracaoVolume[hidden]{display:none!important}

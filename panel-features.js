@@ -1,7 +1,7 @@
 'use strict';
 /* UI additions use the existing account state and conflict-aware salvar(). */
 function notaControles(date){return `<button class="pvNotaExcluir" data-notaremover="${date}" aria-label="Excluir nota de ${date}" title="Excluir nota">×</button>`}
-function volumeAudioHtml(){const v=E.preferencias?.volumeAudio??.8;return `<label class="pvVolume">Volume <input aria-label="Volume da oração" type="range" min="0" max="1" step="0.01" value="${v}" data-volumeaudio><output>${Math.round(v*100)}%</output></label>`}
+function volumeAudioHtml(){const v=E.preferencias?.volumeAudio??.8;return `<label id="oracaoVolume" class="pvVolume" ${E.preferencias?.oracaoOculta?'hidden':''}>Volume <input aria-label="Volume da oração" type="range" min="0" max="1" step="0.01" value="${v}" data-volumeaudio><output>${Math.round(v*100)}%</output></label>`}
 function ambienteAtual(){return E.preferencias?.ambiente||AMBIENTE.map(([n,url,full])=>({n,url,full}))}
 function ambienteHtml(){return ambienteAtual().map((m,i)=>`<span class="pvEditable pvMusic"><a class="chip dvAmb" href="${esc(PanelCore.url(m.url)||'#')}" target="_blank" rel="noopener noreferrer">${esc(m.n)}</a><button class="bt ghost pvTools" data-musicaedit="${i}" aria-label="Editar música ${esc(m.n)}">✎</button></span>`).join('')}
 function lembreteKey(r,i){return r.id||`${i}:${r.t}`}
@@ -10,8 +10,8 @@ function lembreteResumo(){const n=Object.values(E.lembretes||{}).filter(c=>c.ena
 
 function pvDialog(title,html,save,label='Salvar'){
  document.getElementById('pvFeatureDialog')?.remove();
- const d=document.createElement('dialog');d.id='pvFeatureDialog';d.className='pvDialog';
- d.innerHTML=`<form><h2>${esc(title)}</h2>${html}<p class="pvError" role="alert"></p><div class="pvDialogActions"><button class="bt ghost" type="button" data-cancel>Cancelar</button><button class="bt" type="submit">${esc(label)}</button></div></form>`;
+ const d=document.createElement('dialog');d.id='pvFeatureDialog';d.className='pvDialog pvModal';d.setAttribute('aria-labelledby','pvDialogTitle');
+ d.innerHTML=`<form><h2 class="cab2" id="pvDialogTitle">${esc(title)}</h2><div class="pvModalCorpo campo">${html}<p class="pvError" role="alert"></p></div><div class="pvModalBts"><button class="bt ghost" type="button" data-cancel>Cancelar</button><button class="bt" type="submit">${esc(label)}</button></div></form>`;
  document.body.append(d);d.querySelector('[data-cancel]').onclick=()=>d.close();d.addEventListener('close',()=>d.remove());
  d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();try{await save(new FormData(ev.target));d.close()}catch(e){d.querySelector('.pvError').textContent=e.message}};
  d.showModal();return d;
@@ -19,6 +19,8 @@ function pvDialog(title,html,save,label='Salvar'){
 function prefs(){return E.preferencias||(E.preferencias={})}
 const horaAgora=()=>hhmm(new Date().getHours()*60+new Date().getMinutes());
 document.addEventListener('click',async ev=>{
+ const toggle=ev.target.closest('[data-oracaotoggle]');
+ if(toggle){const hidden=!prefs().oracaoOculta;prefs().oracaoOculta=hidden;for(const id of ['oracaoTexto','oracaoVolume']){const el=document.getElementById(id);if(el)el.hidden=hidden}toggle.setAttribute('aria-expanded',String(!hidden));toggle.querySelector('span').textContent=hidden?'+':'−';salvar();return}
  const del=ev.target.closest('[data-notaremover]');
  if(del){const date=del.dataset.notaremover;pvDialog('Remover nota?',`<p>Apenas a nota de ${esc(fmtCurta(deIso(date)))} será removida. Os hábitos e horários desse dia serão mantidos.</p>`,()=>{delete E.dias[date].nota;salvar();pintar()},'Remover nota');return}
  const music=ev.target.closest('[data-musicaedit]');
