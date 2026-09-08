@@ -1,6 +1,6 @@
 'use strict';
 /* UI additions use the existing account state and conflict-aware salvar(). */
-function notaControles(date){return `<span class="pvTools"><button class="bt ghost" data-notaedit="${date}" aria-label="Editar nota de ${date}">Editar</button><button class="bt ghost" data-notaremover="${date}" aria-label="Remover nota de ${date}">×</button></span>`}
+function notaControles(date){return `<button class="pvNotaExcluir" data-notaremover="${date}" aria-label="Excluir nota de ${date}" title="Excluir nota">×</button>`}
 function volumeAudioHtml(){const v=E.preferencias?.volumeAudio??.8;return `<label class="pvVolume">Volume <input aria-label="Volume da oração" type="range" min="0" max="1" step="0.01" value="${v}" data-volumeaudio><output>${Math.round(v*100)}%</output></label>`}
 function ambienteAtual(){return E.preferencias?.ambiente||AMBIENTE.map(([n,url,full])=>({n,url,full}))}
 function ambienteHtml(){return ambienteAtual().map((m,i)=>`<span class="pvEditable pvMusic"><a class="chip dvAmb" href="${esc(PanelCore.url(m.url)||'#')}" target="_blank" rel="noopener noreferrer">${esc(m.n)}</a><button class="bt ghost pvTools" data-musicaedit="${i}" aria-label="Editar música ${esc(m.n)}">✎</button></span>`).join('')}
@@ -19,8 +19,6 @@ function pvDialog(title,html,save,label='Salvar'){
 function prefs(){return E.preferencias||(E.preferencias={})}
 const horaAgora=()=>hhmm(new Date().getHours()*60+new Date().getMinutes());
 document.addEventListener('click',async ev=>{
- const edit=ev.target.closest('[data-notaedit]');
- if(edit){const date=edit.dataset.notaedit;pvDialog('Editar nota',`<label>Nota<textarea name="nota" rows="6" required>${esc(E.dias[date].nota)}</textarea></label>`,f=>{const text=String(f.get('nota')).trim();if(!text)throw Error('Escreva a nota ou use o × para remover.');E.dias[date].nota=text;salvar();pintar()});return}
  const del=ev.target.closest('[data-notaremover]');
  if(del){const date=del.dataset.notaremover;pvDialog('Remover nota?',`<p>Apenas a nota de ${esc(fmtCurta(deIso(date)))} será removida. Os hábitos e horários desse dia serão mantidos.</p>`,()=>{delete E.dias[date].nota;salvar();pintar()},'Remover nota');return}
  const music=ev.target.closest('[data-musicaedit]');
