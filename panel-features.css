@@ -50,3 +50,18 @@
 #pvReminderAlerts .pvAlert>div{gap:6px;flex-wrap:wrap}
 #pvReminderAlerts .pvAlert .bt{padding:4px 10px;font-size:11px;min-height:26px}
 @media(hover:none){.rotTb .pvLembreteChip{opacity:1;pointer-events:auto}}
+.pvDialog.pvModal .campo .pvCheck{display:flex;align-items:center;gap:8px;margin:0 0 16px;color:var(--tx);font-size:var(--fs-corpo);cursor:pointer;min-height:24px}
+.pvDialog.pvModal .campo .pvCheck input[type=checkbox]{width:16px;height:16px;min-height:0;flex:0 0 16px;margin:0;padding:0;accent-color:var(--ok)}
+.pvDialog.pvModal .campo .pvCheck input:focus-visible{outline:2px solid var(--ok);outline-offset:3px}
+.pvDialog.pvModal .pvDias{min-width:0;margin:14px 0;padding:0;border:0}
+.pvDialog.pvModal .pvDias legend{font-size:var(--fs-apoio);color:var(--dim);margin-bottom:8px;padding:0}
+.pvDialog.pvModal .pvWeek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.pvDialog.pvModal .pvWeek .pvDay{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;height:32px;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--r-pill);color:var(--dim);font-size:11px;cursor:pointer}
+.pvDialog.pvModal .pvDay input[type=checkbox]{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
+.pvDialog.pvModal .pvDay:has(input:checked){color:var(--ok);border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,transparent)}
+.pvDialog.pvModal .pvDay:has(input:focus-visible){outline:2px solid var(--ok);outline-offset:2px}
+.pvDialog.pvModal .pvLembreteNota{font-size:var(--fs-apoio);color:var(--dim);line-height:1.5;margin-top:12px}
+.pvDialog.pvModal input[type=time]{color-scheme:light dark}
+:root.claro .pvDialog.pvModal input[type=time]{color-scheme:light}
+:root.escuro .pvDialog.pvModal input[type=time]{color-scheme:dark}
+@media(pointer:coarse){.pvDialog.pvModal .pvWeek .pvDay{height:44px}}
