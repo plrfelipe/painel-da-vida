@@ -1933,7 +1933,7 @@ function constelacaoSVG(){
   const habs=[...E.habitos].sort((a,b)=>{
     const ia=ORDEM.indexOf(a.id),ib=ORDEM.indexOf(b.id);
     return(ia<0?99:ia)-(ib<0?99:ib)});
-  const n=habs.length,rx=n<=5?154:n<=8?174:182,ry=n<=5?105:n<=8?116:120;
+  const n=habs.length,rx=n<=5?128:n<=8?142:150,ry=n<=5?88:n<=8?96:100;
   const desvio=[1,.94,1.04,.97,1.03,.95,1.02,.96,1.05,.98];
   const estrelas=habs.map((hb,i)=>{
     const a=-Math.PI/2+(Math.PI*2*i/Math.max(1,n)),r=desvio[i%desvio.length];
