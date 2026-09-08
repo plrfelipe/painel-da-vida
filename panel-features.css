@@ -14,7 +14,9 @@
 .pvOracaoToggle,.pvCardToggle{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
 .pvOracaoToggle:focus-visible,.pvCardToggle:focus-visible{outline:1px solid var(--line);outline-offset:4px;border-radius:3px}
 .pvFoldCard.pvRecolhido{align-self:start}
-.pvCardHeader{cursor:pointer}
+.secao>.pvCardHeader{cursor:pointer;min-height:44px;padding:5px 14px;gap:9px}
+.pvCardHeader .pvCardToggle{min-height:32px;flex:none}
+.pvCardHeader .nota{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 [data-cardcorpo][hidden]{display:none!important}
 #oracaoTexto[hidden]{display:none!important}
 .secao.pvRecolhido>.cab2,.pvOracaoCard:has(#oracaoTexto[hidden])>.cab2{border-bottom:0}
@@ -26,11 +28,11 @@
 .secao .btAudio:hover{background:var(--w05);border-color:var(--line);color:var(--tx)}
 .secao .btAudio.tocando{color:var(--ok);border-color:transparent}
 .secao .btAudio:focus-visible{outline:1px solid var(--ok);outline-offset:2px}
-.secao .pvOracaoCab .btAudio{width:22px;height:22px;border-radius:50%;border-color:var(--line)}
-.secao .pvOracaoCab .btAudio svg{width:12px;height:12px}
-.secao .pvOracaoCab .btAudio.tocando{border-color:var(--ok)}
+.secao .pvOracaoCab .btAudio,.secao .pvCardHeader .btAudio{width:22px;height:22px;border-radius:50%;border-color:var(--line)}
+.secao .pvOracaoCab .btAudio svg,.secao .pvCardHeader .btAudio svg{width:12px;height:12px}
+.secao .pvOracaoCab .btAudio.tocando,.secao .pvCardHeader .btAudio.tocando{border-color:var(--ok)}
 @media(max-width:600px){.pvOracaoCab .nota{display:none}}
-@media(pointer:coarse){.secao .btAudio{min-width:44px;min-height:44px}}
+@media(pointer:coarse){.secao .btAudio{min-width:44px;min-height:44px}.pvCardHeader .pvCardToggle{min-height:44px}.secao>.pvCardHeader{min-height:54px}}
 .pvLembreteConfig{padding:14px 18px}
 .pvLembreteConfig>p{font-size:var(--fs-apoio);color:var(--dim);margin:0 0 12px}
 .pvLembreteConfigAcoes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}

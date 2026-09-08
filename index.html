@@ -2048,7 +2048,7 @@ function vDash(){
     </div>
   </div>
   <div class="secao pvFoldCard${E.preferencias?.cardsOcultos?.mantra?' pvRecolhido':''}" data-card="mantra" style="margin-bottom:0">
-    <div class="cab2 pvCardHeader" data-cardheader><button class="pvCardToggle" data-cardtoggle="mantra" aria-controls="cardMantra" aria-expanded="${!E.preferencias?.cardsOcultos?.mantra}" title="Mostrar ou ocultar mantra">Mantra</button><span class="nota">todo dia, de preferência de manhã</span>${pvAudioBotao('/static/mantra-grana.mp3','mantra')}</div>
+    <div class="cab2 pvCardHeader" data-cardheader><button class="pvCardToggle" data-cardtoggle="mantra" aria-controls="cardMantra" aria-expanded="${!E.preferencias?.cardsOcultos?.mantra}" title="Mostrar ou ocultar mantra">Mantra</button>${pvAudioBotao('/static/mantra-grana.mp3','mantra')}<span class="nota">todo dia, de preferência de manhã</span></div>
     <div id="cardMantra" data-cardcorpo ${E.preferencias?.cardsOcultos?.mantra?'hidden':''} style="padding:16px 18px">
       <p class="dvTexto" style="margin:0">"O dinheiro vem até mim de infinitas fontes e diversas bases, em quantidades cada vez maiores, e comigo fica para a construção da minha riqueza."</p>
     </div>
