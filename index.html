@@ -910,6 +910,9 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 <script src="/static/onboarding.js"></script>
 <script src="/static/editar.js"></script>
 <script src="/static/account.js"></script>
+<link rel="stylesheet" href="/static/panel-features.css">
+<script src="/static/panel-core.js"></script>
+<script src="/static/panel-features.js"></script>
 <script>
 const $=q=>document.querySelector(q);
 const J=JSON.stringify;
@@ -970,13 +973,13 @@ const ALAVANCAS_PRIO={
   {t:"Plantar antes de colher",d:"Compartilhar o que está aprendendo, sem vender nada por enquanto."},
   {t:"Estudo com destino",d:"Uma hora por dia no que você quer construir — estudo dirigido, não curiosidade solta."},
   {t:"Gente do caminho",d:"Uma conversa por semana com alguém que já faz o que você quer fazer."}]};
-const alavancasDe=()=>ALAVANCAS_PRIO[E?.perfil?.mapa?.horizonte?.prioridade]||ALAVANCAS_PRIO.sono;
+const alavancasDe=()=>ALAVANCAS_PRIO[({alimentacao:'corpo',movimento:'corpo',planejamento:'foco'})[E?.perfil?.mapa?.horizonte?.prioridade]||E?.perfil?.mapa?.horizonte?.prioridade]||ALAVANCAS_PRIO.sono;
 
 const PROMESSAS_PADRAO=[
   {id:"cafeina",n:"Sem cafeína 16h",full:"Sem cafeína depois das 16h",o:"Método"},
   {id:"celular",n:"Sem celular 30 min",full:"Sem celular nos 30 min depois de acordar",o:"Método"},
   {id:"sistema",n:"Entregar antes",full:"Entregar antes de construir qualquer coisa nova",o:"Método"},
-  {id:"esteira",n:"Cardio",full:"Cardio ou esteira no dia",o:"corpo.esteira",auto:"esteira"},
+  {id:"esteira",n:"Exercício ou cardio",full:"Exercício ou cardio",o:"corpo.esteira",auto:"esteira"},
   {id:"nofap",n:"NoFap",full:"Mais um dia no NoFap",o:"nofap.inicio",auto:"nofap"}];
 
 
@@ -1135,7 +1138,7 @@ function aplicarAtualizacoesGlobais(){
     E.sistema.atualizacoes.promessasPadrao=1;
     mudou=true;
   }
-  return mudou}
+  return PanelCore.migrate(E)||mudou}
 const EMAIL_CONTATO="suporte@odarkflow.online";
 const mesIso=d=>iso(d).slice(0,7);
 const NOME_MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
@@ -1635,7 +1638,7 @@ function grafHabitos(){
   </svg>
   <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:var(--fs-mini);letter-spacing:.06em;color:var(--dim)">${rot}</div>
   </div>`}
-function devocionalFeito(s){const h=E.devocional.historico[s];return!!(h&&Array.isArray(h.estagios)&&h.estagios.some(Boolean))}
+function devocionalFeito(s){const h=E.devocional.historico[s];return!!(h&&(h.concluido===true||(h.concluido!==false&&h.estagios?.length===5&&h.estagios.every(Boolean))))}
 function streakDevocional(){
   let n=0,d=hoje();
   if(!devocionalFeito(iso(d)))d=new Date(d.getTime()-DIA_MS);
@@ -2109,10 +2112,10 @@ function vHab(){
     if(!dias.length)return"";
     return`<details class="secao sosDet" data-detdiario="1" ${diarioAberto?"open":""}>
       <summary class="cab2" style="cursor:pointer;list-style:none">Diário<span class="nota">toque para abrir · ${dias.length} ${dias.length===1?"nota":"notas"}</span></summary>
-      ${dias.map(s2=>`<div class="trLin" style="align-items:flex-start;padding:11px 18px">
+      ${dias.map(s2=>`<div class="trLin pvEditable" style="align-items:flex-start;padding:11px 18px">
         <span class="dia" style="width:96px;flex:none;padding-top:1px;text-transform:none">${fmtCurta(deIso(s2))}</span>
         <span style="flex:1;font-size:var(--fs-apoio);color:var(--tx);line-height:1.55;white-space:pre-wrap">${esc(E.dias[s2].nota.trim())}</span>
-        ${s2===hojeIso()?'<span class="tag verde" style="flex:none">HOJE</span>':""}
+        ${s2===hojeIso()?'<span class="tag verde" style="flex:none">HOJE</span>':""}${notaControles(s2)}
       </div>`).join("")}
     </details>`})()}
   <div class="secao">
@@ -2123,7 +2126,7 @@ function vHab(){
 
 function promDe(s){return (E.dias[s]||{}).promessas||{}}
 function promAuto(p,s){
-  if(p.auto==="esteira")return +((E.corpo.esteira||{})[s]||0)>0;
+  if(p.auto==="esteira")return +((E.corpo.esteira||{})[s]||0)>0||!!habitosDe(s).treino||!!habitosDe(s).cardio;
   if(p.auto==="nofap"){const i=E.nofap.inicio;
     return !!i&&s>=i&&s<=hojeIso()&&!(E.nofap.recaidas||[]).includes(s)}
   return false}
@@ -2159,7 +2162,7 @@ function registrarHorario(campo,t){
   if(campo==="sol")(reg.habitos=reg.habitos||{}).sol=true;          
   if(campo==="acordei"&&t<="08:30")(reg.habitos=reg.habitos||{}).acordar=true;
   if(campo==="treino")(reg.habitos=reg.habitos||{}).treino=true;
-  if(campo==="devocional")(reg.habitos=reg.habitos||{}).devocional=true;
+  if(campo==="devocional"){E.dias[h]=reg;PanelCore.sync(E,h,true,t)}
   if(campo==="li")(reg.habitos=reg.habitos||{}).leitura=true;
   if(campo==="almoco"||campo==="jantar"){                             
     E.saude=E.saude||{};const rf=E.saude.refeicoes=E.saude.refeicoes||{};
@@ -2174,6 +2177,7 @@ function rotBlocos(){
   const h=hojeIso(),hor=(E.dias[h]||{}).horarios||{};
   const comHist=Object.keys(E.dias).filter(s2=>E.dias[s2].horarios&&Object.keys(E.dias[s2].horarios).length).sort().reverse().slice(0,14);
   return`
+  ${lembreteResumo()}
   ${comHist.length?`<details class="secao sosDet" data-dethorarios="1" ${horariosAberto?"open":""}>
     <summary class="cab2" style="cursor:pointer;list-style:none">Histórico<span class="nota">toque para abrir · ${comHist.length} ${comHist.length===1?"dia":"dias"}</span></summary>
     <table class="rotTb" style="border:none">
@@ -2190,7 +2194,7 @@ function rotBlocos(){
       "Bloco de entrega":["bloco","Comecei"],"Treino":["treino","Treinei"],
       "Sol":["sol","Tomei sol"],"Sol e piscina":["sol","Tomei sol"],"Almoço":["almoco","Almocei"],
       "Jantar":["jantar","Jantei"],"Leitura":["li","Li"]};
-    return R.map(r=>{
+    return R.map((r,indice)=>{
       // todo bloco marcável aceita "fiz agora / outro horário" — não só o da hora atual
       const rb=REG_BLOCO[r.t]||null;
       const marcado=rb?hor[rb[0]]:null;
@@ -2201,7 +2205,7 @@ function rotBlocos(){
                    <button class="bt" data-horaja="${rb[0]}" style="${st};padding:0 14px">${rb[1]} agora</button>`})()}</span>`:"";
       return`<tr class="${r.h===alvoH?"agoraLin":""}">
       <td class="tdh">${r.h===alvoH?'<span class="dot on"></span>':""}${r.h}</td>
-      <td><div style="display:flex;align-items:center;gap:12px"><div style="flex:1;min-width:0">${r.destaque?"<b>":""}${esc(r.t)}${r.destaque?"</b>":""}${r.t==="Dormir"?'<span class="tag verde" style="margin-left:8px">ÂNCORA</span>':""}<span class="det">${esc(r.d)}</span></div>${acao}</div></td></tr>`}).join("")})()}
+      <td><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:0">${r.destaque?"<b>":""}${esc(r.t)}${r.destaque?"</b>":""}${r.t==="Dormir"?'<span class="tag verde" style="margin-left:8px">ÂNCORA</span>':""}<span class="det">${esc(r.d)}</span></div>${acao}${lembreteBotao(r,indice)}</div></td></tr>`}).join("")})()}
   </table>`}
 
 
@@ -2936,14 +2940,15 @@ function vDevocional(){
     <span class="tpill"><i class="${st>0?"on":""}"></i>${st} ${st===1?"dia seguido":"dias seguidos"}</span>
   </div>
   <div class="secao" style="border-color:var(--w14)">
-    <div class="cab2">Oração da manhã<button class="btAudio" data-audio="/static/mantra.mp3" data-revela="oracaoTexto" title="Ouvir">▶</button><span class="nota">para decorar — diga ao acordar</span></div>
-    <div id="oracaoTexto" style="padding:16px 18px;max-width:640px;display:none">
+    <div class="cab2">Oração da manhã<button class="btAudio" data-audio="/static/mantra.mp3" data-revela="oracaoTexto" title="Ouvir ou pausar a oração" aria-label="Ouvir ou pausar a oração">▶</button>${volumeAudioHtml()}<span class="nota">para decorar — diga ao acordar</span></div>
+    <div id="oracaoTexto" style="padding:16px 18px;max-width:640px">
       <p class="dvTexto" style="margin:0">Pai, a ti rendo graças, porque o Senhor é bom e sempre me ouve. Obrigado por mais um dia. Conecto o meu espírito no Seu Espírito; meu espírito guia a minha alma; a minha alma governa sobre todas as energias que existem abaixo do céu e governa o meu corpo; o meu corpo foi chamado para obedecer e desfrutar todo o propósito. Eu te agradeço por hoje.</p>
     </div>
   </div>
   <div class="dvEstagios">
     ${ESTAGIOS.map(([ic,n],i)=>`<span class="dvEst ${estagios[i]?"feito":""}" data-est="${i}">${ic} ${n}${estagios[i]?" ✓":""}</span>`).join("")}
   </div>
+  <div style="margin-bottom:18px"><button class="bt ghost" data-devoconcluir>${devocionalFeito(hIso)?'✓ Concluído hoje · desfazer':'Concluir Devocional'}</button><span class="nota" style="margin-left:10px">Marca automaticamente em Hábitos</span></div>
   ${(()=>{const hm=(E.dias[hIso]||{}).humor||0;if(!hm)return"";
     const sug=hm<=2?["Salmos 46","refúgio para um dia pesado"]:hm===3?["Provérbios 3","direção para um dia morno"]:["Salmos 103","gratidão para coroar o dia bom"];
     return`<div class="humorSug">${MOOD[hm-1]} Humor de hoje: ${MOOD_NOME[hm-1].toLowerCase()} — sugestão: <b data-lercap="${sug[0]}">${sug[0]}</b> · ${sug[1]}</div>`})()}
@@ -2982,7 +2987,7 @@ function vDevocional(){
     <div style="display:flex;flex-direction:column;gap:24px">
     <div class="secao dvBaixo" style="margin-bottom:0">
       <div class="cab2" style="gap:8px">🎧 Ambiente
-        <span style="display:flex;gap:6px;margin-left:auto">${AMBIENTE.map(([n,u,full])=>`<a class="chip dvAmb" href="${esc(u)}" target="_blank" rel="noopener" title="${esc(full||n)}">${esc(n)}</a>`).join("")}</span></div>
+        <span class="pvAmbiente">${ambienteHtml()}</span></div>
     </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:18px;align-self:start">
@@ -3509,7 +3514,9 @@ document.addEventListener("pointerdown",ev=>{
     const s=b.dataset.dia,id=b.dataset.hab,reg=E.dias[s]||{};
     reg.habitos=reg.habitos||{};
     const antes=!!reg.habitos[id];
-    reg.habitos[id]=!antes;E.dias[s]=reg;salvar();
+    reg.habitos[id]=!antes;E.dias[s]=reg;
+    if(id==='devocional'||E.habitos.some(x=>x.id===id&&/^devocional$/i.test(x.n)))PanelCore.sync(E,s,!antes,s===hojeIso()?hhmm(new Date().getHours()*60+new Date().getMinutes()):null);
+    salvar();
     const nome=(E.habitos.find(x=>x.id===id)||{}).n||id;
     const quando=s===hojeIso()?"":" · "+fmtCurta(deIso(s));
     const fechou=!antes&&diaCompleto(s);   // era o último que faltava
@@ -3659,7 +3666,10 @@ document.addEventListener("click",async ev=>{
     r.estagios=r.estagios||[false,false,false,false,false];
     const antes=r.estagios.every(Boolean);
     r.estagios[+de.dataset.est]=!r.estagios[+de.dataset.est];
-    E.devocional.historico[h]=r;salvar();pintar();
+    E.devocional.historico[h]=r;
+    if(r.estagios.every(Boolean))PanelCore.sync(E,h,true,hhmm(new Date().getHours()*60+new Date().getMinutes()));
+    else if(antes){const etapas=[...r.estagios];PanelCore.sync(E,h,false,null);r.estagios=etapas}
+    salvar();pintar();
     if(!antes&&r.estagios.every(Boolean))efeitoLuz();
     return}
   const fs=ev.target.closest("[data-favsalmo]");
@@ -3672,7 +3682,7 @@ document.addEventListener("click",async ev=>{
   if(ev.target.closest("[data-rapfeito]")){
     const h=hojeIso(),r=E.devocional.historico[h]||{};
     r.estagios=[true,false,false,true,false];   // música e orar contam como feito no modo rápido
-    E.devocional.historico[h]=r;salvar();
+    E.devocional.historico[h]=r;PanelCore.sync(E,h,true,hhmm(new Date().getHours()*60+new Date().getMinutes()));salvar();
     dvRapido=false;pintar();
     toast("✓ Devocional de hoje. Cinco minutos também contam.");return}
   const dl=ev.target.closest("[data-diaLeitura]");
@@ -3951,12 +3961,13 @@ document.addEventListener("click",ev=>{
   const b=ev.target.closest(".btAudio");if(!b)return;
   const src2=b.dataset.audio;
   if(audioEl&&audioSrc===src2&&!audioEl.paused){
-    audioEl.pause();b.classList.remove("tocando");b.textContent="▶";revelar(b.dataset.revela,false);return}
+    audioEl.pause();b.classList.remove("tocando");b.textContent="▶";return}
   if(audioEl)audioEl.pause();
-  document.querySelectorAll(".btAudio.tocando").forEach(x=>{x.classList.remove("tocando");x.textContent="▶";revelar(x.dataset.revela,false)});
-  audioEl=new Audio(src2);audioSrc=src2;
-  audioEl.onended=()=>{b.classList.remove("tocando");b.textContent="▶";revelar(b.dataset.revela,false)};
-  audioEl.play();b.classList.add("tocando");b.textContent="❚❚";revelar(b.dataset.revela,true)});
+  document.querySelectorAll(".btAudio.tocando").forEach(x=>{x.classList.remove("tocando");x.textContent="▶"});
+  if(!audioEl||audioSrc!==src2){audioEl=new Audio(src2);audioSrc=src2}
+  audioEl.volume=E.preferencias?.volumeAudio??.8;
+  audioEl.onended=()=>{b.classList.remove("tocando");b.textContent="▶"};
+  audioEl.play().then(()=>{b.classList.add("tocando");b.textContent="❚❚";revelar(b.dataset.revela,true)}).catch(()=>toast('Não foi possível reproduzir o áudio. Tente novamente.'))});
 
 
 function aplicarTema(){const r=document.documentElement,t=ls.get("pvTema");

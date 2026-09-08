@@ -1,0 +1,65 @@
+'use strict';
+/* UI additions use the existing account state and conflict-aware salvar(). */
+function notaControles(date){return `<span class="pvTools"><button class="bt ghost" data-notaedit="${date}" aria-label="Editar nota de ${date}">Editar</button><button class="bt ghost" data-notaremover="${date}" aria-label="Remover nota de ${date}">×</button></span>`}
+function volumeAudioHtml(){const v=E.preferencias?.volumeAudio??.8;return `<label class="pvVolume">Volume <input aria-label="Volume da oração" type="range" min="0" max="1" step="0.01" value="${v}" data-volumeaudio><output>${Math.round(v*100)}%</output></label>`}
+function ambienteAtual(){return E.preferencias?.ambiente||AMBIENTE.map(([n,url,full])=>({n,url,full}))}
+function ambienteHtml(){return ambienteAtual().map((m,i)=>`<span class="pvEditable pvMusic"><a class="chip dvAmb" href="${esc(PanelCore.url(m.url)||'#')}" target="_blank" rel="noopener noreferrer">${esc(m.n)}</a><button class="bt ghost pvTools" data-musicaedit="${i}" aria-label="Editar música ${esc(m.n)}">✎</button></span>`).join('')}
+function lembreteKey(r,i){return r.id||`${i}:${r.t}`}
+function lembreteBotao(r,i){const key=lembreteKey(r,i),c=E.lembretes?.[key];return `<button class="bt ghost" data-lembrete="${i}" aria-label="Configurar lembrete de ${esc(r.t)}">${c?.enabled?'🔔 '+esc(c.time):'◷ Lembrete'}</button>`}
+function lembreteResumo(){const n=Object.values(E.lembretes||{}).filter(c=>c.enabled).length;return `<div class="secao" style="padding:14px 18px"><b>Lembretes dos blocos</b><span class="nota"> · ${n} ativos</span><p class="nota" style="margin:8px 0">Mantenha o painel aberto e o aparelho acordado para receber os avisos. Com a página fechada, os lembretes não são enviados.</p><button class="bt ghost" data-permitirnotificacao>Permitir notificações</button> <button class="bt ghost" data-testarnotificacao>Testar aviso</button><label class="pvVolume">Volume do aviso <input type="range" min="0" max="1" step=".01" value="${E.preferencias?.volumeAviso??.5}" data-volumeaviso aria-label="Volume dos lembretes"><output>${Math.round((E.preferencias?.volumeAviso??.5)*100)}%</output></label></div>`}
+
+function pvDialog(title,html,save,label='Salvar'){
+ document.getElementById('pvFeatureDialog')?.remove();
+ const d=document.createElement('dialog');d.id='pvFeatureDialog';d.className='pvDialog';
+ d.innerHTML=`<form><h2>${esc(title)}</h2>${html}<p class="pvError" role="alert"></p><div class="pvDialogActions"><button class="bt ghost" type="button" data-cancel>Cancelar</button><button class="bt" type="submit">${esc(label)}</button></div></form>`;
+ document.body.append(d);d.querySelector('[data-cancel]').onclick=()=>d.close();d.addEventListener('close',()=>d.remove());
+ d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();try{await save(new FormData(ev.target));d.close()}catch(e){d.querySelector('.pvError').textContent=e.message}};
+ d.showModal();return d;
+}
+function prefs(){return E.preferencias||(E.preferencias={})}
+const horaAgora=()=>hhmm(new Date().getHours()*60+new Date().getMinutes());
+document.addEventListener('click',async ev=>{
+ const edit=ev.target.closest('[data-notaedit]');
+ if(edit){const date=edit.dataset.notaedit;pvDialog('Editar nota',`<label>Nota<textarea name="nota" rows="6" required>${esc(E.dias[date].nota)}</textarea></label>`,f=>{const text=String(f.get('nota')).trim();if(!text)throw Error('Escreva a nota ou use o × para remover.');E.dias[date].nota=text;salvar();pintar()});return}
+ const del=ev.target.closest('[data-notaremover]');
+ if(del){const date=del.dataset.notaremover;pvDialog('Remover nota?',`<p>Apenas a nota de ${esc(fmtCurta(deIso(date)))} será removida. Os hábitos e horários desse dia serão mantidos.</p>`,()=>{delete E.dias[date].nota;salvar();pintar()},'Remover nota');return}
+ const music=ev.target.closest('[data-musicaedit]');
+ if(music){const i=+music.dataset.musicaedit,m=ambienteAtual()[i];pvDialog('Editar música vinculada',`<label>Nome<input name="nome" required maxlength="120" value="${esc(m.n)}"></label><label>Link<input name="url" type="url" required value="${esc(m.url)}"></label>`,f=>{const n=String(f.get('nome')).trim(),url=PanelCore.url(f.get('url'));if(!n||!url)throw Error('Preencha o nome e um link http ou https válido.');const list=ambienteAtual().map(x=>({...x}));list[i]={n,url,full:n};prefs().ambiente=list;salvar();pintar()});return}
+ if(ev.target.closest('[data-devoconcluir]')){const done=!devocionalFeito(hojeIso());PanelCore.sync(E,hojeIso(),done,horaAgora());salvar();pintar();toast(done?'Devocional e hábito concluídos.':'Conclusão desfeita no Devocional e nos Hábitos.');if(done)efeitoLuz();return}
+ const reminder=ev.target.closest('[data-lembrete]');
+ if(reminder){const i=+reminder.dataset.lembrete,r=rotinaAtual()[i],key=lembreteKey(r,i),c=E.lembretes?.[key]||{enabled:true,time:hhmm(r.min),days:[0,1,2,3,4,5,6]};
+  pvDialog('Lembrete · '+r.t,`<label class="pvCheck"><input name="enabled" type="checkbox" ${c.enabled?'checked':''}> Ativar lembrete</label><label>Horário<input type="time" name="time" required value="${esc(c.time)}"></label><fieldset><legend>Repetir nos dias</legend><div class="pvWeek">${['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map((n,d)=>`<label><input name="day" type="checkbox" value="${d}" ${c.days.includes(d)?'checked':''}>${n}</label>`).join('')}</div></fieldset><p class="nota">Aviso na tela e, se autorizado, no navegador. Requer painel aberto e aparelho acordado.</p>`,f=>{const time=String(f.get('time')),enabled=f.has('enabled'),days=f.getAll('day').map(Number);if(!PanelCore.time(time)||enabled&&!days.length)throw Error('Escolha um horário válido e pelo menos um dia.');E.lembretes=E.lembretes||{};E.lembretes[key]={enabled,time,days,title:r.t};salvar();pintar();prepararSom()});return}
+ if(ev.target.closest('[data-permitirnotificacao]')){prepararSom();if(!('Notification'in window)){toast('Este navegador não oferece notificações. Os avisos continuam dentro do painel.');return}try{const p=await Notification.requestPermission();toast(p==='granted'?'Notificações permitidas. Use Testar aviso.':p==='denied'?'Notificações bloqueadas. Você pode permitir nas configurações deste site.':'Os avisos continuam dentro do painel.')}catch{toast('Não foi possível pedir permissão neste navegador.')}return}
+ if(ev.target.closest('[data-testarnotificacao]')){prepararSom();mostrarLembrete('Teste de lembrete',null,true)}
+});
+document.addEventListener('input',ev=>{
+ const t=ev.target;if(!t.matches('[data-volumeaudio],[data-volumeaviso]'))return;
+ const v=Math.max(0,Math.min(1,+t.value));
+ if(t.hasAttribute('data-volumeaudio')){prefs().volumeAudio=v;if(audioEl)audioEl.volume=v}
+ else{prefs().volumeAviso=v;prepararSom()}
+ t.parentElement.querySelector('output').textContent=Math.round(v*100)+'%';salvar();
+});
+let somCtx=null,ultimoLembrete=Date.now(),avisosVistos=new Set();
+function prepararSom(){try{const C=window.AudioContext||window.webkitAudioContext;if(C){somCtx=somCtx||new C();if(somCtx.state==='suspended')somCtx.resume().catch(()=>{})}}catch{}}
+function somAviso(){if(!somCtx||somCtx.state!=='running')return;const v=E.preferencias?.volumeAviso??.5;if(!v)return;const o=somCtx.createOscillator(),g=somCtx.createGain(),t=somCtx.currentTime;o.frequency.value=660;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.2,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.7);o.connect(g);g.connect(somCtx.destination);o.start(t);o.stop(t+.75)}
+function mostrarLembrete(title,key,test=false){
+ somAviso();
+ if('Notification'in window&&Notification.permission==='granted')try{const n=new Notification(test?'Teste do painel':'Hora do seu bloco',{body:title,tag:'pv-'+(key||'teste')});n.onclick=()=>{window.focus();n.close()}}catch{}
+ let box=document.getElementById('pvReminderAlerts');if(!box){box=document.createElement('aside');box.id='pvReminderAlerts';box.setAttribute('aria-live','polite');document.body.append(box)}
+ const card=document.createElement('div');card.className='pvAlert';card.innerHTML=`<b>${esc(title)}</b><p>${test?'Este é um aviso de teste.':'Chegou o horário deste bloco.'}</p><div><button class="bt ghost" data-dismiss>Fechar</button>${test?'':'<button class="bt ghost" data-snooze>Adiar 10 min</button>'}</div>`;box.append(card);card.querySelector('[data-dismiss]').onclick=()=>card.remove();
+ card.querySelector('[data-snooze]')?.addEventListener('click',()=>{const c=E.lembretes?.[key];if(c){c.snoozeUntil=Date.now()+600000;salvar()}card.remove()});
+}
+function verificarLembretes(){
+ const now=new Date(),last=ultimoLembrete;ultimoLembrete=now.getTime();
+ if(document.body.classList.contains('auth-locked')||typeof E==='undefined')return;
+ for(const [key,c] of Object.entries(E.lembretes||{})){
+  if(!c.enabled)continue;
+  const snoozed=c.snoozeUntil&&c.snoozeUntil>last&&c.snoozeUntil<=+now;
+  if(!snoozed&&!PanelCore.due(c,now,last))continue;
+  const id=[hojeIso(),key,snoozed?c.snoozeUntil:c.time].join('|');if(avisosVistos.has(id))continue;
+  avisosVistos.add(id);mostrarLembrete(c.title,key);
+  if(snoozed){delete c.snoozeUntil;salvar()}
+ }
+}
+setInterval(verificarLembretes,10000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)verificarLembretes()});

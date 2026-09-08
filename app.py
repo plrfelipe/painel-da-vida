@@ -94,7 +94,7 @@ def route(env):
         url,key=config();return 200,{'url':url,'key':key}
     if method=='GET' and path in ('/','/account/update-password'):
         return 200,(ROOT/'index.html').read_bytes(),'text/html; charset=utf-8'
-    if method=='GET' and path in ('/static/account.js','/static/account.css','/static/onboarding.js','/static/onboarding.css','/static/editar.js','/static/editar.css'):
+    if method=='GET' and path in ('/static/account.js','/static/account.css','/static/onboarding.js','/static/onboarding.css','/static/editar.js','/static/editar.css','/static/panel-core.js','/static/panel-features.js','/static/panel-features.css'):
         file=ROOT/Path(path).name
         return 200,file.read_bytes(),mimetypes.guess_type(str(file))[0]+'; charset=utf-8'
     if method=='GET' and path=='/static/intro-mobile.webm':

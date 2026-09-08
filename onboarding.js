@@ -52,7 +52,10 @@ window.ONB = (() => {
   {id:'sistema', n:'Entregar antes de construir'},
   {id:'telaJantar', n:'Jantar sem tela'},
   {id:'redes',   n:'Sem rede social antes do primeiro bloco'},
-  {id:'esteira', n:'Cardio no dia', auto:'esteira'},
+  {id:'esteira', n:'Exercício ou cardio', auto:'esteira'},
+  {id:'dormirHorario', n:'Dormir no mesmo horário'},
+  {id:'arrumarCama', n:'Arrumar cama'},
+  {id:'organizarCasa', n:'Organizar a casa'},
   {id:'planejarDia', n:'Planejar o dia'},
   {id:'tarefaPrincipal', n:'Cumprir a tarefa principal'},
   {id:'aguaAcordar', n:'Beber água ao acordar'},
@@ -71,7 +74,10 @@ window.ONB = (() => {
   {id:'corpo',   n:'Recuperar o corpo'},
   {id:'dinheiro',n:'Organizar o dinheiro'},
   {id:'foco',    n:'Cortar as distrações'},
-  {id:'proposito',n:'Achar propósito no que faço'}];
+  {id:'proposito',n:'Achar propósito no que faço'},
+  {id:'alimentacao',n:'Melhorar a alimentação'},
+  {id:'movimento',n:'Mover o corpo'},
+  {id:'planejamento',n:'Planejar a semana'}];
 
  const META_CATEGORIAS = [
   {id:'intelectual', n:'Intelectual ou espiritual', ph:'Ex.: Ler 12 livros'},
@@ -328,7 +334,8 @@ window.ONB = (() => {
              'Publicar o primeiro post','Anotar o que voltou','Revisão de 15 minutos']
  };
  function semanaUm(){
-  const lista = PLANO_SEMANA[resp.prioridade] || PLANO_SEMANA.sono;
+  const extras={alimentacao:['Planejar as refeições de amanhã','Organizar a lista de compras','Preparar uma refeição em casa','Observar os horários das refeições','Separar alimentos para amanhã','Repetir o que funcionou','Revisar a semana'],movimento:['Escolher uma atividade e horário','Fazer a primeira sessão','Separar roupa e material','Repetir a atividade escolhida','Registrar como se sentiu','Ajustar a rotina','Revisar a semana'],planejamento:['Listar os compromissos da semana','Escolher a tarefa principal','Reservar horários para as tarefas','Revisar o que ficou pendente','Preparar o dia seguinte','Eliminar um compromisso desnecessário','Planejar a próxima semana']};
+  const lista = extras[resp.prioridade] || PLANO_SEMANA[resp.prioridade] || PLANO_SEMANA.sono;
   const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   const t = {};
   lista.forEach((tarefa,i)=>{ const d=new Date(); d.setDate(d.getDate()+i); t[iso(d)]=tarefa });
