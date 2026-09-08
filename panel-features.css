@@ -67,3 +67,11 @@
 :root.claro .pvDialog.pvModal input[type=time]{color-scheme:light}
 :root.escuro .pvDialog.pvModal input[type=time]{color-scheme:dark}
 @media(pointer:coarse){.pvDialog.pvModal .pvWeek .pvDay{height:44px}}
+#pvReminderAlerts .pvAlert .pvAvisoCab{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;margin-bottom:10px}
+.pvAvisoCab b{flex:1;min-width:0;font-weight:600}
+.pvAvisoCab time{flex:none;color:var(--dim);font-size:var(--fs-apoio);font-variant-numeric:tabular-nums}
+.pvAvisoFechar{flex:none;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:var(--r-pill);background:none;color:var(--dim);font-family:inherit;font-weight:400;font-size:18px;line-height:1;cursor:pointer;padding:0}
+.pvAvisoFechar:hover{color:var(--tx);background:var(--w05)}
+#pvReminderAlerts .pvAvisoAcoes .bt{flex:1;height:28px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;line-height:1}
+.rotTb .pvBlocoAvisado{outline:1px solid var(--ok);outline-offset:-1px}
+@media(pointer:coarse){.pvAvisoFechar{width:44px;height:44px}#pvReminderAlerts .pvAvisoAcoes .bt{min-height:44px}}

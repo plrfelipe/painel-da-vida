@@ -45,12 +45,20 @@ document.addEventListener('input',ev=>{
 let somCtx=null,ultimoLembrete=Date.now(),avisosVistos=new Set();
 function prepararSom(){try{const C=window.AudioContext||window.webkitAudioContext;if(C){somCtx=somCtx||new C();if(somCtx.state==='suspended')somCtx.resume().catch(()=>{})}}catch{}}
 function somAviso(){if(!somCtx||somCtx.state!=='running')return;const v=E.preferencias?.volumeAviso??.5;if(!v)return;const o=somCtx.createOscillator(),g=somCtx.createGain(),t=somCtx.currentTime;o.frequency.value=660;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.2,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.7);o.connect(g);g.connect(somCtx.destination);o.start(t);o.stop(t+.75)}
+function irParaBloco(key){
+ vista='rotina';chipRotina='blocos';ls.set('pvVista',vista);ls.set('pvChipRotina',chipRotina);pintar();
+ const rows=[...document.querySelectorAll('[data-blocolembrete]')],row=key?rows.find(el=>el.dataset.blocolembrete===key):rows[0];
+ if(row){row.focus({preventScroll:true});row.scrollIntoView({block:'center',behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});row.classList.add('pvBlocoAvisado');setTimeout(()=>row.classList.remove('pvBlocoAvisado'),2500)}
+}
 function mostrarLembrete(title,key,test=false){
+ const c=E.lembretes?.[key],adiado=c?.snoozeUntil&&c.snoozeUntil<=Date.now()?new Date(c.snoozeUntil):null;
+ const horario=adiado?hhmm(adiado.getHours()*60+adiado.getMinutes()):c?.time||horaAgora();
  somAviso();
- if('Notification'in window&&Notification.permission==='granted')try{const n=new Notification(test?'Teste do painel':'Hora do seu bloco',{body:title,tag:'pv-'+(key||'teste')});n.onclick=()=>{window.focus();n.close()}}catch{}
+ if('Notification'in window&&Notification.permission==='granted')try{const n=new Notification(test?'Teste do painel':'Hora do seu bloco',{body:title+' · '+horario,tag:'pv-'+(key||'teste')});n.onclick=()=>{window.focus();irParaBloco(key);n.close()}}catch{}
  let box=document.getElementById('pvReminderAlerts');if(!box){box=document.createElement('div');box.id='pvReminderAlerts';box.setAttribute('role','region');box.setAttribute('aria-label','Lembretes dos blocos');box.setAttribute('aria-live','polite');document.body.append(box)}
- const card=document.createElement('div');card.className='pvAlert';card.innerHTML=`<b>${esc(title)}</b><p>${test?'Este é um aviso de teste.':'Chegou o horário deste bloco.'}</p><div><button class="bt ghost" data-dismiss>Fechar</button>${test?'':'<button class="bt ghost" data-snooze>Adiar 10 min</button>'}</div>`;box.append(card);card.querySelector('[data-dismiss]').onclick=()=>card.remove();
- card.querySelector('[data-snooze]')?.addEventListener('click',()=>{const c=E.lembretes?.[key];if(c){c.snoozeUntil=Date.now()+600000;salvar()}card.remove()});
+ const card=document.createElement('div');card.className='pvAlert';card.innerHTML=`<div class="pvAvisoCab"><b>${esc(title)}</b><time>${esc(horario)}</time><button class="pvAvisoFechar" data-dismiss aria-label="Fechar aviso" title="Fechar aviso">×</button></div><div class="pvAvisoAcoes"><button class="bt ghost" data-gotoblock>Ir para o bloco</button>${test?'':'<button class="bt ghost" data-snooze>Adiar 10 min</button>'}</div>`;box.append(card);card.querySelector('[data-dismiss]').onclick=()=>card.remove();
+ card.querySelector('[data-gotoblock]').addEventListener('click',()=>{irParaBloco(key);card.remove()});
+ card.querySelector('[data-snooze]')?.addEventListener('click',()=>{const c=E.lembretes?.[key];if(c?.enabled){c.snoozeUntil=Date.now()+600000;salvar()}card.remove()});
 }
 function verificarLembretes(){
  const now=new Date(),last=ultimoLembrete;ultimoLembrete=now.getTime();

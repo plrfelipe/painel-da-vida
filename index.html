@@ -2201,7 +2201,7 @@ function rotBlocos(){
         ${marcado?`<span class="tag verde pvBlocoHora">${marcado}</span><button class="bt ghost pvBlocoBotao" data-horaedit="${rb[0]}">Corrigir</button>`
                  :`<button class="bt ghost pvBlocoBotao" data-horaedit="${rb[0]}">Outro horário</button>
                    <button class="bt pvBlocoBotao" data-horaja="${rb[0]}">${rb[1]} agora</button>`}</span>`:"";
-      return`<tr class="pvBloco ${r.h===alvoH?"agoraLin":""}">
+      return`<tr class="pvBloco ${r.h===alvoH?"agoraLin":""}" data-blocolembrete="${esc(lembreteKey(r,indice))}" tabindex="-1">
       <td class="tdh">${r.h===alvoH?'<span class="dot on"></span>':""}${r.h}</td>
       <td><div class="pvBlocoLinha"><div class="pvBlocoTexto">${r.destaque?"<b>":""}${esc(r.t)}${r.destaque?"</b>":""}${r.t==="Dormir"?'<span class="tag verde" style="margin-left:8px">ÂNCORA</span>':""}<span class="det">${esc(r.d)}</span></div><div class="pvBlocoAcoes">${acao}${lembreteBotao(r,indice)}</div></div></td></tr>`}).join("")})()}
   </table>`}

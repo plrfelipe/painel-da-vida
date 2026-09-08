@@ -65,3 +65,17 @@ test('routine action buttons share dimensions and spacing',()=>{
  assert.match(css,/\.rotTb \.pvBlocoBotao,\.rotTb \.pvBlocoHora\{width:108px;height:28px/);assert.match(css,/\.pvBlocoAcoes,\.pvBlocoAcoes \.rotAcao\{display:inline-flex;gap:8px/);
  assert.match(fs.readFileSync('panel-features.js','utf8'),/bt ghost pvBlocoBotao pvLembreteChip/);
 });
+test('go to block opens the blocks tab and focuses the matching row without marking habits',()=>{
+ const target={dataset:{blocolembrete:'2:Treino'},focus:()=>target.focused=true,scrollIntoView:o=>target.scroll=o,classList:{add:c=>target.highlight=c,remove:()=>{}}},saved={};let paints=0;
+ const ctx={document:{addEventListener:()=>{},querySelectorAll:()=>[{dataset:{blocolembrete:'0:Acordar'}},target]},setInterval:()=>{},setTimeout:()=>{},window:{matchMedia:()=>({matches:true})},ls:{set:(k,v)=>saved[k]=v},pintar:()=>paints++,vista:'config',chipRotina:'promessas'};
+ vm.createContext(ctx);vm.runInContext(fs.readFileSync('panel-features.js','utf8'),ctx);ctx.irParaBloco('2:Treino');
+ assert.equal(ctx.vista,'rotina');assert.equal(ctx.chipRotina,'blocos');assert.equal(saved.pvVista,'rotina');assert.equal(saved.pvChipRotina,'blocos');assert.equal(paints,1);assert.equal(target.focused,true);assert.equal(target.scroll.behavior,'auto');assert.equal(target.highlight,'pvBlocoAvisado');
+});
+test('compact reminder has time, dismiss and navigation; snooze preserves its schedule',()=>{
+ const cards=[],box={append:card=>cards.push(card)};let saves=0;
+ const ctx={document:{addEventListener:()=>{},getElementById:()=>box,createElement:()=>{const actions={};return{actions,set innerHTML(v){this.html=v},get innerHTML(){return this.html},querySelector(s){return this.html.includes(s.slice(1,-1))?(actions[s]||(actions[s]={addEventListener:(ev,fn)=>actions[s].click=fn})):null},remove(){this.removed=true}}}},setInterval:()=>{},window:{},E:{lembretes:{'2:Treino':{enabled:true,time:'11:20',days:[1,2,3]}}},esc:s=>s,salvar:()=>saves++,hhmm:()=>'',horaAgora:()=>''};
+ vm.createContext(ctx);vm.runInContext(fs.readFileSync('panel-features.js','utf8'),ctx);ctx.mostrarLembrete('Treino','2:Treino');
+ const card=cards[0];assert.match(card.html,/<time>11:20<\/time>/);assert.match(card.html,/Ir para o bloco/);assert.match(card.html,/Adiar 10 min/);assert.match(card.html,/aria-label="Fechar aviso"/);assert.doesNotMatch(card.html,/Chegou o horário/);
+ const before=Date.now();card.actions['[data-snooze]'].click();assert.ok(ctx.E.lembretes['2:Treino'].snoozeUntil>=before+600000);assert.equal(ctx.E.lembretes['2:Treino'].time,'11:20');assert.equal(saves,1);assert.equal(card.removed,true);
+ ctx.mostrarLembrete('Treino','2:Treino');cards[1].actions['[data-dismiss]'].onclick();assert.equal(cards[1].removed,true);assert.equal(saves,1);
+});
