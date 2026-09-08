@@ -15,6 +15,14 @@ class AppTests(unittest.TestCase):
    if path=='/api/version':self.assertEqual(json.loads(body),{'version':app.BUILD_VERSION})
    if path=='/':self.assertIn(f'<meta name="pv-build" content="{app.BUILD_VERSION}">'.encode(),body)
    if path.endswith('.js'):self.assertIn(b'window.PanelUpdates',body)
+ def test_theme_favicons_are_public(self):
+  for path,color in (('/favicon-light.svg',b'#0d0d0d'),('/favicon-dark.svg',b'#ffffff')):
+   responses=[]
+   env={'PATH_INFO':path,'REQUEST_METHOD':'GET','CONTENT_LENGTH':'0','wsgi.input':io.BytesIO()}
+   body=b''.join(app.application(env,lambda s,h:responses.append((s,dict(h)))))
+   self.assertTrue(responses[0][0].startswith('200'))
+   self.assertEqual(responses[0][1]['Content-Type'],'image/svg+xml; charset=utf-8')
+   self.assertIn(color,body)
  def call(self,path,method='GET',body=None,token=None):
   raw=json.dumps(body).encode() if body is not None else b''
   env={'PATH_INFO':path,'REQUEST_METHOD':method,'CONTENT_LENGTH':str(len(raw)),'wsgi.input':io.BytesIO(raw)}

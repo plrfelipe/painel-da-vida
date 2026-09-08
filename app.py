@@ -106,6 +106,9 @@ def route(env):
     if method=='GET' and path in ('/','/account/update-password'):
         html=(ROOT/'index.html').read_bytes().replace(b'</head>',f'<meta name="pv-build" content="{BUILD_VERSION}"></head>'.encode(),1)
         return 200,html,'text/html; charset=utf-8'
+    if method=='GET' and path in ('/favicon-light.svg','/favicon-dark.svg'):
+        file=ROOT/Path(path).name
+        return 200,file.read_bytes(),'image/svg+xml; charset=utf-8'
     if method=='GET' and path in ('/static/account.js','/static/account.css','/static/onboarding.js','/static/onboarding.css','/static/editar.js','/static/editar.css','/static/panel-core.js','/static/panel-features.js','/static/panel-features.css','/static/panel-updates.js'):
         file=ROOT/Path(path).name
         return 200,file.read_bytes(),mimetypes.guess_type(str(file))[0]+'; charset=utf-8'
