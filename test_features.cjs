@@ -19,7 +19,7 @@ test('audio volume changes update current playback and persist the preference',(
 });
 test('prayer header has no volume control or plus/minus symbol',()=>{
  const html=fs.readFileSync('index.html','utf8'),header=html.split('\n').find(line=>line.includes('data-oracaotoggle'));
- assert.ok(header);assert.match(header,/>Oração da manhã<\/button>/);assert.match(header,/aria-controls="oracaoTexto"/);assert.match(header,/data-audio=/);assert.doesNotMatch(header,/volumeAudioHtml|oracaoVolume|data-volumeaudio|aria-hidden/);
+ assert.ok(header);assert.match(header,/>Oração da manhã<\/button>/);assert.match(header,/aria-controls="oracaoTexto"/);assert.match(header,/pvAudioBotao\('\/static\/mantra.mp3'/);assert.doesNotMatch(header,/volumeAudioHtml|oracaoVolume|data-volumeaudio|aria-hidden/);
 });
 test('prayer title still collapses and expands text without a symbol element',async()=>{
  const handlers={},s=state(),texto={hidden:false},attrs={};let saves=0;
@@ -40,4 +40,11 @@ test('dashboard cards collapse independently and retain preferences through seri
  await click('mantra');assert.equal(bodies.cardMantra.hidden,true);assert.equal(buttons.mantra.attrs.pvRecolhido,true);
  ctx.E=JSON.parse(JSON.stringify(s));assert.deepEqual(ctx.E.preferencias.cardsOcultos,{autoavaliacao:true,mantra:true});
  await click('autoavaliacao');assert.equal(bodies.cardAutoavaliacao.hidden,false);assert.equal(ctx.E.preferencias.cardsOcultos.mantra,true);assert.equal(saves,3);
+});
+test('audio button renders aligned SVG and preserves the current playback state on rerender',()=>{
+ const ctx={document:{addEventListener:()=>{}},setInterval:()=>{},audioEl:{paused:false,ended:false},audioSrc:'/static/mantra.mp3',esc:s=>s};
+ vm.createContext(ctx);vm.runInContext(fs.readFileSync('panel-features.js','utf8'),ctx);
+ let html=ctx.pvAudioBotao('/static/mantra.mp3','oração');assert.match(html,/aria-label="Pausar oração"/);assert.match(html,/aria-pressed="true"/);assert.match(html,/<svg/);assert.match(html,/<rect/);assert.doesNotMatch(html,/❚|▶/);
+ html=ctx.pvAudioBotao('/static/mantra-grana.mp3','mantra');assert.match(html,/aria-label="Ouvir mantra"/);assert.match(html,/aria-pressed="false"/);
+ ctx.audioEl.paused=true;html=ctx.pvAudioBotao('/static/mantra.mp3','oração');assert.match(html,/aria-label="Ouvir oração"/);assert.match(html,/<path/);
 });

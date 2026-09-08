@@ -2048,7 +2048,7 @@ function vDash(){
     </div>
   </div>
   <div class="secao pvFoldCard${E.preferencias?.cardsOcultos?.mantra?' pvRecolhido':''}" data-card="mantra" style="margin-bottom:0">
-    <div class="cab2 pvCardHeader" data-cardheader><button class="pvCardToggle" data-cardtoggle="mantra" aria-controls="cardMantra" aria-expanded="${!E.preferencias?.cardsOcultos?.mantra}" title="Mostrar ou ocultar mantra">Mantra</button><button class="btAudio" data-audio="/static/mantra-grana.mp3" title="Ouvir" aria-label="Ouvir ou pausar mantra">▶</button><span class="nota">todo dia, de preferência de manhã</span></div>
+    <div class="cab2 pvCardHeader" data-cardheader><button class="pvCardToggle" data-cardtoggle="mantra" aria-controls="cardMantra" aria-expanded="${!E.preferencias?.cardsOcultos?.mantra}" title="Mostrar ou ocultar mantra">Mantra</button><span class="nota">todo dia, de preferência de manhã</span>${pvAudioBotao('/static/mantra-grana.mp3','mantra')}</div>
     <div id="cardMantra" data-cardcorpo ${E.preferencias?.cardsOcultos?.mantra?'hidden':''} style="padding:16px 18px">
       <p class="dvTexto" style="margin:0">"O dinheiro vem até mim de infinitas fontes e diversas bases, em quantidades cada vez maiores, e comigo fica para a construção da minha riqueza."</p>
     </div>
@@ -2939,8 +2939,8 @@ function vDevocional(){
   <div style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap">
     <span class="tpill"><i class="${st>0?"on":""}"></i>${st} ${st===1?"dia seguido":"dias seguidos"}</span>
   </div>
-  <div class="secao" style="border-color:var(--w14)">
-    <div class="cab2"><button class="pvOracaoToggle" data-oracaotoggle aria-controls="oracaoTexto" aria-expanded="${!E.preferencias?.oracaoOculta}" title="Mostrar ou ocultar oração">Oração da manhã</button><button class="btAudio" data-audio="/static/mantra.mp3" title="Ouvir ou pausar a oração" aria-label="Ouvir ou pausar a oração">▶</button><span class="nota">para decorar — diga ao acordar</span></div>
+  <div class="secao pvOracaoCard" style="border-color:var(--w14)">
+    <div class="cab2 pvOracaoCab"><button class="pvOracaoToggle" data-oracaotoggle aria-controls="oracaoTexto" aria-expanded="${!E.preferencias?.oracaoOculta}" title="Mostrar ou ocultar oração">Oração da manhã</button><span class="nota">para decorar — diga ao acordar</span>${pvAudioBotao('/static/mantra.mp3','oração')}</div>
     <div id="oracaoTexto" ${E.preferencias?.oracaoOculta?'hidden':''} style="padding:16px 18px;max-width:640px">
       <p class="dvTexto" style="margin:0">Pai, a ti rendo graças, porque o Senhor é bom e sempre me ouve. Obrigado por mais um dia. Conecto o meu espírito no Seu Espírito; meu espírito guia a minha alma; a minha alma governa sobre todas as energias que existem abaixo do céu e governa o meu corpo; o meu corpo foi chamado para obedecer e desfrutar todo o propósito. Eu te agradeço por hoje.</p>
     </div>
@@ -3970,17 +3970,16 @@ document.addEventListener("input",ev=>{
 
 let audioEl=null,audioSrc="";
 function revelar(id,mostrar){if(!id)return;const el=document.getElementById(id);if(el)el.style.display=mostrar?"block":"none"}
+function atualizarPlayers(){document.querySelectorAll('.btAudio[data-audio]').forEach(b=>{const tocando=!!(audioEl&&audioSrc===b.dataset.audio&&!audioEl.paused&&!audioEl.ended);b.classList.toggle('tocando',tocando);b.innerHTML=pvAudioIcone(tocando);b.setAttribute('aria-label',(tocando?'Pausar ':'Ouvir ')+(b.dataset.audionome||'áudio'));b.title=b.getAttribute('aria-label');b.setAttribute('aria-pressed',String(tocando))})}
 document.addEventListener("click",ev=>{
   const b=ev.target.closest(".btAudio");if(!b)return;
   const src2=b.dataset.audio;
   if(audioEl&&audioSrc===src2&&!audioEl.paused){
-    audioEl.pause();b.classList.remove("tocando");b.textContent="▶";return}
+    audioEl.pause();atualizarPlayers();return}
   if(audioEl)audioEl.pause();
-  document.querySelectorAll(".btAudio.tocando").forEach(x=>{x.classList.remove("tocando");x.textContent="▶"});
-  if(!audioEl||audioSrc!==src2){audioEl=new Audio(src2);audioSrc=src2}
+  if(!audioEl||audioSrc!==src2){audioEl=new Audio(src2);audioSrc=src2;for(const event of ['play','pause','ended','error'])audioEl.addEventListener(event,atualizarPlayers)}
   audioEl.volume=E.preferencias?.volumeAudio??.8;
-  audioEl.onended=()=>{b.classList.remove("tocando");b.textContent="▶"};
-  audioEl.play().then(()=>{b.classList.add("tocando");b.textContent="❚❚";revelar(b.dataset.revela,true)}).catch(()=>toast('Não foi possível reproduzir o áudio. Tente novamente.'))});
+  audioEl.play().then(()=>{atualizarPlayers();revelar(b.dataset.revela,true)}).catch(()=>{atualizarPlayers();toast('Não foi possível reproduzir o áudio. Tente novamente.')})});
 
 
 function aplicarTema(){const r=document.documentElement,t=ls.get("pvTema");

@@ -1,6 +1,8 @@
 'use strict';
 /* UI additions use the existing account state and conflict-aware salvar(). */
 function notaControles(date){return `<button class="pvNotaExcluir" data-notaremover="${date}" aria-label="Excluir nota de ${date}" title="Excluir nota">×</button>`}
+function pvAudioIcone(tocando){return `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">${tocando?'<rect x="4" y="3" width="3" height="10" rx=".8"/><rect x="9" y="3" width="3" height="10" rx=".8"/>':'<path d="M5 3.5a.7.7 0 0 1 1.05-.6l6.3 4.5a.75.75 0 0 1 0 1.2l-6.3 4.5A.7.7 0 0 1 5 12.5z"/>'}</svg>`}
+function pvAudioBotao(src,nome){const tocando=!!(audioEl&&audioSrc===src&&!audioEl.paused&&!audioEl.ended),label=(tocando?'Pausar ':'Ouvir ')+nome;return `<button class="btAudio${tocando?' tocando':''}" data-audio="${esc(src)}" data-audionome="${esc(nome)}" title="${esc(label)}" aria-label="${esc(label)}" aria-pressed="${tocando}">${pvAudioIcone(tocando)}</button>`}
 function ambienteAtual(){return E.preferencias?.ambiente||AMBIENTE.map(([n,url,full])=>({n,url,full}))}
 function ambienteHtml(){return ambienteAtual().map((m,i)=>`<span class="pvEditable pvMusic"><a class="chip dvAmb" href="${esc(PanelCore.url(m.url)||'#')}" target="_blank" rel="noopener noreferrer">${esc(m.n)}</a><button class="bt ghost pvTools" data-musicaedit="${i}" aria-label="Editar música ${esc(m.n)}">✎</button></span>`).join('')}
 function lembreteKey(r,i){return r.id||`${i}:${r.t}`}
