@@ -1,5 +1,13 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const source=fs.readFileSync('panel-updates.js','utf8');
+test('news indicator stays beside its label and shares accessible refresh animation',()=>{
+ const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('panel-features.css','utf8');
+ assert.match(html,/<span class="pvNovidadesRotulo">Novidades do painel<span class="pvNovidadesMarca"/);
+ assert.match(css,/\.contaAcao \.pvNovidadesRotulo\{[^}]*gap:6px/);
+ assert.doesNotMatch(css,/\.contaAcao \.pvNovidadesMarca\{[^}]*margin-left:auto/);
+ assert.match(css,/\.pvNovidadesMarca i,\.pvAtualizacaoPendente \[data-recarregar\]::after\{animation:pvIndicadorPulsa 1.6s/);
+ assert.match(css,/@media\(prefers-reduced-motion:reduce\).*animation:none/);
+});
 function harness(){
  const h={now:100000,version:'b'.repeat(24),reloads:0,pending:false,modal:false,classes:new Set(),handlers:{},timers:{},storage:new Map(),media:[]};
  const button={setAttribute:(k,v)=>button[k]=v};
