@@ -33,11 +33,9 @@ window.ONB = (() => {
   if(document.querySelector('.onbTransicao'))return Promise.resolve();
   const ov=document.createElement('div');ov.className='onbTransicao';ov.setAttribute('aria-hidden','true');
   ov.innerHTML=`<div class="onbTransCentro"><div class="onbTransMarca">
-    <svg class="onbTransSimbolo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <div class="onbTransSimbolo" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false">
       <path d="M17 3H9a6 6 0 0 0-6 6v14a6 6 0 0 0 6 6h14a6 6 0 0 0 6-6v-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle class="onbTransHalo" cx="26" cy="6" r="4.2"/>
-      <circle class="onbTransPonto" cx="26" cy="6" r="4.2"/>
-    </svg><div class="onbTransNome">Painel <span>da Vida</span></div></div>
+    </svg><i class="onbTransPonto"></i></div><div class="onbTransNome">Painel <span>da Vida</span></div></div>
     <div class="onbTransLinha"><i></i></div><p></p></div>`;
   ov.querySelector('p').textContent=frase||'Preparando seu recomeço.';
   document.body.appendChild(ov);
