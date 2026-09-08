@@ -30,3 +30,14 @@ test('prayer title still collapses and expands text without a symbol element',as
  await handlers.click(event);assert.equal(texto.hidden,true);assert.equal(s.preferencias.oracaoOculta,true);assert.equal(attrs['aria-expanded'],'false');
  await handlers.click(event);assert.equal(texto.hidden,false);assert.equal(s.preferencias.oracaoOculta,false);assert.equal(attrs['aria-expanded'],'true');assert.equal(saves,2);
 });
+test('dashboard cards collapse independently and retain preferences through serialization',async()=>{
+ const handlers={},s=state(),bodies={cardAutoavaliacao:{hidden:false},cardMantra:{hidden:false}};let saves=0;
+ const ctx={document:{addEventListener:(n,f)=>handlers[n]=f,getElementById:id=>bodies[id]},setInterval:()=>{},E:s,salvar:()=>saves++,window:{}};
+ vm.createContext(ctx);vm.runInContext(fs.readFileSync('panel-features.js','utf8'),ctx);
+ const buttons=Object.fromEntries([['autoavaliacao','cardAutoavaliacao'],['mantra','cardMantra']].map(([key,id])=>{const attrs={'aria-controls':id};return [key,{dataset:{cardtoggle:key},getAttribute:k=>attrs[k],setAttribute:(k,v)=>attrs[k]=v,closest:()=>({classList:{toggle:(c,v)=>attrs[c]=v}}),attrs}]}));
+ const click=key=>handlers.click({target:{closest:selector=>selector==='[data-cardtoggle]'?buttons[key]:null}});
+ await click('autoavaliacao');assert.equal(bodies.cardAutoavaliacao.hidden,true);assert.equal(bodies.cardMantra.hidden,false);assert.equal(buttons.autoavaliacao.attrs['aria-expanded'],'false');
+ await click('mantra');assert.equal(bodies.cardMantra.hidden,true);assert.equal(buttons.mantra.attrs.pvRecolhido,true);
+ ctx.E=JSON.parse(JSON.stringify(s));assert.deepEqual(ctx.E.preferencias.cardsOcultos,{autoavaliacao:true,mantra:true});
+ await click('autoavaliacao');assert.equal(bodies.cardAutoavaliacao.hidden,false);assert.equal(ctx.E.preferencias.cardsOcultos.mantra,true);assert.equal(saves,3);
+});

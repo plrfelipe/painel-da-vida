@@ -11,6 +11,8 @@
 .pvDialog.pvModal .campo input:focus-visible,.pvDialog.pvModal .campo textarea:focus-visible{outline:none;border-color:var(--w3)}
 .pvDialog.pvModal .pvModalCorpo>label:last-of-type{margin-bottom:0}
 .pvDialog.pvModal .pvError:empty{display:none}
-.pvOracaoToggle{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
-.pvOracaoToggle:focus-visible{outline:1px solid var(--line);outline-offset:4px;border-radius:3px}
+.pvOracaoToggle,.pvCardToggle{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.pvOracaoToggle:focus-visible,.pvCardToggle:focus-visible{outline:1px solid var(--line);outline-offset:4px;border-radius:3px}
+.pvFoldCard.pvRecolhido{align-self:start}
+[data-cardcorpo][hidden]{display:none!important}
 #oracaoTexto[hidden]{display:none!important}
