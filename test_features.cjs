@@ -17,3 +17,16 @@ test('all browser scripts parse together without duplicate declarations',()=>{co
 test('audio volume changes update current playback and persist the preference',()=>{
  const handlers={},s=state();let saves=0;const audio={volume:1};const ctx={document:{addEventListener:(n,f)=>handlers[n]=f},setInterval:()=>{},E:s,audioEl:audio,salvar:()=>saves++,window:{}};vm.createContext(ctx);vm.runInContext(fs.readFileSync('panel-features.js','utf8'),ctx);const output={};handlers.input({target:{matches:()=>true,value:'.25',hasAttribute:()=>true,parentElement:{querySelector:()=>output}}});assert.equal(audio.volume,.25);assert.equal(s.preferencias.volumeAudio,.25);assert.equal(output.textContent,'25%');assert.equal(saves,1);
 });
+test('prayer header has no volume control or plus/minus symbol',()=>{
+ const html=fs.readFileSync('index.html','utf8'),header=html.split('\n').find(line=>line.includes('data-oracaotoggle'));
+ assert.ok(header);assert.match(header,/>Oração da manhã<\/button>/);assert.match(header,/aria-controls="oracaoTexto"/);assert.match(header,/data-audio=/);assert.doesNotMatch(header,/volumeAudioHtml|oracaoVolume|data-volumeaudio|aria-hidden/);
+});
+test('prayer title still collapses and expands text without a symbol element',async()=>{
+ const handlers={},s=state(),texto={hidden:false},attrs={};let saves=0;
+ const toggle={setAttribute:(k,v)=>attrs[k]=v};
+ const ctx={document:{addEventListener:(n,f)=>handlers[n]=f,getElementById:id=>id==='oracaoTexto'?texto:null},setInterval:()=>{},E:s,salvar:()=>saves++,window:{}};
+ vm.createContext(ctx);vm.runInContext(fs.readFileSync('panel-features.js','utf8'),ctx);
+ const event={target:{closest:selector=>selector==='[data-oracaotoggle]'?toggle:null}};
+ await handlers.click(event);assert.equal(texto.hidden,true);assert.equal(s.preferencias.oracaoOculta,true);assert.equal(attrs['aria-expanded'],'false');
+ await handlers.click(event);assert.equal(texto.hidden,false);assert.equal(s.preferencias.oracaoOculta,false);assert.equal(attrs['aria-expanded'],'true');assert.equal(saves,2);
+});

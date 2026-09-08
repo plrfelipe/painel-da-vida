@@ -2940,7 +2940,7 @@ function vDevocional(){
     <span class="tpill"><i class="${st>0?"on":""}"></i>${st} ${st===1?"dia seguido":"dias seguidos"}</span>
   </div>
   <div class="secao" style="border-color:var(--w14)">
-    <div class="cab2"><button class="pvOracaoToggle" data-oracaotoggle aria-controls="oracaoTexto oracaoVolume" aria-expanded="${!E.preferencias?.oracaoOculta}" title="Mostrar ou ocultar texto e volume">Oração da manhã <span aria-hidden="true">${E.preferencias?.oracaoOculta?'+':'−'}</span></button><button class="btAudio" data-audio="/static/mantra.mp3" title="Ouvir ou pausar a oração" aria-label="Ouvir ou pausar a oração">▶</button>${volumeAudioHtml()}<span class="nota">para decorar — diga ao acordar</span></div>
+    <div class="cab2"><button class="pvOracaoToggle" data-oracaotoggle aria-controls="oracaoTexto" aria-expanded="${!E.preferencias?.oracaoOculta}" title="Mostrar ou ocultar oração">Oração da manhã</button><button class="btAudio" data-audio="/static/mantra.mp3" title="Ouvir ou pausar a oração" aria-label="Ouvir ou pausar a oração">▶</button><span class="nota">para decorar — diga ao acordar</span></div>
     <div id="oracaoTexto" ${E.preferencias?.oracaoOculta?'hidden':''} style="padding:16px 18px;max-width:640px">
       <p class="dvTexto" style="margin:0">Pai, a ti rendo graças, porque o Senhor é bom e sempre me ouve. Obrigado por mais um dia. Conecto o meu espírito no Seu Espírito; meu espírito guia a minha alma; a minha alma governa sobre todas as energias que existem abaixo do céu e governa o meu corpo; o meu corpo foi chamado para obedecer e desfrutar todo o propósito. Eu te agradeço por hoje.</p>
     </div>

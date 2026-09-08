@@ -12,5 +12,5 @@
 .pvDialog.pvModal .pvModalCorpo>label:last-of-type{margin-bottom:0}
 .pvDialog.pvModal .pvError:empty{display:none}
 .pvOracaoToggle{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
-.pvOracaoToggle span{color:var(--dim);font-weight:400}.pvOracaoToggle:focus-visible{outline:1px solid var(--line);outline-offset:4px;border-radius:3px}
-#oracaoTexto[hidden],#oracaoVolume[hidden]{display:none!important}
+.pvOracaoToggle:focus-visible{outline:1px solid var(--line);outline-offset:4px;border-radius:3px}
+#oracaoTexto[hidden]{display:none!important}
