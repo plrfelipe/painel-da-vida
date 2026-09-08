@@ -899,7 +899,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
     <button class="contaPerfil" data-editarperfil="1" title="Editar seu nome"><div class="av" id="account-menu-initial">P</div><div class="rtx"><b id="account-menu-name">Minha conta</b><span>Meu Painel da Vida</span></div></button>
     <hr>
     <button class="contaAcao" data-account-action="configuracoes"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M11.568 3.5a1 1 0 0 0-.863.494l-.811 1.381A3.001 3.001 0 0 1 7.33 6.856l-1.596.013a1 1 0 0 0-.858.501l-.439.761a1 1 0 0 0-.004.992l.792 1.4a3 3 0 0 1 0 2.954l-.792 1.4a1 1 0 0 0 .004.992l.439.76a1 1 0 0 0 .858.502l1.596.013a3 3 0 0 1 2.564 1.48l.811 1.382a1 1 0 0 0 .863.494h.87a1 1 0 0 0 .862-.494l.812-1.381a3.001 3.001 0 0 1 2.563-1.481l1.596-.013a1 1 0 0 0 .86-.501l.438-.761a1 1 0 0 0 .004-.992l-.793-1.4a3 3 0 0 1 0-2.954l.793-1.4a1 1 0 0 0-.004-.992l-.439-.76a1 1 0 0 0-.858-.502l-1.597-.013a3 3 0 0 1-2.563-1.48L13.3 3.993a1 1 0 0 0-.862-.494h-.87ZM8.98 2.981A3.001 3.001 0 0 1 11.568 1.5h.87c1.064 0 2.049.564 2.588 1.481l.811 1.382a1 1 0 0 0 .855.494l1.596.013a3 3 0 0 1 2.575 1.502l.44.76a3 3 0 0 1 .011 2.975l-.792 1.4a1 1 0 0 0 0 .985l.792 1.401a3 3 0 0 1-.012 2.974l-.439.761a3.001 3.001 0 0 1-2.575 1.503l-1.597.012a1 1 0 0 0-.854.494l-.811 1.382a3.001 3.001 0 0 1-2.588 1.481h-.87a3.001 3.001 0 0 1-2.588-1.481l-.811-1.382a1 1 0 0 0-.855-.494l-1.596-.012a3.001 3.001 0 0 1-2.576-1.503l-.438-.76a3 3 0 0 1-.013-2.975l.793-1.4a1 1 0 0 0 0-.985l-.793-1.4a3 3 0 0 1 .013-2.975l.438-.761A3.001 3.001 0 0 1 5.718 4.87l1.596-.013a1 1 0 0 0 .855-.494l.81-1.382Z" clip-rule="evenodd"/><path fill-rule="evenodd" d="M12.003 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM8.502 12a3.5 3.5 0 1 1 7 .001 3.5 3.5 0 0 1-7-.001Z" clip-rule="evenodd"/></svg><span>Configurações</span></button>
-    <button class="contaAcao" data-account-action="novidades"><svg viewBox="0 0 24 24"><path d="m11.9 2 2.2 6.9L21 11l-6.9 2.2-2.2 6.8-2.1-6.8L3 11l6.8-2.1L11.9 2Zm7.2 0 .7 2.2L22 5l-2.2.7-.7 2.3-.8-2.3L16 5l2.3-.8.8-2.2Z"/></svg><span>Novidades do painel</span></button>
+    <button class="contaAcao" data-account-action="novidades"><svg viewBox="0 0 24 24"><path d="m11.9 2 2.2 6.9L21 11l-6.9 2.2-2.2 6.8-2.1-6.8L3 11l6.8-2.1L11.9 2Zm7.2 0 .7 2.2L22 5l-2.2.7-.7 2.3-.8-2.3L16 5l2.3-.8.8-2.2Z"/></svg><span>Novidades do painel</span><span class="pvNovidadesMarca" hidden><i aria-hidden="true"></i>Novo</span></button>
     <hr>
     <button class="contaAcao"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2V5Zm9-2h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5V3Z"/></svg><span>Documentação</span></button>
     <button class="contaAcao" data-account-action="privacidade"><svg viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.5c0 5.2-3.4 8.4-8 10-4.6-1.6-8-4.8-8-10V6l8-3.5Zm0 2.2L6 7.3v4.2c0 3.9 2.3 6.5 6 7.9 3.7-1.4 6-4 6-7.9V7.3l-6-2.6Zm-1 5.1h2v5h-2v-5Zm0-2.7h2v1.7h-2V7.1Z"/></svg><span>Privacidade</span></button>
@@ -925,6 +925,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 <link rel="stylesheet" href="/static/panel-features.css">
 <script src="/static/panel-core.js"></script>
 <script src="/static/panel-features.js"></script>
+<script src="/static/panel-updates.js"></script>
 <script>
 const $=q=>document.querySelector(q);
 const J=JSON.stringify;
@@ -1400,8 +1401,19 @@ const NOVIDADES=[
  {d:"06 set",t:"Confete ao fechar o dia",p:"Marcou o último hábito que faltava? O card do dia solta confete. Desmarcar não solta nada."},
  {d:"06 set",t:"Meta de renda no lugar certo",p:"A meta de renda mensal agora mede as receitas do mês; a reserva guardada conta só na meta de patrimônio."},
  {d:"06 set",t:"Categorias de finanças suas",p:"Passe o mouse numa categoria para renomear ou apagar, e crie novas com o + categoria. Cada conta tem a sua lista."},
- {d:"06 set",t:"Abertura ao terminar o questionário",p:"O ponto verde explode e vira o nome do painel — uma vinheta de 5 segundos marca o nascimento do seu painel."},
- {d:"08 set",t:"Constelação viva no Dashboard",p:"As estrelas dos hábitos nascem uma a uma, o hábito recém-marcado pulsa e o dia completo faz o céu respirar."}];
+ {d:"06 set",t:"Abertura ao terminar o questionário",p:"O ponto verde explode e vira o nome do painel — dois pontos de vida se orbitam, colidem e explodem no nome — o filme que marca o nascimento do seu painel."},
+ {d:"08 set",t:"Constelação viva no Dashboard",p:"As estrelas dos hábitos nascem uma a uma, o hábito recém-marcado pulsa e o dia completo faz o céu respirar."},
+ {d:"08 set",t:"Rotina mais limpa e lembretes discretos",p:"Histórico abaixo dos blocos, lembretes ao passar o mouse e avisos compactos com horário, acesso ao bloco e opção de adiar."},
+ {d:"08 set",t:"Estudos e cartões mais compactos",p:"Estudo de autofagia em Saúde. Oração, Mantra e Autoavaliação recolhem com um clique, mantendo os players junto aos títulos."},
+ {id:"2026-09-08-atualizacoes",d:"08 set",t:"Novidades sinalizadas, atualização silenciosa",p:"O ponto verde indica novidades não lidas. Versões novas entram automaticamente quando o painel está livre, sem interromper edição ou áudio e sem popup depois."}];
+function novidadeAtualId(){const n=NOVIDADES[NOVIDADES.length-1];return n.id||n.d+'|'+n.t}
+function atualizarIndicadorNovidades(){
+ const marca=document.querySelector('.pvNovidadesMarca');
+ const nova=E.sistema?.novidadesVistas!==novidadeAtualId();
+ if(marca)marca.hidden=!nova;
+ document.querySelector('[data-account-action="novidades"]')?.setAttribute('aria-label',nova?'Novidades do painel — novidades não lidas':'Novidades do painel');
+}
+function marcarNovidadesLidas(){E.sistema=E.sistema||{};E.sistema.novidadesVistas=novidadeAtualId();salvar();atualizarIndicadorNovidades()}
 function novidadesHTML(){
  return`<ol class="novTl">${NOVIDADES.slice(-3).map((n,i)=>
   `<li style="animation-delay:${i*110}ms"><span class="novPt"></span>
@@ -3509,9 +3521,11 @@ function pintarNav(){
     NAV.filter(([id])=>!(id==="devo"&&!modOn("devocional"))&&!(id==="nofap"&&!modOn("nofap")))
        .map(([id,n])=>`<a data-v="${id}" class="${vista===id?"on":""}">${ICO[id]}<span>${n}</span></a>`).join("")}
 function pintar(){
+ atualizarIndicadorNovidades();
  if(vista!=="dash")constelAnimou=false;
  if((vista==="devo"&&!modOn("devocional"))||(vista==="nofap"&&!modOn("nofap")))vista="dash";
  pintarNav();$("#main").innerHTML=V[vista]();
+ window.PanelUpdates?.refresh();
  atualizarAvatares();
 }
 function atualizarAvatares(){
@@ -3576,7 +3590,7 @@ document.addEventListener("click",async ev=>{
       vista="config";ls.set("pvVista",vista);pintar();scrollTo({top:0,behavior:"smooth"})
     }else if(acaoConta.dataset.accountAction==="privacidade"){
       vista="privacidade";ls.set("pvVista",vista);pintar();scrollTo({top:0,behavior:"smooth"})
-    }else if(acaoConta.dataset.accountAction==="novidades")abrirModalInfo("Novidades do painel",novidadesHTML());
+    }else if(acaoConta.dataset.accountAction==="novidades"){abrirModalInfo("Novidades do painel",novidadesHTML());marcarNovidadesLidas()}
     else if(acaoConta.dataset.accountAction==="ajuda")abrirModalInfo("Ajuda",ajudaHTML());
     return}
   if(!menuConta.hidden&&!ev.target.closest("#account-menu")){menuConta.hidden=true;gatilhoConta.setAttribute("aria-expanded","false")}
