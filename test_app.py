@@ -5,6 +5,16 @@ import app
 A='11111111-1111-4111-8111-111111111111'
 B='22222222-2222-4222-8222-222222222222'
 class AppTests(unittest.TestCase):
+ def test_public_version_matches_html_and_is_not_cached(self):
+  for path in ('/api/version','/','/static/panel-updates.js'):
+   responses=[]
+   env={'PATH_INFO':path,'REQUEST_METHOD':'GET','CONTENT_LENGTH':'0','wsgi.input':io.BytesIO()}
+   body=b''.join(app.application(env,lambda s,h:responses.append((s,dict(h)))))
+   self.assertTrue(responses[0][0].startswith('200'))
+   self.assertEqual(responses[0][1]['Cache-Control'],'no-store')
+   if path=='/api/version':self.assertEqual(json.loads(body),{'version':app.BUILD_VERSION})
+   if path=='/':self.assertIn(f'<meta name="pv-build" content="{app.BUILD_VERSION}">'.encode(),body)
+   if path.endswith('.js'):self.assertIn(b'window.PanelUpdates',body)
  def call(self,path,method='GET',body=None,token=None):
   raw=json.dumps(body).encode() if body is not None else b''
   env={'PATH_INFO':path,'REQUEST_METHOD':method,'CONTENT_LENGTH':str(len(raw)),'wsgi.input':io.BytesIO(raw)}

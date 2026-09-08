@@ -75,3 +75,8 @@
 #pvReminderAlerts .pvAvisoAcoes .bt{flex:1;height:28px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;line-height:1}
 .rotTb .pvBlocoAvisado{outline:1px solid var(--ok);outline-offset:-1px}
 @media(pointer:coarse){.pvAvisoFechar{width:44px;height:44px}#pvReminderAlerts .pvAvisoAcoes .bt{min-height:44px}}
+.contaAcao .pvNovidadesMarca{display:inline-flex;align-items:center;flex:none;margin-left:auto;color:var(--ok);white-space:nowrap}
+.contaAcao .pvNovidadesMarca[hidden]{display:none}
+.pvNovidadesMarca i{width:6px;height:6px;border-radius:50%;background:var(--ok);flex:none}
+.pvAtualizacaoPendente [data-recarregar]{position:relative}
+.pvAtualizacaoPendente [data-recarregar]::after{content:"";position:absolute;right:1px;top:1px;width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2px var(--bg)}

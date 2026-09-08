@@ -1,5 +1,6 @@
 """Painel web: bearer authentication, owner-only database access, no local user files."""
 import datetime
+import hashlib
 import json
 import mimetypes
 import os
@@ -10,6 +11,15 @@ from wsgiref.simple_server import make_server
 from voice import interpretar
 
 ROOT = Path(__file__).resolve().parent
+def build_version():
+    digest = hashlib.sha256()
+    for file in sorted(ROOT.iterdir()):
+        if file.is_file() and file.suffix in ('.html', '.css', '.js', '.py') and not file.name.startswith('test_'):
+            digest.update(file.name.encode())
+            digest.update(file.read_bytes())
+    return digest.hexdigest()[:24]
+
+BUILD_VERSION = build_version()
 MAX_BODY = 1_000_000
 LIVROS_PADRAO={'essenc','rapido','quebrando','vontade','humor'}
 
@@ -90,11 +100,13 @@ def save_state(token,state,revision):
 def route(env):
     path=env.get('PATH_INFO','/');method=env.get('REQUEST_METHOD','GET')
     if method=='GET' and path=='/healthz': return 200,{'ok':True}
+    if method=='GET' and path=='/api/version': return 200,{'version':BUILD_VERSION}
     if method=='GET' and path=='/api/config':
         url,key=config();return 200,{'url':url,'key':key}
     if method=='GET' and path in ('/','/account/update-password'):
-        return 200,(ROOT/'index.html').read_bytes(),'text/html; charset=utf-8'
-    if method=='GET' and path in ('/static/account.js','/static/account.css','/static/onboarding.js','/static/onboarding.css','/static/editar.js','/static/editar.css','/static/panel-core.js','/static/panel-features.js','/static/panel-features.css'):
+        html=(ROOT/'index.html').read_bytes().replace(b'</head>',f'<meta name="pv-build" content="{BUILD_VERSION}"></head>'.encode(),1)
+        return 200,html,'text/html; charset=utf-8'
+    if method=='GET' and path in ('/static/account.js','/static/account.css','/static/onboarding.js','/static/onboarding.css','/static/editar.js','/static/editar.css','/static/panel-core.js','/static/panel-features.js','/static/panel-features.css','/static/panel-updates.js'):
         file=ROOT/Path(path).name
         return 200,file.read_bytes(),mimetypes.guess_type(str(file))[0]+'; charset=utf-8'
     if method=='GET' and path=='/static/intro-mobile.webm':
