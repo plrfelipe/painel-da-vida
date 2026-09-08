@@ -2197,14 +2197,13 @@ function rotBlocos(){
       // todo bloco marcável aceita "fiz agora / outro horário" — não só o da hora atual
       const rb=REG_BLOCO[r.t]||null;
       const marcado=rb?hor[rb[0]]:null;
-      const acao=rb?`<span class="rotAcao" style="flex:none;display:inline-flex;gap:8px;align-items:center;padding-left:8px">
-        ${(()=>{const st="font-size:11px;height:28px;display:inline-flex;align-items:center;box-sizing:border-box";
-          return marcado?`<span class="tag verde" style="height:28px;padding:0 12px;font-size:11px">${marcado}</span><button class="bt ghost" data-horaedit="${rb[0]}" style="${st};padding:0 14px">Corrigir</button>`
-                 :`<button class="bt ghost" data-horaedit="${rb[0]}" style="${st};padding:0 14px">Outro horário</button>
-                   <button class="bt" data-horaja="${rb[0]}" style="${st};padding:0 14px">${rb[1]} agora</button>`})()}</span>`:"";
+      const acao=rb?`<span class="rotAcao">
+        ${marcado?`<span class="tag verde pvBlocoHora">${marcado}</span><button class="bt ghost pvBlocoBotao" data-horaedit="${rb[0]}">Corrigir</button>`
+                 :`<button class="bt ghost pvBlocoBotao" data-horaedit="${rb[0]}">Outro horário</button>
+                   <button class="bt pvBlocoBotao" data-horaja="${rb[0]}">${rb[1]} agora</button>`}</span>`:"";
       return`<tr class="pvBloco ${r.h===alvoH?"agoraLin":""}">
       <td class="tdh">${r.h===alvoH?'<span class="dot on"></span>':""}${r.h}</td>
-      <td><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div style="flex:1;min-width:0">${r.destaque?"<b>":""}${esc(r.t)}${r.destaque?"</b>":""}${r.t==="Dormir"?'<span class="tag verde" style="margin-left:8px">ÂNCORA</span>':""}<span class="det">${esc(r.d)}</span></div>${acao}${lembreteBotao(r,indice)}</div></td></tr>`}).join("")})()}
+      <td><div class="pvBlocoLinha"><div class="pvBlocoTexto">${r.destaque?"<b>":""}${esc(r.t)}${r.destaque?"</b>":""}${r.t==="Dormir"?'<span class="tag verde" style="margin-left:8px">ÂNCORA</span>':""}<span class="det">${esc(r.d)}</span></div><div class="pvBlocoAcoes">${acao}${lembreteBotao(r,indice)}</div></div></td></tr>`}).join("")})()}
   </table>`}
 
 

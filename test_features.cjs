@@ -58,3 +58,10 @@ test('reminder controls live in settings and alerts do not inherit sidebar layou
  vm.createContext(ctx);vm.runInContext(js,ctx);
  const chip=ctx.lembreteBotao({t:'Acordar'},0);assert.match(chip,/pvLembreteChip/);assert.match(chip,/Editar lembrete de Acordar/);assert.match(chip,/07:15/);assert.match(chip,/>Lembrete<\/button>/);assert.doesNotMatch(chip,/◷|🔔/);
 });
+test('routine action buttons share dimensions and spacing',()=>{
+ const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('panel-features.css','utf8');
+ const rotina=html.slice(html.indexOf('function rotBlocos()'),html.indexOf('function rotPromessas()'));
+ assert.match(rotina,/class="bt ghost pvBlocoBotao" data-horaedit/);assert.match(rotina,/class="bt pvBlocoBotao" data-horaja/);assert.match(rotina,/class="pvBlocoAcoes"/);
+ assert.match(css,/\.rotTb \.pvBlocoBotao,\.rotTb \.pvBlocoHora\{width:108px;height:28px/);assert.match(css,/\.pvBlocoAcoes,\.pvBlocoAcoes \.rotAcao\{display:inline-flex;gap:8px/);
+ assert.match(fs.readFileSync('panel-features.js','utf8'),/bt ghost pvBlocoBotao pvLembreteChip/);
+});
