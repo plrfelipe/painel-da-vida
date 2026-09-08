@@ -354,6 +354,18 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-sec)}
 
 .heroConstel{position:absolute;right:24px;top:50%;width:min(430px,37vw);height:300px;transform:translateY(-50%);margin-top:8px;pointer-events:none}
+.heroConstel .csPop{transform-box:fill-box;transform-origin:center;animation:csPop .5s cubic-bezier(.16,1,.3,1) both}
+.heroConstel .csFade{animation:csFade .5s ease both}
+.heroConstel .csDesenha{animation:csDesenha .55s ease forwards}
+.heroConstel .csNovo{transform-box:fill-box;transform-origin:center;animation:csNovo .9s cubic-bezier(.16,1,.3,1) both}
+.heroConstel .csAnda{animation:csAnda 2.6s linear infinite}
+.heroConstel.csCompleta{animation:csRespira 1.6s ease-in-out 1}
+@keyframes csPop{from{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.25)}to{opacity:1;transform:scale(1)}}
+@keyframes csFade{from{opacity:0}}
+@keyframes csDesenha{to{stroke-dashoffset:0}}
+@keyframes csNovo{0%{transform:scale(1)}30%{transform:scale(1.8)}60%{transform:scale(.92)}100%{transform:scale(1)}}
+@keyframes csAnda{to{stroke-dashoffset:-20}}
+@keyframes csRespira{0%,100%{transform:translateY(-50%) scale(1)}45%{transform:translateY(-50%) scale(1.02)}}
 @media (min-width:1200px){.hero{padding-right:470px;min-height:330px}}
 @media (min-width:1001px) and (max-width:1199px){.hero{padding-right:360px;min-height:300px}.heroConstel{width:340px;height:260px;right:16px}}
 @media (max-width:1000px){.heroConstel{display:none}.hero{padding-right:34px}}
@@ -1388,7 +1400,8 @@ const NOVIDADES=[
  {d:"06 set",t:"Confete ao fechar o dia",p:"Marcou o último hábito que faltava? O card do dia solta confete. Desmarcar não solta nada."},
  {d:"06 set",t:"Meta de renda no lugar certo",p:"A meta de renda mensal agora mede as receitas do mês; a reserva guardada conta só na meta de patrimônio."},
  {d:"06 set",t:"Categorias de finanças suas",p:"Passe o mouse numa categoria para renomear ou apagar, e crie novas com o + categoria. Cada conta tem a sua lista."},
- {d:"06 set",t:"Abertura ao terminar o questionário",p:"O ponto verde explode e vira o nome do painel — uma vinheta de 5 segundos marca o nascimento do seu painel."}];
+ {d:"06 set",t:"Abertura ao terminar o questionário",p:"O ponto verde explode e vira o nome do painel — uma vinheta de 5 segundos marca o nascimento do seu painel."},
+ {d:"08 set",t:"Constelação viva no Dashboard",p:"As estrelas dos hábitos nascem uma a uma, o hábito recém-marcado pulsa e o dia completo faz o céu respirar."}];
 function novidadesHTML(){
  return`<ol class="novTl">${NOVIDADES.slice(-3).map((n,i)=>
   `<li style="animation-delay:${i*110}ms"><span class="novPt"></span>
@@ -1912,6 +1925,7 @@ const CITACOES=[
  ["O que você mede em dólar, você deixa de medir em desespero.","Renda em Dólar · Erik B. Cardoso"]];
 const citacao=()=>CITACOES[Math.floor(Math.random()*CITACOES.length)];
 
+let constelAnimou=false,constelOnAntes=null,constelCompletaAntes=false;
 function constelacaoSVG(){
   const W=430,H=300,cx=W/2,cy=H/2;
   const ORDEM=["acordar","gratidao","sol","treino","trabalho","agua","leitura","devocional","dormir"];
@@ -1924,26 +1938,36 @@ function constelacaoSVG(){
   const estrelas=habs.map((hb,i)=>{
     const a=-Math.PI/2+(Math.PI*2*i/Math.max(1,n)),r=desvio[i%desvio.length];
     return{n:hb.n,x:cx+Math.cos(a)*rx*r,y:cy+Math.sin(a)*ry*r,on:!!h[hb.id],a}});
-  const falta1=estrelas.filter(x=>!x.on).length===1;let s="";
+  const falta1=estrelas.filter(x=>!x.on).length===1;
+  const entrada=!constelAnimou;constelAnimou=true;
+  const antes=constelOnAntes;constelOnAntes=new Set(estrelas.filter(x=>x.on).map(x=>x.n));
+  let s="";let li=0;
   if(n>1)for(let i=0;i<n;i++){const a=estrelas[i],b=estrelas[(i+1)%n];
+    const len=Math.hypot(b.x-a.x,b.y-a.y).toFixed(1),atrasoL=(n*0.07+0.15+li*0.05).toFixed(2);li++;
+    const dLinha=entrada?` class="csDesenha" style="stroke-dasharray:${len};stroke-dashoffset:${len};animation-delay:${atrasoL}s"`:"";
+    const dFade=entrada?` style="animation-delay:${atrasoL}s"`:"";
     s+=a.on&&b.on
-      ?`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="var(--ok)" stroke-width="1" opacity=".55"/>`
+      ?`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="var(--ok)" stroke-width="1" opacity=".55"${dLinha}/>`
       :falta1
-      ?`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="var(--ok)" stroke-width="1" opacity=".3" stroke-dasharray="3 7"/>`
-      :`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="var(--w14)" stroke-width="1" opacity=".72" stroke-dasharray="3 7"/>`}
+      ?`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="var(--ok)" stroke-width="1" opacity=".3" stroke-dasharray="3 7" class="csAnda"/>`
+      :`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="var(--w14)" stroke-width="1" opacity=".72" stroke-dasharray="3 7" class="csFade"${dFade}/>`}
   const fonte=n>12?7.2:n>9?8:9.5;
-  estrelas.forEach(e=>{
+  estrelas.forEach((e,ei)=>{
+    const novo=!entrada&&antes&&e.on&&!antes.has(e.n);
+    const gAnim=entrada?` class="csPop" style="animation-delay:${(ei*0.07).toFixed(2)}s"`:(novo?' class="csNovo"':"");
     s+=e.on
-      ?`<circle cx="${e.x}" cy="${e.y}" r="9" fill="var(--ok)" opacity=".12"/><circle cx="${e.x}" cy="${e.y}" r="3.6" fill="var(--ok)"/>`
-      :`<circle cx="${e.x}" cy="${e.y}" r="3.8" fill="var(--card)" stroke="var(--w32)" stroke-width="1.2"/>`;
+      ?`<g${gAnim}><circle cx="${e.x}" cy="${e.y}" r="9" fill="var(--ok)" opacity=".12"/><circle cx="${e.x}" cy="${e.y}" r="3.6" fill="var(--ok)"/></g>`
+      :`<g${gAnim}><circle cx="${e.x}" cy="${e.y}" r="3.8" fill="var(--card)" stroke="var(--w32)" stroke-width="1.2"/></g>`;
     const co=Math.cos(e.a),si=Math.sin(e.a),lateral=Math.abs(co)>.58;
     const tx=e.x+(lateral?(co>0?13:-13):0),ty=e.y+(lateral?3:(si>0?19:-13));
     const ancora=lateral?(co>0?"start":"end"):"middle";
     s+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${ancora}" font-size="${fonte}" fill="${e.on?"var(--tx)":"var(--dim)"}" opacity="${e.on?.92:.72}">${esc(e.n)}</text>`});
   const feitos=estrelas.filter(x=>x.on).length;
-  s+=`<text x="${cx}" y="${cy-2}" text-anchor="middle" font-size="28" font-weight="650" fill="var(--tx)" style="font-variant-numeric:tabular-nums">${feitos}<tspan font-size="12" fill="var(--dim)"> / ${n}</tspan></text>
-      <text x="${cx}" y="${cy+17}" text-anchor="middle" font-size="7.5" fill="var(--dim)" letter-spacing="1.4">HOJE</text>`;
-  return`<svg class="heroConstel" viewBox="-34 -24 ${W+68} ${H+48}" role="img" aria-label="${feitos} de ${n} hábitos concluídos hoje">${s}</svg>`}
+  const atrasoNum=(n*0.07+0.5).toFixed(2);
+  s+=`<g${entrada?` class="csFade" style="animation-delay:${atrasoNum}s"`:""}><text x="${cx}" y="${cy-2}" text-anchor="middle" font-size="28" font-weight="650" fill="var(--tx)" style="font-variant-numeric:tabular-nums">${feitos}<tspan font-size="12" fill="var(--dim)"> / ${n}</tspan></text>
+      <text x="${cx}" y="${cy+17}" text-anchor="middle" font-size="7.5" fill="var(--dim)" letter-spacing="1.4">HOJE</text></g>`;
+  const completou=feitos===n&&n>0&&!constelCompletaAntes;constelCompletaAntes=feitos===n&&n>0;
+  return`<svg class="heroConstel${completou?" csCompleta":""}" viewBox="-34 -24 ${W+68} ${H+48}" role="img" aria-label="${feitos} de ${n} hábitos concluídos hoje">${s}</svg>`}
 
 function radarSVG(){
   
@@ -3485,6 +3509,7 @@ function pintarNav(){
     NAV.filter(([id])=>!(id==="devo"&&!modOn("devocional"))&&!(id==="nofap"&&!modOn("nofap")))
        .map(([id,n])=>`<a data-v="${id}" class="${vista===id?"on":""}">${ICO[id]}<span>${n}</span></a>`).join("")}
 function pintar(){
+ if(vista!=="dash")constelAnimou=false;
  if((vista==="devo"&&!modOn("devocional"))||(vista==="nofap"&&!modOn("nofap")))vista="dash";
  pintarNav();$("#main").innerHTML=V[vista]();
  atualizarAvatares();
