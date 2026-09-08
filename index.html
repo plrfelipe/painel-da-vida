@@ -2948,7 +2948,6 @@ function vDevocional(){
   <div class="dvEstagios">
     ${ESTAGIOS.map(([ic,n],i)=>`<span class="dvEst ${estagios[i]?"feito":""}" data-est="${i}">${ic} ${n}${estagios[i]?" ✓":""}</span>`).join("")}
   </div>
-  <div style="margin-bottom:18px"><button class="bt ghost" data-devoconcluir>${devocionalFeito(hIso)?'✓ Concluído hoje · desfazer':'Concluir Devocional'}</button><span class="nota" style="margin-left:10px">Marca automaticamente em Hábitos</span></div>
   ${(()=>{const hm=(E.dias[hIso]||{}).humor||0;if(!hm)return"";
     const sug=hm<=2?["Salmos 46","refúgio para um dia pesado"]:hm===3?["Provérbios 3","direção para um dia morno"]:["Salmos 103","gratidão para coroar o dia bom"];
     return`<div class="humorSug">${MOOD[hm-1]} Humor de hoje: ${MOOD_NOME[hm-1].toLowerCase()} — sugestão: <b data-lercap="${sug[0]}">${sug[0]}</b> · ${sug[1]}</div>`})()}
