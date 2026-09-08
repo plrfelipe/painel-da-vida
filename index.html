@@ -1940,13 +1940,13 @@ const citacao=()=>CITACOES[Math.floor(Math.random()*CITACOES.length)];
 
 let constelAnimou=false,constelOnAntes=null,constelCompletaAntes=false;
 function constelacaoSVG(){
-  const W=430,H=300,cx=W/2,cy=H/2;
+  const W=200,H=200,cx=W/2,cy=H/2;
   const ORDEM=["acordar","gratidao","sol","treino","trabalho","agua","leitura","devocional","dormir"];
   const h=habitosDe(hojeIso());
   const habs=[...E.habitos].sort((a,b)=>{
     const ia=ORDEM.indexOf(a.id),ib=ORDEM.indexOf(b.id);
     return(ia<0?99:ia)-(ib<0?99:ib)});
-  const n=habs.length,rx=n<=5?128:n<=8?142:150,ry=n<=5?88:n<=8?96:100;
+  const n=habs.length,rx=n<=5?78:n<=8?80:86,ry=n<=5?72:n<=8?74:78;
   const desvio=[1,.94,1.04,.97,1.03,.95,1.02,.96,1.05,.98];
   const estrelas=habs.map((hb,i)=>{
     const a=-Math.PI/2+(Math.PI*2*i/Math.max(1,n)),r=desvio[i%desvio.length];
@@ -1977,10 +1977,10 @@ function constelacaoSVG(){
     s+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${ancora}" font-size="${fonte}" fill="${e.on?"var(--tx)":"var(--dim)"}" opacity="${e.on?.92:.72}">${esc(e.n)}</text>`});
   const feitos=estrelas.filter(x=>x.on).length;
   const atrasoNum=(n*0.07+0.5).toFixed(2);
-  s+=`<g${entrada?` class="csFade" style="animation-delay:${atrasoNum}s"`:""}><text x="${cx}" y="${cy-2}" text-anchor="middle" font-size="28" font-weight="650" fill="var(--tx)" style="font-variant-numeric:tabular-nums">${feitos}<tspan font-size="12" fill="var(--dim)"> / ${n}</tspan></text>
-      <text x="${cx}" y="${cy+17}" text-anchor="middle" font-size="7.5" fill="var(--dim)" letter-spacing="1.4">HOJE</text></g>`;
+  s+=`<g${entrada?` class="csFade" style="animation-delay:${atrasoNum}s"`:""}><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="22" font-weight="650" fill="var(--tx)" style="font-variant-numeric:tabular-nums">${feitos}<tspan font-size="11" fill="var(--dim)"> / ${n}</tspan></text>
+      <text x="${cx}" y="${cy+19}" text-anchor="middle" font-size="7.5" fill="var(--dim)" letter-spacing="1.2">HOJE</text></g>`;
   const completou=feitos===n&&n>0&&!constelCompletaAntes;constelCompletaAntes=feitos===n&&n>0;
-  return`<svg class="heroConstel${completou?" csCompleta":""}" viewBox="-34 -24 ${W+68} ${H+48}" role="img" aria-label="${feitos} de ${n} hábitos concluídos hoje">${s}</svg>`}
+  return`<svg class="heroConstel${completou?" csCompleta":""}" viewBox="-16 -6 238 214" role="img" aria-label="${feitos} de ${n} hábitos concluídos hoje">${s}</svg>`}
 
 function radarSVG(){
   
