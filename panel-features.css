@@ -18,14 +18,17 @@
 [data-cardcorpo][hidden]{display:none!important}
 #oracaoTexto[hidden]{display:none!important}
 .secao.pvRecolhido>.cab2,.pvOracaoCard:has(#oracaoTexto[hidden])>.cab2{border-bottom:0}
-.secao>.pvOracaoCab{min-height:44px;padding:5px 14px;gap:12px}
-.pvOracaoCab .pvOracaoToggle{flex:1;min-width:0;min-height:32px;text-align:left}
+.secao>.pvOracaoCab{min-height:44px;padding:5px 14px;gap:9px}
+.pvOracaoCab .pvOracaoToggle{flex:0 1 auto;min-width:0;min-height:32px;text-align:left}
 .pvOracaoCard:has(#oracaoTexto[hidden]) .nota{display:none}
 .secao .btAudio{width:30px;height:30px;border-radius:var(--r-item,8px);padding:0;border-color:transparent;color:var(--dim);background:transparent}
 .secao .btAudio svg{display:block;width:14px;height:14px;fill:currentColor;pointer-events:none}
 .secao .btAudio:hover{background:var(--w05);border-color:var(--line);color:var(--tx)}
 .secao .btAudio.tocando{color:var(--ok);border-color:transparent}
 .secao .btAudio:focus-visible{outline:1px solid var(--ok);outline-offset:2px}
+.secao .pvOracaoCab .btAudio{width:22px;height:22px;border-radius:50%;border-color:var(--line)}
+.secao .pvOracaoCab .btAudio svg{width:12px;height:12px}
+.secao .pvOracaoCab .btAudio.tocando{border-color:var(--ok)}
 @media(max-width:600px){.pvOracaoCab .nota{display:none}}
 @media(pointer:coarse){.secao .btAudio{min-width:44px;min-height:44px}}
 .pvLembreteConfig{padding:14px 18px}
