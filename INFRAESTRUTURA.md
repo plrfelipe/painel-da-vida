@@ -73,9 +73,9 @@ Para automatizar: `brew install gh && gh auth login`, depois `git init`, remote 
    rotina/ritual seguem os horários da pessoa, orçamento e meta de peso viraram campos
    editáveis, e as frases do painel local ("Fale com o Claude", "python3 server.py") saíram.
    A Leitura ganhou biblioteca inicial de 6 livros + cadastro manual ("+ livro").
-2. **O cold start do Render** — a primeira impressão de quem chega é uma tela preta do
-   Render. Obs.: `HEAD /` e `HEAD /healthz` devolvem 404 (o roteador só trata GET);
-   corrigir antes de ligar um ping externo, que normalmente usa HEAD.
+2. ~~O cold start do Render~~ — **resolvido em 08/09**: o `app.py` passou a responder
+   `HEAD` e o UptimeRobot (conta do Felipe) monitora `/` e `/healthz` a cada 5 min.
+   O serviço não dorme mais; de bônus, e-mail avisa se o site cair de verdade.
 3. **A tela de entrada não explica o produto**: quem chega sem conta vê só e-mail e senha.
 4. **Celular**: não há media query que recolha a sidebar — em 375px a página rola de lado.
 5. ~~Depois do questionário não dá para adicionar hábito, promessa ou meta~~ — **resolvido
