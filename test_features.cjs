@@ -56,5 +56,5 @@ test('reminder controls live in settings and alerts do not inherit sidebar layou
  assert.match(js,/box=document.createElement\('div'\)/);assert.doesNotMatch(js,/createElement\('aside'\)/);
  const ctx={document:{addEventListener:()=>{}},setInterval:()=>{},E:{lembretes:{'0:Acordar':{enabled:true,time:'07:15'}}},esc:s=>s};
  vm.createContext(ctx);vm.runInContext(js,ctx);
- const chip=ctx.lembreteBotao({t:'Acordar'},0);assert.match(chip,/pvLembreteChip/);assert.match(chip,/Editar lembrete de Acordar/);assert.match(chip,/07:15/);
+ const chip=ctx.lembreteBotao({t:'Acordar'},0);assert.match(chip,/pvLembreteChip/);assert.match(chip,/Editar lembrete de Acordar/);assert.match(chip,/07:15/);assert.match(chip,/>Lembrete<\/button>/);assert.doesNotMatch(chip,/◷|🔔/);
 });
