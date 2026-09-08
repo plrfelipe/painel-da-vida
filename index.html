@@ -145,6 +145,8 @@ h1{font-size:var(--fs-h1);font-weight:590;letter-spacing:.01em;color:var(--tx);m
 .tbar{display:flex;gap:10px;flex:none;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 .tpill{border:1px solid var(--line);border-radius:var(--r-pill);padding:5px 13px;font-size:var(--fs-apoio);color:var(--tx);
   display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tpillConta{background:transparent;font-family:inherit;line-height:inherit;letter-spacing:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.tpillConta:hover{border-color:var(--w32);background:var(--navHover)}
 .tpillAtualizar{width:30px;height:30px;padding:0;justify-content:center;background:transparent;cursor:pointer;font:inherit;transition:border-color .15s,color .15s,transform .15s}
 .tpillAtualizar:hover{border-color:var(--w32);color:var(--ok)}
 .tpillAtualizar:active{transform:scale(.94)}
@@ -2007,12 +2009,9 @@ function pillsTopo(){
   const DS=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
   const agora=`${DS[ag.getDay()]}. ${fmtCurta(ag)} ${String(ag.getHours()).padStart(2,"0")}:${String(ag.getMinutes()).padStart(2,"0")}`;
   const plano=dp<1?agora:dp>DIAS_PLANO?"Plano concluído":`Dia ${dp} de ${DIAS_PLANO}`;
-  const db=difDias(FIM,hoje());
-  const brasil="Seu plano";
   return`<div class="tbar">
-    <span class="tpill" title="${MODO==="server"?"Dados da sua conta":"Conectando à sua conta"}"><i class="${MODO==="server"?"on pulsa":""}"></i>${MODO==="server"?"Minha conta":"Conectando"}</span>
+    <button class="tpill tpillConta" type="button" data-vconta="1" title="${MODO==="server"?"Minha conta: resumo e progresso":"Conectando à sua conta"}"${vista==="marcos"?' aria-current="page"':""}><i class="${MODO==="server"?"on pulsa":""}" aria-hidden="true"></i>${MODO==="server"?"Minha conta":"Conectando"}</button>
     <span class="tpill">${plano}</span>
-    <span class="tpill" data-vplano="1" style="cursor:pointer" title="Visão geral do seu progresso">${brasil}</span>
     <button class="tpill tpillAtualizar" type="button" data-recarregar="1" title="Atualizar painel" aria-label="Atualizar painel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button></div>`}
 
 const avisoLocal=()=>"";
@@ -2364,7 +2363,7 @@ function vMarcos(){
   const pesoTx=r.pesoAtual?`${String(r.pesoAtual).replace(".",",")} kg`:"—";
   const pesoDet=r.metaPeso?`meta ${String(r.metaPeso).replace(".",",")} kg`:"adicione uma pesagem";
   return`
-  <div class="cabecalho"><h1>Seu plano</h1>${pillsTopo()}</div>
+  <div class="cabecalho"><h1>Minha conta</h1>${pillsTopo()}</div>
   <div class="sub" style="margin-bottom:24px">Uma visão automática do que você está fazendo. Os números vêm dos seus registros no painel.</div>
   <div class="secao">
     <div class="plTopo"><div><span class="l">Resumo de ${mes}</span><h2>Seu mês até agora</h2><p>Seu progresso, registrado no dia a dia.</p></div><span class="tag verde">ATUALIZA SOZINHO</span></div>
@@ -3660,7 +3659,7 @@ document.addEventListener("click",async ev=>{
   if(ev.target.closest("[data-refazerq]")){refazerQuestionario();return}
   if(ev.target.closest("[data-exportarconta]")){PV.exportData();return}
   if(ev.target.closest("[data-excluirconta]")){excluirConta();return}
-  if(ev.target.closest("[data-vplano]")){vista="marcos";ls.set("pvVista",vista);pintar();return}
+  if(ev.target.closest("[data-vconta]")){vista="marcos";ls.set("pvVista",vista);pintar();scrollTo({top:0,behavior:"smooth"});return}
   const md=ev.target.closest("[data-modulo]");
   if(md){const k=md.dataset.modulo;
     E.perfil=E.perfil||{};E.perfil.modulos=E.perfil.modulos||{devocional:true,nofap:true};
