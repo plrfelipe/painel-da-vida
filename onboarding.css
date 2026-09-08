@@ -8,20 +8,29 @@
 .onbTransicao{position:fixed;inset:0;z-index:70;background:var(--bg);display:grid;place-items:center;
   pointer-events:none}
 .onbTransCentro{width:min(280px,72vw);text-align:center}
-.onbTransMarca{display:inline-flex;align-items:center;position:relative;color:var(--tx);font-size:22px;
+.onbTransMarca{display:inline-flex;align-items:center;gap:12px;position:relative;color:var(--tx);font-size:22px;
   font-weight:650;letter-spacing:-.45px;opacity:0;animation:onbTransMarca 4.45s cubic-bezier(.16,1,.3,1) .18s both}
-.onbTransMarca span{color:var(--dim);font-weight:400;margin-left:5px}
-.onbTransMarca>i{width:7px;height:7px;border-radius:50%;background:var(--ok);margin-left:10px;
-  opacity:0;animation:onbTransPulso 1.25s cubic-bezier(.16,1,.3,1) .9s both}
+.onbTransNome{white-space:nowrap}
+.onbTransNome span{color:var(--dim);font-weight:400}
+.onbTransSimbolo{width:36px;height:36px;flex:none;overflow:visible;color:var(--acc)}
+.onbTransHalo,.onbTransPonto{fill:#3fb950;transform-box:fill-box;transform-origin:center}
+.onbTransHalo{opacity:0;animation:onbTransPulso 1.6s ease-in-out .5s infinite}
+.onbTransPonto{animation:onbTransRespira 1.6s ease-in-out .5s infinite}
 .onbTransLinha{height:2px;background:var(--w06);border-radius:99px;overflow:hidden;margin:20px 0 13px}
 .onbTransLinha i{display:block;width:100%;height:100%;background:var(--ok);border-radius:inherit;
   transform:scaleX(0);transform-origin:left;animation:onbTransPreenche 1.55s cubic-bezier(.4,0,.2,1) 1.15s forwards}
 .onbTransCentro p{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);
   opacity:0;animation:onbTransFrase 1.25s ease 2.05s both}
 @keyframes onbTransMarca{0%{opacity:0;transform:translateY(7px)}18%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-3px)}}
-@keyframes onbTransPulso{0%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1.65);box-shadow:0 0 0 7px rgba(63,185,80,.12)}100%{opacity:1;transform:scale(1);box-shadow:0 0 0 0 rgba(63,185,80,0)}}
+@keyframes onbTransPulso{0%,100%{opacity:0;transform:scale(1)}45%{opacity:.16;transform:scale(2.2)}}
+@keyframes onbTransRespira{0%,100%{transform:scale(1)}45%{transform:scale(1.08)}}
 @keyframes onbTransPreenche{to{transform:scaleX(1)}}
 @keyframes onbTransFrase{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .onbTransMarca,.onbTransPonto,.onbTransHalo,.onbTransLinha i,.onbTransCentro p{animation:none;transform:none}
+  .onbTransMarca,.onbTransCentro p{opacity:1}
+  .onbTransHalo{opacity:0}
+}
 .onbCaixa{width:100%;max-width:620px}
 .onbTopo{display:flex;align-items:center;gap:12px;margin-bottom:26px}
 .onbPasso{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:600;flex:none}
