@@ -1970,14 +1970,49 @@ function arco(cx,cy,r,g1,g2){const[x1,y1]=pol(cx,cy,r,g1),[x2,y2]=pol(cx,cy,r,g2
   return`M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${g2-g1>180?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`}
 
 
-function fraseDoDia(){
-  const h=new Date().getHours();
-  const dias=Math.floor(zerar(new Date()).getTime()/DIA_MS);
+/* ── saudação do hero ────────────────────────────────────────────────────
+   Três camadas: faixa da hora + contexto do próprio painel (dia do plano,
+   hábitos de hoje, sequência do reboot, dia da semana) + sorteio que troca
+   a cada visita sem repetir a anterior. */
+function saudacoesPossiveis(){
   const primeiro=(USUARIO_NOME&&USUARIO_NOME!=="Minha conta"?USUARIO_NOME.split(/\s+/)[0]:"");
-  const periodo=h<5?"Boa madrugada":h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";
-  const P=primeiro?[`${periodo}, ${primeiro}.`,`${periodo}, ${primeiro}!`,`Olá, ${primeiro}. ${periodo}.`]
-                   :[`${periodo}.`,`Bem-vindo. ${periodo}.`];
-  return P[dias%P.length]}
+  const voc=primeiro?", "+primeiro:"";            // vocativo só quando há nome
+  const ag=new Date(),h=ag.getHours(),dsem=ag.getDay();
+  const hIso=hojeIso(),feitos=nHabitos(hIso),total=E.habitos.length;
+  const dp=diaPlano();
+  const L=[];
+
+  if(h<5)      L.push("Ainda de pé"+voc+"?","Acordado até tarde"+voc+"?","A madrugada é sua.","Silêncio total. Aproveite.");
+  else if(h<8) L.push("Cedo assim"+voc+".","Antes do mundo acordar.","Bom dia"+voc+".","O dia é seu — chegou primeiro.");
+  else if(h<12)L.push("Bom dia"+voc+".","Manhã na mão.","De pé"+voc+".","A parte que rende é agora.");
+  else if(h<18)L.push("Boa tarde"+voc+".","Metade do dia foi.","Segue firme"+voc+".","Ainda dá tempo.");
+  else if(h<22)L.push("Boa noite"+voc+".","Dia quase fechado.","Hora de encerrar bem.","Boa noite. O que faltou?");
+  else         L.push("Já é tarde"+voc+".","A cama está chamando.","Fecha o dia"+voc+".","Amanhã começa hoje.");
+
+  if(dp>=1&&dp<=DIAS_PLANO){
+    if(dp===1)L.push("Dia 1. Começou.");
+    else if(dp%10===0)L.push("Dia "+dp+". Dois dígitos redondos.");
+    if(dp>=DIAS_PLANO-7)L.push("Reta final: dia "+dp+" de "+DIAS_PLANO+".");
+  }
+  if(total&&feitos===total)L.push("Dia fechado. Todos os hábitos.","Nada pendente hoje.");
+  else if(total&&feitos===0&&h>=12)L.push("Nenhum hábito marcado ainda.","O dia anda"+voc+".");
+  else if(total&&feitos===total-1)L.push("Falta um só.","Um hábito para fechar o dia.");
+  if(modOn("nofap")){                              // só para quem usa o módulo
+    const nfd=Math.max(0,difDias(hoje(),deIso(E.nofap.inicio))+1);
+    if(nfd>=7&&nfd%7===0)L.push(nfd/7+(nfd===7?" semana":" semanas")+" de reboot.");
+  }
+  if(dsem===1&&h>=5&&h<12)L.push("Segunda. Recomeça o ciclo.");
+  if(dsem===0&&h>=12)L.push("Domingo. Descanso também é plano.");
+  return L}
+
+function fraseDoDia(){
+  const L=saudacoesPossiveis();
+  if(!L.length)return"Bem-vindo.";
+  const ultima=ls.get("pvSaudacao");
+  const pool=L.length>1?L.filter(f=>f!==ultima):L;
+  const f=pool[Math.floor(Math.random()*pool.length)];
+  ls.set("pvSaudacao",f);
+  return f}
 
 function fraseHero(){
   const f=fraseDoDia(),m=f.match(/^(.+?[.!?…])\s+(.+)$/);
