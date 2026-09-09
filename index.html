@@ -532,7 +532,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .guerra i{border-radius:2.5px;background:var(--w06)}
 .guerra i.ok{background:rgba(63,185,80,.72)}
 .guerra i.rec{background:rgba(248,81,73,.8)}
-.jornStep{display:flex;padding:24px 12px 14px;position:relative}
+.jornStep{display:flex;padding:24px 18px 14px;position:relative}
 .jornStep::before{content:"";position:absolute;top:29px;left:calc(100%/14);right:calc(100%/14);height:2px;background:var(--w08)}
 .jItem{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:1;text-align:center}
 .jItem b{font-size:10.5px;font-weight:600;color:var(--dim)}
@@ -3700,11 +3700,13 @@ function vSono(){
   </div>
 
   <div class="secao"><div class="cab2"><div class="sonoCabTitulo">Jornada do sono<small>Por ciclo circadiano</small></div><span class="nota">${ult?`${esc(sonoOrigemTx(ult.origem))}${dur!=null?" · "+sonoDurTx(dur):""}`:"sono + ritmo de hoje"}</span></div>
-    <div class="jornStep jjSemRisco">${jornada.map(([t,h,d,done],i)=>`<div class="jItem ${done?"done":i===jornadaAt?"at":""}" title="${esc(d)}"><span class="jDot ${done?"done":i===jornadaAt?"at":""}"></span><b>${esc(t)}</b><i>${h}</i></div>`).join("")}</div>
-    ${ult?`<div class="sonoGrid"><div class="sonoMetrica"><span>Na cama</span><b>${ult.deitou||"—"}</b><i>início do registro</i></div>
+    <div class="jornStep jjSemRisco">${jornada.map(([t,h,d,done],i)=>`<div class="jItem ${done?"done":i===jornadaAt?"at":""}" title="${esc(d)}"><span class="jDot ${done?"done":i===jornadaAt?"at":""}"></span><b>${esc(t)}</b><i>${h}</i></div>`).join("")}</div></div>
+
+  ${ult?`<div class="secao"><div class="cab2">Última noite<span class="nota">${esc(sonoOrigemTx(ult.origem))}${dur!=null?" · "+sonoDurTx(dur):""}</span></div>
+    <div class="sonoGrid" style="border-top:0"><div class="sonoMetrica"><span>Na cama</span><b>${ult.deitou||"—"}</b><i>início do registro</i></div>
       <div class="sonoMetrica"><span>Adormeceu</span><b>${ult.dormiu||"—"}</b><i>${lat!=null?lat+" min para dormir":"sem latência"}</i></div>
       <div class="sonoMetrica"><span>Acordou</span><b>${ult.acordou||"—"}</b><i>${ult.acordou&&hm2min(ult.acordou)>=hm2min(janelaIni)&&hm2min(ult.acordou)<=hm2min(meta.acordar)?"dentro da janela":"compare com a janela"}</i></div>
-      <div class="sonoMetrica"><span>Como acordou</span><b>${sonoQualTx(ult.qualidade)}</b><i>percepção pessoal</i></div></div>`:""}</div>
+      <div class="sonoMetrica"><span>Como acordou</span><b>${sonoQualTx(ult.qualidade)}</b><i>percepção pessoal</i></div></div></div>`:""}
 
   <div class="duas" style="margin-bottom:28px;align-items:stretch">
     <div class="secao" style="margin-bottom:0"><div class="cab2">Relatório da semana<span class="nota">${comDur.length} de 7 noites · fecha domingo</span></div>
