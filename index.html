@@ -355,7 +355,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .vazio span{font-size:var(--fs-apoio)}
 .duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-sec)}
 
-.heroConstel{position:absolute;right:34px;top:50%;width:252px;height:230px;transform:translateY(-50%);margin-top:14px;pointer-events:none}
+.heroConstel{position:absolute;right:34px;top:50%;width:252px;height:230px;transform:translateY(-50%);margin-top:14px;pointer-events:none;overflow:visible}
 .heroConstel .csPop{transform-box:fill-box;transform-origin:center;animation:csPop .5s cubic-bezier(.16,1,.3,1) both}
 .heroConstel .csFade{animation:csFade .5s ease both}
 .heroConstel .csDesenha{animation:csDesenha .55s ease forwards}
@@ -686,6 +686,80 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .anelEst{width:104px;height:104px;flex:none}
 .v4info b{font-size:16px;font-weight:590}
 .v4info span{display:block;font-size:11px;color:var(--dim);margin-top:3px}
+.duas.duasDash{grid-template-columns:minmax(0,1fr) auto}
+.toast.conquista{overflow:hidden;padding:13px 20px;min-width:260px}
+.toast .festaCx{position:absolute;inset:0;pointer-events:none;opacity:.9}
+.toast .festaCx svg{width:100%;height:100%}
+.toast .cqTx{position:relative;z-index:1}
+/* ── aba Sono (portada do painel local — RECONCILIACAO →O-01) ───────────── */
+.sonoHeroNum{font-size:var(--fs-hero);font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin:10px 0 3px}
+.sonoHeroNum small{font-size:var(--fs-corpo);color:var(--dim);font-weight:500;letter-spacing:0}
+.sonoRelogio{width:178px;height:178px;border:5px solid var(--w08);border-radius:50%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;position:relative;font-variant-numeric:tabular-nums}
+.sonoRelogio::before{content:"";position:absolute;inset:-5px;border:5px solid transparent;border-top-color:var(--ok);border-radius:50%;transform:rotate(28deg)}
+.sonoRelogio b{font-size:24px;font-weight:600}.sonoRelogio span{font-size:10px;color:var(--dim);margin-top:3px;text-align:center;max-width:92px}
+.sonoAstro{width:46px;height:30px;fill:none;stroke:var(--ok);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:7px;
+  animation:sonoAstroEntrar 1.8s ease both}.sonoAstro.lua{width:34px;height:30px}
+@keyframes sonoAstroEntrar{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.sonoGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.sonoMetrica{padding:17px 18px;border-right:1px solid var(--line);min-width:0}
+.sonoMetrica:last-child{border-right:none}.sonoMetrica span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin-bottom:7px}
+.sonoMetrica b{font-size:18px;font-weight:590;font-variant-numeric:tabular-nums}.sonoMetrica i{display:block;font-style:normal;font-size:10px;color:var(--dim);margin-top:3px;line-height:1.4}
+.sonoResumoCard{margin-bottom:0;display:flex;flex-direction:column}
+.sonoResumoGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:116px}
+.sonoResumoGrid .sonoMetrica{display:flex;flex-direction:column;justify-content:center;border-right:0}
+.sonoResumoGrid .sonoMetrica:not(:last-child){border-right:1px solid var(--line)}
+.sonoSemana{display:flex;align-items:flex-end;gap:10px;height:116px;padding:14px 18px 10px}
+.sonoDia{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px}
+.sonoBarra{height:76px;width:100%;max-width:27px;border-radius:5px;background:var(--w06);position:relative;overflow:hidden}
+.sonoBarra i{position:absolute;left:0;right:0;bottom:0;background:var(--ok);border-radius:5px 5px 0 0;opacity:.85}
+.sonoDia b{font-size:9px;font-weight:500;color:var(--dim);text-transform:uppercase}.sonoDia.hj b{color:var(--ok)}
+.sonoEstagios{padding:8px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.sonoEst{display:grid;grid-template-columns:86px 1fr 42px;gap:12px;align-items:center;font-size:var(--fs-apoio)}
+.sonoEst span{color:var(--dim)}.sonoEst b{text-align:right;font-weight:590;font-variant-numeric:tabular-nums}
+.sonoEstTrack{height:6px;background:var(--w08);border-radius:99px;overflow:hidden}.sonoEstTrack i{height:100%;display:block;background:var(--w25);border-radius:99px}
+.sonoEst.rem .sonoEstTrack i{background:var(--ok)}
+.sonoVazio{padding:25px 22px;color:var(--dim);font-size:var(--fs-apoio);line-height:1.6}
+.sonoVazio b{display:block;color:var(--tx);font-size:var(--fs-corpo);margin-bottom:4px}
+.sonoForm{padding:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;border-top:1px solid var(--line)}
+.sonoForm label{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);display:flex;flex-direction:column;gap:7px}
+.sonoForm input,.sonoForm select{width:100%;height:37px;background:var(--buscaBg);border:1px solid var(--line);border-radius:var(--r-item);
+  color:var(--tx);padding:0 10px;font:500 12px "Plus Jakarta Sans",helvetica,sans-serif;outline:none;color-scheme:dark}
+:root.claro .sonoForm input,:root.claro .sonoForm select{color-scheme:light}
+.sonoForm input:focus,.sonoForm select:focus{border-color:var(--ok)}
+.sonoForm .sonoFormLargo{grid-column:span 2}.sonoFormAcoes{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sonoFormAcoes .nota{margin-left:auto}
+.sonoLista{display:flex;flex-direction:column}.sonoLinha{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--line);font-size:var(--fs-corpo)}
+.sonoLinha time{font-variant-numeric:tabular-nums;color:var(--dim);width:52px}.sonoLinha b{font-weight:590;flex:1}.sonoLinha span{font-size:var(--fs-apoio);color:var(--dim)}
+.sonoLinha button{background:none;border:0;color:var(--dim);cursor:pointer;padding:4px 6px}.sonoLinha button:hover{color:var(--tx)}
+.sonoNota{padding:0 18px 16px;color:var(--dim);font-size:10px;line-height:1.55}
+.sonoAmanha{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:24px 28px}
+.sonoAmanhaTxt{display:flex;flex-direction:column;gap:5px}.sonoAmanhaTxt span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.sonoAmanhaTxt b{font-size:var(--fs-h3);font-weight:600}.sonoAmanhaTxt i{font-style:normal;font-size:var(--fs-apoio);color:var(--dim);line-height:1.5}
+.sonoAmanhaHora{font-size:30px;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--tx)}
+.sonoCabTitulo{display:flex;flex-direction:column;gap:2px;line-height:1.25}.sonoCabTitulo small{font-size:var(--fs-mini);font-weight:400;color:var(--dim)}
+.sonoRapidos{display:grid;grid-template-columns:repeat(2,162px);gap:12px;margin:24px 0 32px;justify-content:start}
+.sonoRapidos.dashSonoRapidos{grid-template-columns:repeat(3,162px);margin:0}
+.sonoRapido{border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);width:162px;aspect-ratio:1;padding:14px;
+  position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:var(--tx)}
+.sonoRapido:hover{border-color:var(--w25)}.sonoRapidoTopo{font-size:11px;color:var(--dim);font-weight:550;display:flex;align-items:center;gap:6px}
+.sonoRapidoValor{font-size:25px;font-weight:590;letter-spacing:-.035em;margin-top:12px;font-variant-numeric:tabular-nums;line-height:1}
+.sonoRapidoValor small{font-size:11px;color:var(--dim);font-weight:500;letter-spacing:0;margin-left:2px}
+.sonoRapidoSub{font-size:8px;color:var(--dim);line-height:1.35;margin-top:7px;max-width:72%}.sonoMais{position:absolute;left:13px;bottom:11px;height:27px;padding:0 9px;
+  border:1px solid rgba(63,185,80,.4);border-radius:99px;background:rgba(63,185,80,.1);color:var(--ok);font:600 9px/1 "Plus Jakarta Sans",helvetica,sans-serif;cursor:pointer;white-space:nowrap}
+.sonoNivel{position:absolute;right:13px;bottom:0;width:34px;height:101px;background:var(--w06);border-radius:7px 7px 0 0;overflow:hidden}
+.sonoNivel i{position:absolute;left:0;right:0;bottom:0;background:var(--ok);opacity:.8;min-height:3px}
+.sonoNivel span{position:absolute;left:0;right:0;top:9px;text-align:center;color:var(--dim);font-size:7px;z-index:1}
+.sonoQualGraf{position:absolute;left:13px;right:13px;bottom:13px;height:48px;display:flex;align-items:flex-end;gap:4px}
+.sonoQualGraf i{flex:1;min-width:0;height:5px;border-radius:3px 3px 1px 1px;background:var(--w08)}
+.sonoQualGraf i.com{background:var(--ok);opacity:.8}.sonoQualGraf i.hoje{opacity:1}
+.sonoModal .pvModal{width:min(650px,94vw)}.sonoModal .sonoForm{border-top:0}.sonoModal .sonoLista{max-height:170px;overflow:auto;border-top:1px solid var(--line)}
+@media(max-width:820px){.sonoGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sonoMetrica:nth-child(2){border-right:none}.sonoMetrica:nth-child(-n+2){border-bottom:1px solid var(--line)}.sonoForm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.sonoRapidos{grid-template-columns:repeat(2,162px);gap:10px}.sonoRapido{width:162px}}
+@media(max-width:640px){.sonoResumoGrid{grid-template-columns:repeat(2,minmax(0,1fr));height:auto}.sonoResumoGrid .sonoMetrica:nth-child(2){border-right:0}.sonoResumoGrid .sonoMetrica:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.sonoRapidos.dashSonoRapidos{grid-template-columns:repeat(2,162px)}}
+@media(max-width:390px){.sonoRapidos{grid-template-columns:repeat(2,minmax(0,1fr))}.sonoRapido{width:100%}}
+@media(max-width:540px){.sonoGrid{grid-template-columns:1fr}.sonoMetrica{border-right:none;border-bottom:1px solid var(--line)}.sonoMetrica:last-child{border-bottom:none}.sonoForm{grid-template-columns:1fr}.sonoForm .sonoFormLargo{grid-column:auto}.sonoSemana{gap:5px}.sonoAmanha{align-items:flex-start;flex-direction:column;gap:14px}.sonoAmanhaHora{font-size:26px}.sonoRapidoValor{font-size:27px}.sonoRapidoSub{max-width:64%;font-size:9px}}
 .pvModalOv{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:120;display:flex;
   align-items:center;justify-content:center;backdrop-filter:blur(2px)}
 .pvModal{background:var(--card);border:1px solid var(--w14);border-radius:12px;
@@ -1130,7 +1204,13 @@ function normalizar(e){e=e&&typeof e==="object"?e:{};
   e.financas.orcamento=+e.financas.orcamento||0;
   e.financas.cambio=e.financas.cambio||{IDR:3416.76,USD:5.16};
   const sa=e.saude&&typeof e.saude==="object"?e.saude:{};
-  e.saude={refeicoes:sa.refeicoes||{},exames:Array.isArray(sa.exames)?sa.exames:[]};
+  const soN=sa.sono&&typeof sa.sono==="object"?sa.sono:{};
+  e.saude={refeicoes:sa.refeicoes||{},exames:Array.isArray(sa.exames)?sa.exames:[],sono:{
+    meta:{dormir:"22:00",acordar:"08:00",janela:30,cafeina:"16:00",cafeinaMaxMg:200,cafeinaDoseMg:80,cafeinaDoseMl:200,agua:2000,aguaDoseMl:200,...(soN.meta||{})},
+    noites:soN.noites&&typeof soN.noites==="object"?soN.noites:{},
+    cafeina:soN.cafeina&&typeof soN.cafeina==="object"?soN.cafeina:{},
+    agua:soN.agua&&typeof soN.agua==="object"?soN.agua:{},
+    rastreio:soN.rastreio&&soN.rastreio.inicio?soN.rastreio:null}};
   const nf=e.nofap&&typeof e.nofap==="object"?e.nofap:{};
   e.nofap={inicio:nf.inicio||hojeIso(),recaidas:Array.isArray(nf.recaidas)?nf.recaidas:[],
            recorde:+nf.recorde||0,transmutacao:nf.transmutacao||{}};
@@ -1705,6 +1785,7 @@ rotina:'<svg class="ico" viewBox="0 0 24 24" style="fill:none" stroke="currentCo
 marcos:'<svg class="ico" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.8"><path d="M5.5 21V4.2M5.5 4.5c3.5-2 6.5 1.6 10 0"/><path d="M5.5 13.5c3.5-2 6.5 1.6 10 0v-9"/></svg>',
 estudo:'<svg class="ico" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.8"><path d="M12 6.5c-1.8-1.6-4.4-2-8-2v13c3.6 0 6.2.4 8 2 1.8-1.6 4.4-2 8-2v-13c-3.6 0-6.2.4-8 2Z"/><path d="M12 6.5v13"/></svg>',
 saude:'<svg class="ico" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.7"><path d="M12 20.5S3.5 15.4 3.5 9.8C3.5 7.1 5.5 5 8.1 5c1.7 0 3.1.9 3.9 2.3C12.8 5.9 14.2 5 15.9 5c2.6 0 4.6 2.1 4.6 4.8 0 5.6-8.5 10.7-8.5 10.7Z"/><path d="M3.8 12.2h4l1.6-2.6 2 5 1.7-3.3 1.1 1h5.9"/></svg>',
+sono:'<svg class="ico" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.7"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/><path d="M15.5 5.5h4M17.5 3.5v4M13.5 10h3M15 8.5v3"/></svg>',
 };
 
 
@@ -1871,7 +1952,7 @@ let kitPorque=false,kitComo=false;
 const MOOD=["😞","🙁","😐","🙂","😄"];
 const MOOD_NOME=["Péssimo","Ruim","Neutro","Bom","Ótimo"];
 
-const NAV=[["dash","Dashboard"],["hab","Hábitos"],["rotina","Rotina"],["devo","Devocional"],["treino","Treino"],["saude","Saúde"],["nofap","NoFap"],["estudo","Leitura"],["financas","Finanças"]];
+const NAV=[["dash","Dashboard"],["hab","Hábitos"],["rotina","Rotina"],["devo","Devocional"],["treino","Treino"],["saude","Saúde"],["sono","Sono"],["nofap","NoFap"],["estudo","Leitura"],["financas","Finanças"]];
 
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -2016,6 +2097,36 @@ function pillsTopo(){
 const avisoLocal=()=>"";
 
 
+function sonoQualidadeAuto(n,meta){
+  const dur=sonoDurMin(n);if(dur==null)return null;
+  const duracao=dur>=420&&dur<=540?100:dur<420?Math.max(0,dur/420*100):Math.max(0,100-(dur-540)/180*100);
+  const dist=(a,b)=>{const d=Math.abs(hm2min(a)-hm2min(b));return Math.min(d,1440-d)};
+  const dormir=Math.max(0,100-dist(n.dormiu,meta.dormir)/120*100);
+  const janelaIni=sonoHoraAdd(meta.acordar,-Math.max(10,+meta.janela||30)),ac=hm2min(n.acordou),ini=hm2min(janelaIni),fim=hm2min(meta.acordar);
+  const acordar=ac>=ini&&ac<=fim?100:Math.max(0,100-Math.min(dist(n.acordou,janelaIni),dist(n.acordou,meta.acordar))/120*100);
+  return Math.round(duracao*.5+dormir*.25+acordar*.25)}
+const sonoQualidadeNivel=n=>n==null?"sem noite":n>=85?"Excelente":n>=70?"Boa":n>=55?"Regular":"Baixa";
+
+function sonoRapidosHTML(classeExtra=""){
+  const so=E.saude.sono,meta=so.meta,h=hojeIso();
+  const cafeHoje=Array.isArray(so.cafeina[h])?so.cafeina[h]:[];
+  const cafeMg=cafeHoje.reduce((a,c)=>a+(+c.mg||0),0);
+  const cafeMax=+meta.cafeinaMaxMg||200,cafePct=Math.min(100,cafeMg/cafeMax*100);
+  const aguaHoje=+so.agua[h]||0,aguaMeta=+meta.agua||2000,aguaPct=Math.min(100,aguaHoje/aguaMeta*100);
+  const seg=new Date(hoje().getTime()-((hoje().getDay()+6)%7)*DIA_MS);
+  const qualSemana=[...Array(7)].map((_,i)=>{const dia=iso(new Date(seg.getTime()+i*DIA_MS));return{dia,nota:sonoQualidadeAuto((so.noites||{})[dia],meta)}});
+  const qualHoje=sonoQualidadeAuto((so.noites||{})[h],meta);
+  return`<div class="sonoRapidos ${classeExtra}">
+    <div class="sonoRapido" data-sono-cafe-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Cafeína</div><div class="sonoRapidoValor">${cafeMg}<small>mg</small></div>
+      <div class="sonoRapidoSub">${cafeHoje.length?`${cafeHoje.length} ${cafeHoje.length===1?"xícara":"xícaras"} · ${+meta.cafeinaDoseMl||200} ml cada`:`limite ${cafeMax} mg`} · até ${meta.cafeina}</div><button class="sonoMais" data-sono-cafe-mais="1" aria-label="Adicionar uma xícara de café">+ 1 xícara</button>
+      <div class="sonoNivel"><span>${Math.round(cafePct)}%</span><i style="height:${cafePct}%"></i></div></div>
+    <div class="sonoRapido" data-sono-agua-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Água</div><div class="sonoRapidoValor">${aguaHoje>=1000?String(+(aguaHoje/1000).toFixed(2)).replace(".",","):aguaHoje}<small>${aguaHoje>=1000?"L":"ml"}</small></div>
+      <div class="sonoRapidoSub">${Math.round(aguaPct)}% da meta de ${aguaMeta/1000} L</div><button class="sonoMais" data-sono-agua-mais="1" aria-label="Adicionar ${+meta.aguaDoseMl||200} ml">+ ${+meta.aguaDoseMl||200} ml</button>
+      <div class="sonoNivel"><span>${Math.round(aguaPct)}%</span><i style="height:${aguaPct}%"></i></div></div>
+    ${classeExtra.includes("dashSonoRapidos")?`<div class="sonoRapido" title="Nota automática: 50% duração, 25% horário de dormir e 25% janela de despertar"><div class="sonoRapidoTopo">Qualidade do sono</div><div class="sonoRapidoValor">${qualHoje==null?"—":qualHoje}<small>${qualHoje==null?"":"%"}</small></div>
+      <div class="sonoRapidoSub">${sonoQualidadeNivel(qualHoje)} · cálculo automático</div><div class="sonoQualGraf">${qualSemana.map(x=>`<i class="${x.nota!=null?"com":""} ${x.dia===h?"hoje":""}" style="height:${x.nota==null?5:Math.max(8,x.nota)}%"></i>`).join("")}</div></div>`:""}
+  </div>`}
+
 function vDash(){
   const dp=diaPlano(),h=hojeIso(),m=nHabitos(h);
   const nfDias=Math.max(0,difDias(hoje(),deIso(E.nofap.inicio))+1);   // contagem inclusiva: o dia 1 conta
@@ -2037,7 +2148,7 @@ function vDash(){
     </div>
   </div>
   ${falhas.length&&!(E.dias[h]||{}).nota?`<div class="alerta"><div><b>Regra dos dois dias.</b> Falhou ontem e anteontem: ${falhas.map(esc).join(" · ")}.<span>Um dia é ruído. Dois seguidos pedem o motivo — escreva na Nota do dia (aba Hábitos) e este aviso sai.</span></div></div>`:""}
-  <div class="duas" style="margin-bottom:24px">
+  <div class="duas duasDash" style="margin-bottom:24px">
     <div class="secao" style="margin-bottom:0">
       <div class="cab2">Agora<span class="nota">${new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</span></div>
       <div style="padding:16px 18px">
@@ -2046,13 +2157,7 @@ function vDash(){
         ${prox?`<p style="color:var(--dim);font-size:var(--fs-apoio);margin:12px 0 0 17px">Depois · <b style="color:var(--tx);font-weight:500">${esc(prox.t)}</b> às ${prox.h}</p>`:""}
       </div>
     </div>
-    <div class="secao" style="margin-bottom:0">
-      <div class="cab2">Tarefa mais difícil de hoje</div>
-      <div style="padding:16px 18px">
-        ${tarefaHoje?`<b style="font-size:var(--fs-h3);font-weight:600">${esc(tarefaHoje)}</b><p style="color:var(--dim);font-size:var(--fs-apoio);margin-top:6px">Definida na véspera. ${blocoEntregaTx()}</p>`
-        :`<p style="color:var(--dim);font-size:var(--fs-corpo)">Nenhuma tarefa definida na véspera.</p><p style="color:var(--dim);font-size:var(--fs-apoio);margin-top:6px">No encerramento de hoje, defina a de amanhã na aba Hábitos.</p>`}
-      </div>
-    </div>
+    ${sonoRapidosHTML("dashSonoRapidos")}
   </div>
   <div class="secTit">Metas do ano<button class="linkEd" data-toggleedit="meta">${metaEditAberto?"fechar":"editar"}</button></div>
   <div class="mrow">
@@ -3506,7 +3611,219 @@ function vSaude(){
     </div>
   </details>`}
 
-const V={dash:vDash,hab:vHab,devo:vDevocional,nofap:vNofap,treino:vTreino,saude:vSaude,rotina:vRotina,marcos:vMarcos,estudo:vEstudo,financas:vFinancas,config:vConfiguracoes,privacidade:vPrivacidade};
+/* ── aba Sono (portada do painel local — RECONCILIACAO →O-01) ───────────── */
+const sonoDurMin=n=>{if(!n||!n.dormiu||!n.acordou)return null;
+  let m=hm2min(n.acordou)-hm2min(n.dormiu);if(m<=0)m+=1440;return m>0&&m<1200?m:null};
+const sonoLatMin=n=>{if(!n||!n.deitou||!n.dormiu)return null;
+  let m=hm2min(n.dormiu)-hm2min(n.deitou);if(m<0)m+=1440;return m>=0&&m<360?m:null};
+const sonoDurTx=m=>m==null?"—":horasTx(m/60);
+const sonoHoraAdd=(h,delta)=>hhmmJ((hm2min(h)+delta+1440)%1440);
+const sonoNoites=()=>Object.entries(E.saude.sono.noites||{}).filter(([d,n])=>d<=hojeIso()&&n&&typeof n==="object")
+  .sort((a,b)=>b[0].localeCompare(a[0])).map(([dia,n])=>({...n,dia}));
+function sonoMediaHora(valores,noturna=false){
+  const v=valores.filter(Boolean).map(h=>{let m=hm2min(h);if(noturna&&m<720)m+=1440;return m});
+  if(!v.length)return null;return hhmmJ(Math.round(v.reduce((a,b)=>a+b,0)/v.length)%1440)}
+function sonoDesvio(valores,noturna=false){
+  const v=valores.filter(Boolean).map(h=>{let m=hm2min(h);if(noturna&&m<720)m+=1440;return m});
+  if(v.length<2)return null;const md=v.reduce((a,b)=>a+b,0)/v.length;
+  return Math.round(Math.sqrt(v.reduce((a,b)=>a+(b-md)**2,0)/v.length))}
+const sonoQualTx=q=>({cansado:"Cansado",normal:"Normal",bem:"Bem"}[q]||"Não informou");
+const sonoOrigemTx=o=>o==="sleepcycle"?"Sleep Cycle / iPhone":o==="mac"?"Mac":"Manual";
+
+function abrirModalSono(titulo,conteudo){
+  document.querySelector(".pvModalOv")?.remove();
+  const ov=document.createElement("div");ov.className="pvModalOv sonoModal";
+  ov.innerHTML=`<div class="pvModal"><div class="cab2">${esc(titulo)}</div>${conteudo}<div class="pvModalBts"><button class="bt ghost" data-mcancela>Cancelar</button></div></div>`;
+  const fechar=()=>ov.remove();ov.addEventListener("click",e=>{if(e.target===ov||e.target.closest("[data-mcancela]"))fechar()});
+  ov.addEventListener("keydown",e=>{if(e.key==="Escape")fechar()});document.body.appendChild(ov);ov.querySelector("input,select")?.focus()}
+function abrirModalSonoNoite(){
+  const ult=sonoNoites()[0]||null;
+  abrirModalSono(ult?"Ajustar noite":"Registrar uma noite",`<div class="sonoForm"><label>Data em que acordou<input id="sonoData" type="date" value="${ult?ult.dia:hojeIso()}"></label>
+    <label>Deitou<input id="sonoDeitou" type="time" value="${ult&&ult.deitou||""}"></label><label>Dormiu<input id="sonoDormiu" type="time" value="${ult&&ult.dormiu||""}"></label>
+    <label>Acordou<input id="sonoAcordou" type="time" value="${ult&&ult.acordou||""}"></label>
+    <label>Como acordou<select id="sonoQualidade"><option value="">Não informar</option><option value="cansado" ${ult&&ult.qualidade==="cansado"?"selected":""}>Cansado</option><option value="normal" ${ult&&ult.qualidade==="normal"?"selected":""}>Normal</option><option value="bem" ${ult&&ult.qualidade==="bem"?"selected":""}>Bem</option></select></label>
+    <label>Origem<select id="sonoOrigem"><option value="manual" ${!ult||ult.origem!=="sleepcycle"?"selected":""}>Manual</option><option value="sleepcycle" ${ult&&ult.origem==="sleepcycle"?"selected":""}>Sleep Cycle / iPhone</option></select></label>
+    <div class="sonoFormAcoes"><button class="bt" data-sono-salvar="1">Guardar noite</button>${ult?`<button class="bt ghost" data-sono-apagar="${ult.dia}">Apagar registro</button>`:""}<span class="nota">Ajuste os horários reais desta noite.</span></div></div>`)}
+function abrirModalSonoConfig(){const m=E.saude.sono.meta;
+  abrirModalSono("Ajustar ciclo circadiano",`<div class="sonoForm"><label>Dormir<input id="sonoMetaDormir" type="time" value="${m.dormir}"></label><label>Acordar<input id="sonoMetaAcordar" type="time" value="${m.acordar}"></label>
+    <label>Janela para acordar<input id="sonoMetaJanela" type="number" min="10" max="90" step="5" value="${+m.janela||30}"></label><label>Limite da cafeína<input id="sonoMetaCafe" type="time" value="${m.cafeina}"></label>
+    <div class="sonoFormAcoes"><button class="bt" data-sono-meta-salvar="1">Guardar horários</button><span class="nota">A janela termina no horário escolhido para acordar.</span></div></div>`)}
+function abrirModalSonoCafe(){const so=E.saude.sono,h=hojeIso(),lista=Array.isArray(so.cafeina[h])?so.cafeina[h]:[];
+  abrirModalSono("Informar cafeína",`<div class="sonoForm"><label>Horário<input id="sonoCafeHora" type="time" value="${agoraHHMM()}"></label><label>Volume em ml<input id="sonoCafeMl" type="number" min="1" max="1000" value="${+so.meta.cafeinaDoseMl||200}"></label><label>Cafeína estimada em mg<input id="sonoCafeMg" type="number" min="1" max="1000" value="${+so.meta.cafeinaDoseMg||80}"></label>
+    <div class="sonoFormAcoes"><button class="bt" data-sono-cafe-salvar="1">Adicionar xícara</button><span class="nota">Limite: ${+so.meta.cafeinaMaxMg||200} mg · até ${so.meta.cafeina}</span></div></div>
+    ${lista.length?`<div class="sonoLista">${lista.map((c,i)=>`<div class="sonoLinha"><time>${c.hora}</time><b>${c.mg} mg</b><span>${+c.ml||+so.meta.cafeinaDoseMl||200} ml</span><button data-sono-cafe-apagar="${h}|${i}">×</button></div>`).join("")}</div>`:""}`)}
+function abrirModalSonoAgua(){const so=E.saude.sono,h=hojeIso(),ml=+so.agua[h]||0;
+  abrirModalSono("Ajustar água de hoje",`<div class="sonoForm"><label class="sonoFormLargo">Total em ml<input id="sonoAguaMl" type="number" min="0" max="10000" step="50" value="${ml}"></label>
+    <div class="sonoFormAcoes"><button class="bt" data-sono-agua-salvar="1">Guardar total</button><span class="nota">Meta atual: ${+so.meta.agua||2000} ml</span></div></div>`)}
+
+function vSono(){
+  const so=E.saude.sono,meta=so.meta,noites=sonoNoites(),ult=noites.find(n=>sonoDurMin(n)!=null)||null;
+  const dur=sonoDurMin(ult),lat=sonoLatMin(ult);
+  const rast=so.rastreio&&so.rastreio.inicio?so.rastreio:null,rastDt=rast?new Date(rast.inicio):null;
+  const rastMin=rast&&Number.isFinite(rastDt.getTime())?Math.max(0,Math.floor((Date.now()-rastDt.getTime())/60000)):0;
+  const seg=new Date(hoje().getTime()-((hoje().getDay()+6)%7)*DIA_MS);
+  const nomes=["seg","ter","qua","qui","sex","sáb","dom"];
+  const semana=[...Array(7)].map((_,i)=>{const dia=iso(new Date(seg.getTime()+i*DIA_MS));
+    const n=(so.noites||{})[dia];return{dia,n,dur:sonoDurMin(n)}});
+  const comDur=semana.filter(x=>x.dur!=null),mediaDur=comDur.length?Math.round(comDur.reduce((a,b)=>a+b.dur,0)/comDur.length):null;
+  const dAcordar=sonoDesvio(comDur.map(x=>x.n.acordou));
+  const dDormir=sonoDesvio(comDur.map(x=>x.n.dormiu),true);
+  const reg=Math.max(dAcordar||0,dDormir||0),regTx=comDur.length<2?"precisa de 2 noites":reg<=30?"horários estáveis":reg<=60?"variação moderada":"horários irregulares";
+  const janelaIni=sonoHoraAdd(meta.acordar,-Math.max(10,+meta.janela||30));
+  const ag=new Date(),agMin=ag.getHours()*60+ag.getMinutes();
+  const ciclo=[["Acordar",meta.acordar,"janela "+janelaIni+"–"+meta.acordar],
+    ["Luz do dia",sonoHoraAdd(meta.acordar,30),"30 min depois"],["Cortar cafeína",meta.cafeina,"limite pessoal"],
+    ["Desacelerar",sonoHoraAdd(meta.dormir,-45),"luz baixa"],["Dormir",meta.dormir,"hora planejada"]];
+  let prox=ciclo.findIndex(x=>hm2min(x[1])>agMin);if(prox<0)prox=ciclo.length;
+  const jornada=ult?
+    [["Dormiu",ult.dormiu||"—","início da última noite",true],["Acordou",ult.acordou||"—","fim da última noite",true],
+      ...ciclo.slice(1).map(([t,h,d])=>[t,h,d,hm2min(h)<=agMin])]:
+    ciclo.map(([t,h,d],i)=>[t,h,d,i<prox]);
+  const jornadaAt=jornada.findIndex(x=>!x[3]);
+
+  return`<div class="cabecalho"><h1>Sono</h1>${pillsTopo()}</div>
+  <div class="sub" style="margin-bottom:28px">${rast?`Rastreamento iniciado às ${rast.hora||agoraHHMM()}. Toque em “Acordei agora” quando levantar.`:`Sua janela de sono começa às ${sonoHoraAdd(meta.dormir,-45)}. Hoje, o melhor ajuste é iniciar a desaceleração 45 minutos antes.`}</div>
+
+  <div class="trHoje" style="margin-bottom:28px">
+    <div class="trTexto"><span class="selo"><i style="background:var(--ok)"></i>${rast?"Sono em andamento":"Amanhã"}</span>
+      <div class="trGrupo">${rast?"Medindo seu sono":"Janela ideal para acordar"}</div>
+      <p id="sonoRastreioSub" style="font-size:var(--fs-apoio);color:var(--dim);margin:2px 0 0">${rast?`Começou às ${rast.hora||"—"} · ${sonoDurTx(rastMin)} decorridas`:`Entre ${janelaIni} e ${meta.acordar} · dormir às ${meta.dormir}`}</p>
+      <div class="dvBts" style="margin-top:20px"><button class="bt" data-sono-rastrear="1">${rast?"Acordei agora":"Indo dormir agora"}</button><button class="bt ghost" data-sono-foco="1">Outro horário</button></div>
+    </div>
+    <div class="trCorpo"><div class="sonoRelogio">${rast?
+      `<svg class="sonoAstro lua" viewBox="0 0 40 36" aria-hidden="true"><path d="M27 5a13 13 0 1 0 8 20A14 14 0 0 1 27 5Z"/></svg>`:
+      `<svg class="sonoAstro" viewBox="0 0 60 38" aria-hidden="true"><path d="M8 30h44M18 30a12 12 0 0 1 24 0M30 5v6M12 14l5 5M48 14l-5 5"/></svg>`}
+      <b id="sonoRastreioNum">${rast?sonoDurTx(rastMin):janelaIni}</b><span>${rast?"sono decorridas":`até ${meta.acordar}<br>janela de acordar`}</span></div></div>
+  </div>
+
+  <div class="secao"><div class="cab2"><div class="sonoCabTitulo">Jornada do sono<small>Por ciclo circadiano</small></div><span class="nota">${ult?`${esc(sonoOrigemTx(ult.origem))}${dur!=null?" · "+sonoDurTx(dur):""}`:"sono + ritmo de hoje"}</span></div>
+    <div class="jornStep jjSemRisco">${jornada.map(([t,h,d,done],i)=>`<div class="jItem ${done?"done":i===jornadaAt?"at":""}" title="${esc(d)}"><span class="jDot ${done?"done":i===jornadaAt?"at":""}"></span><b>${esc(t)}</b><i>${h}</i></div>`).join("")}</div>
+    ${ult?`<div class="sonoGrid"><div class="sonoMetrica"><span>Na cama</span><b>${ult.deitou||"—"}</b><i>início do registro</i></div>
+      <div class="sonoMetrica"><span>Adormeceu</span><b>${ult.dormiu||"—"}</b><i>${lat!=null?lat+" min para dormir":"sem latência"}</i></div>
+      <div class="sonoMetrica"><span>Acordou</span><b>${ult.acordou||"—"}</b><i>${ult.acordou&&hm2min(ult.acordou)>=hm2min(janelaIni)&&hm2min(ult.acordou)<=hm2min(meta.acordar)?"dentro da janela":"compare com a janela"}</i></div>
+      <div class="sonoMetrica"><span>Como acordou</span><b>${sonoQualTx(ult.qualidade)}</b><i>percepção pessoal</i></div></div>`:""}</div>
+
+  <div class="duas" style="margin-bottom:28px;align-items:stretch">
+    <div class="secao" style="margin-bottom:0"><div class="cab2">Relatório da semana<span class="nota">${comDur.length} de 7 noites · fecha domingo</span></div>
+      <div class="sonoSemana">${semana.map((x,i)=>`<div class="sonoDia ${x.dia===hojeIso()?"hj":""}"><div class="sonoBarra"><i style="height:${x.dur!=null?Math.min(100,x.dur/600*100):0}%"></i></div><b>${nomes[i]}</b></div>`).join("")}</div>
+    </div>
+    <div class="secao sonoResumoCard"><div class="cab2">Resumo da semana<span class="nota">seus quatro marcadores</span></div>
+      <div class="sonoResumoGrid"><div class="sonoMetrica"><span>Média</span><b>${sonoDurTx(mediaDur)}</b><i>${comDur.length?"sono por noite":"sem registros"}</i></div>
+        <div class="sonoMetrica"><span>Regularidade</span><b>${comDur.length>1?"±"+reg+" min":"—"}</b><i>${regTx}</i></div>
+        <div class="sonoMetrica"><span>Média ao dormir</span><b>${sonoMediaHora(comDur.map(x=>x.n.dormiu),true)||"—"}</b><i>esta semana</i></div>
+        <div class="sonoMetrica"><span>Média ao acordar</span><b>${sonoMediaHora(comDur.map(x=>x.n.acordou))||"—"}</b><i>esta semana</i></div></div>
+    </div>
+  </div>`}
+
+/* ações da aba Sono e dos cards rápidos */
+document.addEventListener("click",ev=>{
+  if(ev.target.closest("[data-sono-rastrear]")){
+    const so=E.saude.sono,ag=new Date();
+    if(!so.rastreio||!so.rastreio.inicio){
+      so.rastreio={inicio:ag.toISOString(),hora:agoraHHMM()};salvar();pintar();
+      toast('<span class="tok">✓</span> Sono iniciado · toque em “Acordei agora” ao levantar');return}
+    const ini=new Date(so.rastreio.inicio);
+    if(!Number.isFinite(ini.getTime())){so.rastreio=null;salvar();pintar();toast('<span class="terr">Rastreamento reiniciado.</span> Tente novamente.');return}
+    const horaIni=String(ini.getHours()).padStart(2,"0")+":"+String(ini.getMinutes()).padStart(2,"0"),horaFim=agoraHHMM(),dia=hojeIso();
+    const anterior=so.noites[dia]||{};
+    so.noites[dia]={...anterior,deitou:horaIni,dormiu:horaIni,acordou:horaFim,qualidade:anterior.qualidade||"",origem:"painel",inicio:so.rastreio.inicio,fim:ag.toISOString()};
+    so.rastreio=null;salvar();pintar();toast(`<span class="tok">✓</span> Noite registrada · ${horaIni} → ${horaFim}`);return}
+  if(ev.target.closest("[data-sono-foco]")){
+    abrirModalSonoNoite();return}
+  if(ev.target.closest("[data-sono-config]")){
+    abrirModalSonoConfig();return}
+  if(ev.target.closest("[data-sono-cafe-editar]")){abrirModalSonoCafe();return}
+  if(ev.target.closest("[data-sono-agua-mais]")){
+    const h=hojeIso();E.saude.sono.agua[h]=(+E.saude.sono.agua[h]||0)+250;salvar();pintar();toast('<span class="tok">✓</span> Água · +250 ml');return}
+  if(ev.target.closest("[data-sono-agua-editar]")){abrirModalSonoAgua();return}
+  if(ev.target.closest("[data-sono-salvar]")){
+    const dia=$("#sonoData")?.value,deitou=normHora($("#sonoDeitou")?.value||""),
+      dormiu=normHora($("#sonoDormiu")?.value||""),acordou=normHora($("#sonoAcordou")?.value||"");
+    if(!dia||!dormiu||!acordou){toast('<span class="terr">Faltam dados.</span> Informe quando dormiu e quando acordou.');return}
+    if(dia>hojeIso()){toast('<span class="terr">A data ainda não chegou.</span> Use o dia em que você acordou.');return}
+    const n={deitou:deitou||dormiu,dormiu,acordou,qualidade:$("#sonoQualidade")?.value||"",origem:$("#sonoOrigem")?.value||"manual"};
+    E.saude.sono.noites[dia]=n;document.querySelector(".pvModalOv")?.remove();salvar();pintar();toast(`<span class="tok">✓</span> Noite de ${fmtCurta(deIso(dia))} guardada`);return}
+  const sad=ev.target.closest("[data-sono-apagar]");
+  if(sad){const dia=sad.dataset.sonoApagar;if(confirm(`Apagar o registro de sono de ${fmtCurta(deIso(dia))}?`)){
+      delete E.saude.sono.noites[dia];document.querySelector(".pvModalOv")?.remove();salvar();pintar();toast('<span class="terr">✕</span> Registro de sono apagado')}return}
+  if(ev.target.closest("[data-sono-meta-salvar]")){
+    const dormir=normHora($("#sonoMetaDormir")?.value||""),acordar=normHora($("#sonoMetaAcordar")?.value||""),cafeina=normHora($("#sonoMetaCafe")?.value||"");
+    const janela=Math.max(10,Math.min(90,+($("#sonoMetaJanela")?.value||30)));
+    if(!dormir||!acordar||!cafeina){toast('<span class="terr">Revise os horários.</span>');return}
+    E.saude.sono.meta={...E.saude.sono.meta,dormir,acordar,cafeina,janela};document.querySelector(".pvModalOv")?.remove();salvar();pintar();toast('<span class="tok">✓</span> Ciclo circadiano atualizado');return}
+  if(ev.target.closest("[data-sono-cafe-salvar]")){
+    const hora=normHora($("#sonoCafeHora")?.value||""),mg=Math.round(+($("#sonoCafeMg")?.value||0));
+    if(!hora||mg<1){toast('<span class="terr">Informe o horário e os mg.</span>');return}
+    const dia=hojeIso(),lista=E.saude.sono.cafeina[dia]=Array.isArray(E.saude.sono.cafeina[dia])?E.saude.sono.cafeina[dia]:[];
+    lista.push({hora,mg});lista.sort((a,b)=>a.hora.localeCompare(b.hora));document.querySelector(".pvModalOv")?.remove();salvar();pintar();
+    toast(`<span class="tok">✓</span> Cafeína · ${mg} mg às ${hora}`);return}
+  const scd=ev.target.closest("[data-sono-cafe-apagar]");
+  if(scd){const[dia,ix]=scd.dataset.sonoCafeApagar.split("|"),lista=E.saude.sono.cafeina[dia]||[];lista.splice(+ix,1);
+    if(!lista.length)delete E.saude.sono.cafeina[dia];document.querySelector(".pvModalOv")?.remove();salvar();pintar();toast('<span class="terr">✕</span> Dose apagada');return}
+  if(ev.target.closest("[data-sono-agua-salvar]")){
+    const ml=Math.max(0,Math.min(10000,Math.round(+($("#sonoAguaMl")?.value||0))));E.saude.sono.agua[hojeIso()]=ml;
+    document.querySelector(".pvModalOv")?.remove();salvar();pintar();toast(`<span class="tok">✓</span> Água · ${ml} ml hoje`);return}
+});
+function tickSono(){
+  if(vista!=="sono"||!E.saude.sono.rastreio?.inicio)return;
+  const ini=new Date(E.saude.sono.rastreio.inicio);if(!Number.isFinite(ini.getTime()))return;
+  const m=Math.max(0,Math.floor((Date.now()-ini.getTime())/60000)),num=$("#sonoRastreioNum"),sub=$("#sonoRastreioSub");
+  if(num)num.textContent=sonoDurTx(m);if(sub)sub.textContent=`Começou às ${E.saude.sono.rastreio.hora||"—"} · ${sonoDurTx(m)} decorridas`}
+setInterval(tickSono,20000);
+
+/* ── festa/conquistas (portada do painel local — RECONCILIACAO →O-03) ──────
+   Confete Lottie DENTRO do toast — dia perfeito, recorde NoFap, meta/marco.
+   Cada conquista festeja UMA vez (localStorage.pvFestejados); na primeira
+   carga as existentes só são registradas, sem festa retroativa. */
+let jsonConfete=null,animConfete=null,confeteDoCard=false;
+async function festa(html){
+  const t=$("#toast");if(!t)return;
+  toast(`<span class="cqTx">${html||"<b>Conquista.</b>"}</span>`);
+  t.classList.add("conquista");
+  const limpar=()=>{
+    if(animConfete){try{animConfete.destroy()}catch(e){}animConfete=null}
+    t.querySelectorAll(".festaCx").forEach(n=>n.remove());
+    t.classList.remove("conquista")};
+  if(!window.lottie){setTimeout(limpar,4200);return}
+  if(!jsonConfete){
+    try{jsonConfete=await(await fetch("/static/confetti.json",{cache:"force-cache"})).json()}
+    catch(e){setTimeout(limpar,4200);return}}
+  limpar();t.classList.add("conquista");
+  const cx=document.createElement("div");cx.className="festaCx";t.appendChild(cx);
+  animConfete=lottie.loadAnimation({container:cx,renderer:"svg",loop:false,autoplay:true,
+    animationData:jsonConfete,rendererSettings:{preserveAspectRatio:"xMidYMin slice"}});
+  setTimeout(limpar,4200)}
+
+function conquistas(){
+  const l=[],h=hojeIso();
+  if(diaCompleto(h))
+    l.push({k:"perfeito:"+h,t:"<b>Dia perfeito.</b> Todos os hábitos de hoje marcados."});
+  const nfd=Math.max(0,difDias(hoje(),deIso(E.nofap.inicio))+1),rec=+E.nofap.recorde||0;
+  if(rec>0&&nfd>rec)
+    l.push({k:"nofap-recorde:"+rec,
+            t:`<b>Novo recorde no NoFap.</b> ${nfd} dias — o antigo era ${rec}.`});
+  E.metas.forEach((m,i)=>{if((+m.p||0)>=100)
+    l.push({k:"meta:"+i+":"+(m.n||""),t:`<b>Meta concluída.</b> ${m.n||"Meta "+(i+1)}`})});
+  Object.entries(E.marcos||{}).forEach(([c,v])=>{if(v)
+    l.push({k:"marco:"+c,t:"<b>Marco do Mapa concluído.</b> "+c})});
+  return l}
+
+let festejados=null;
+function checarFesta(){
+  const l=conquistas();
+  if(festejados===null){
+    const g=ls.get("pvFestejados");
+    try{festejados=new Set(g?JSON.parse(g):[])}catch(e){festejados=new Set()}
+    if(!g){
+      l.forEach(c=>festejados.add(c.k));ls.set("pvFestejados",J([...festejados]));return}}
+  const novas=l.filter(c=>!festejados.has(c.k));
+  if(!novas.length)return;
+  novas.forEach(c=>festejados.add(c.k));
+  ls.set("pvFestejados",J([...festejados]));
+  if(confeteDoCard&&novas[0].k.startsWith("perfeito:")){confeteDoCard=false;toast(novas[0].t);return}
+  festa(novas[0].t)}
+
+const V={dash:vDash,hab:vHab,devo:vDevocional,nofap:vNofap,treino:vTreino,saude:vSaude,sono:vSono,rotina:vRotina,marcos:vMarcos,estudo:vEstudo,financas:vFinancas,config:vConfiguracoes,privacidade:vPrivacidade};
 let vista=ls.get("pvVista")||"dash";
 let habEditAberto=false,promEditAberto=false,metaEditAberto=false;
 if(!(vista in V)){vista="dash";ls.del("pvVista")}
@@ -3520,6 +3837,7 @@ function pintarNav(){
        .map(([id,n])=>`<a data-v="${id}" class="${vista===id?"on":""}">${ICO[id]}<span>${n}</span></a>`).join("")}
 function pintar(){
  atualizarIndicadorNovidades();
+ try{if(MODO==="server")checarFesta()}catch(e){}   // só depois do estado real carregar — sem festa retroativa do estado vazio
  if(vista!=="dash")constelAnimou=false;
  if((vista==="devo"&&!modOn("devocional"))||(vista==="nofap"&&!modOn("nofap")))vista="dash";
  pintarNav();$("#main").innerHTML=V[vista]();
@@ -3569,6 +3887,7 @@ document.addEventListener("pointerdown",ev=>{
     const nome=(E.habitos.find(x=>x.id===id)||{}).n||id;
     const quando=s===hojeIso()?"":" · "+fmtCurta(deIso(s));
     const fechou=!antes&&diaCompleto(s);   // era o último que faltava
+    confeteDoCard=fechou;                  // segura a festa dupla do "dia perfeito"
     soltarHabito();pintar();
     toast(`${antes?'<span class="terr">✗</span>':'<span class="tok">✓</span>'} ${esc(nome)}${quando}`);
     if(fechou)confeteNoCard(s);
