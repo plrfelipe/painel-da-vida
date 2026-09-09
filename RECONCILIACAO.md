@@ -3,6 +3,12 @@
 Fonte da verdade da paridade entre os dois projetos. **Regra:** nenhuma mudança
 nova diverge sem ser anotada aqui primeiro. Ao aplicar um item, marque o status.
 
+> ## ⚖️ REGRA FIXA (Felipe, 2026-09-10)
+> **Tudo que o Felipe alterar no LOCAL vira regra no ONLINE.** O local é onde ele
+> decide; o online segue. Ao aplicar um pedido dele no local, aplicar também no
+> online **e subir** (o push continua pedindo o OK dele). Só não seguem as
+> diferenças estruturais listadas no fim deste documento.
+
 - **LOCAL** (privado): `/Applications/Documentos/PROJETOS/painel da vida/` — `index.html` inline + `server.py`, dados em `dados.json`.
 - **ONLINE** (produto): `~/Documents/Codex/2026-09-04/o-x20/outputs/painel-web/` — `index.html` + módulos (`panel-features.js`, `onboarding.js`, `account.js`, `editar.js`…), dados no Supabase.
 
@@ -36,6 +42,7 @@ nova diverge sem ser anotada aqui primeiro. Ao aplicar um item, marque o status.
 | →L-04 | **Treino editável** — modal de exercícios/séries, arrastar dia, meta de peso, "+ pesagem" | `abrirModalTreino`, `moverTreino`, `data-pesometa`, `data-pesonovo` | Portado. A constante `TREINOS` virou **semente** do `E.treinos` (`garanteTreinos`); exercício deixou de ser texto e virou `{n,s}`. Modal com nome/dia/exercícios+séries, arrastar para trocar de dia, meta de peso editável e "+ pesagem". Sem questionário: os modelos vêm do próprio `TREINOS`. Testado: modal, add exercício, mover dia | ✅ FEITO 2026-09-10 |
 | →L-05 | **Lembretes de bloco + avisos no canto** | `panel-features.js` (`mostrarLembrete`, `verificarLembretes` 10s, `lembreteBotao`, `#pvReminderAlerts`) | Portado inteiro para o local (chip por bloco, `pvDialog` com horário+dias, som, notificação do navegador, snooze 10 min, cartão no canto, painel em Configurações). `PanelCore.due/time` viraram `pvNaHora`/`pvHoraOk` locais; `E.lembretes` no `normalizar()`. Testado: salvar lembrete, cartão, disparo no minuto certo sem repetir | ✅ FEITO 2026-09-10 |
 | →L-06 | **Cards recolhíveis + player recolhível** — Autoavaliação, Mantra, Oração | `pvFoldCard`/`pvCardToggle`/`pvOracaoToggle`, `pvAudioBotao` | Portado (wrappers + CSS + listener dedicado). Reusa o áudio próprio do local (não importou `pvAudioBotao`); pref em `E.preferencias.cardsOcultos`/`oracaoOculta` via `salvar()`. Oração agora nasce visível. Verificado no DOM (recolhe/expande/persiste, áudio não é toggle) | ✅ FEITO 2026-09-10 |
+| FIX-06 | **Cabeçalho do card recolhível só respondia no texto do título** (28% da largura) | — | Port do →L-06 ficou incompleto: trouxe o `data-cardheader` no HTML mas não o *fallback* do online que faz o cabeçalho inteiro alternar (menos botões). Corrigido no LOCAL; o online já tinha em `panel-features.js` | ✅ FEITO 2026-09-10 |
 | →L-07 | **Tag "HOJE"** no card do dia (Hábitos) + **apagar nota individual** do diário | O2117; `notaControles` ×, `pvEditable` O2149 | Portados (tag no `hcTop`, botão `×` com `pvEditable`/`pvNotaExcluir` + handler com confirmação). Testado: apaga só a nota, hábitos e horários do dia ficam | ✅ FEITO 2026-09-10 |
 | →L-08 | **"Ritual das 21h" dinâmico** (do bloco de encerramento) | `rotinaAtual()` O2128 | Portado com `hTx()` lendo o bloco "Encerramento" da `ROTINA` do local (o local não tem rotina editável) | ✅ FEITO 2026-09-10 |
 | →L-09 | **Rotina: todo bloco marcável + histórico abaixo + chip Lembrete por bloco** | O2208, `data-blocolembrete` | Felipe decidiu em 10/09: **"quero como o online"** — revoga o pedido de 04/09 ("só a barra AO VIVO") e restaura o Histórico, agora ABAIXO da tabela. Os 3 pontos aplicados: 13 blocos marcáveis, 13 chips de lembrete, Histórico abaixo. Verificado no DOM | ✅ FEITO 2026-09-10 |
@@ -44,6 +51,10 @@ nova diverge sem ser anotada aqui primeiro. Ao aplicar um item, marque o status.
 | →L-11 | **Jejum configurável** — janela/jantar/dormir/regras dinâmicos | `jantarMin()`, `E.perfil.dormir`, `regrasJejum()` O3387/3484 | Portado com uma melhoria sobre o online: em vez de criar `E.perfil.dormir`, a hora de dormir vem do **ciclo circadiano da aba Sono** (`E.saude.sono.meta.dormir`, editável), e o jantar vem do bloco "Jantar" da `ROTINA`. `JEJUM_REGRAS` → `regrasJejum()`; janela, "fecha a janela" e "na cama" deixaram de ser texto fixo. Testado: mudar o dormir propaga em regra, detalhe e jornada | ✅ FEITO 2026-09-10 |
 | →L-12 | **Livros: adicionar/editar** | `data-livronovo`, `abrirModalLivro`, `data-livroedit` | Portado em versão adaptada: "+ livro" e "Editar" com título/autor/páginas/prateleira/status/capa. **Sem o upload de PDF do online** — no local o PDF é caminho no Mac (`b.arq`) e continua assim. `BIBLIOTECA_INICIAL` não portada (o local já vem com 22 livros). Testado: criar → renomear → apagar | ✅ FEITO 2026-09-10 |
 | →L-13 | **Metas do ano categorizadas** (`META_CATEGORIAS` + `metaCategoria`) | O2057–2063 | Portado junto com o →L-01: cada card mostra a área (Intelectual/Renda/Patrimônio/Corpo), inferida pelo nome quando não definida, e a área é escolhível no editor | ✅ FEITO 2026-09-10 |
+
+| FIX-07 | **Metas do ano sem categorias** (pedido do Felipe 10/09) | — | Desfaz o →L-13 na tela: o card volta a mostrar só o nome da meta e o editor perde o campo "Área". No LOCAL o código morto (`META_CATEGORIAS`, `metaCategoria`, `.metaNome`) foi removido; no ONLINE a função **fica**, porque as Finanças a usam para achar as metas de renda e patrimônio. Aplicado nos dois | ✅ FEITO 2026-09-10 |
+| FIX-08 | **"Depois · <próximo bloco>" removido do card Agora** (pedido do Felipe 10/09) | — | Aplicado nos dois | ✅ FEITO 2026-09-10 |
+| FIX-09 | **Botões dos blocos apareciam sempre** | — | Erro meu no port do →L-09: trouxe o HTML mas não a regra de opacidade do online. Agora ficam ocultos e surgem no hover, no foco ou na linha do bloco atual. Também troquei a largura fixa de 108px por `min-width` **só no LOCAL**, porque lá os rótulos são longos ("Fiz o devocional agora") e cortavam. No ONLINE a largura fixa fica: os rótulos de lá são curtos ("Fiz", "Comecei") e há um teste (`test_features.cjs`) que trava essa dimensão de propósito | ✅ FEITO 2026-09-10 |
 
 ## B. Portar LOCAL → ONLINE (features que o online não tem)
 

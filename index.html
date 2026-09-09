@@ -190,7 +190,6 @@ h1{font-size:var(--fs-h1);font-weight:590;letter-spacing:.01em;color:var(--tx);m
 .mcard b{font-size:var(--fs-h3);font-weight:600;color:var(--tx);letter-spacing:-.01em;margin-top:6px}
 .mcard p{font-size:var(--fs-apoio);color:var(--dim);margin-top:6px;line-height:1.45}
 .mcard .mnum{font-size:var(--fs-num);font-weight:650;font-variant-numeric:tabular-nums;margin-top:6px}
-.mcard .metaNome{display:block;color:var(--tx);font-size:var(--fs-corpo);font-weight:500;line-height:1.35;margin-top:6px}
 .mcard .mbar{margin-top:auto;padding-top:12px}
 .scard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 18px}
 .scard b{font-size:var(--fs-corpo);font-weight:600;display:block;margin-bottom:5px}
@@ -1395,6 +1394,8 @@ function metaInfo(mt,ix){
       return{p,d:`${String(peso).replace(".",",")} kg agora`}}
     return{p:mt.p||0,d:peso?`${String(peso).replace(".",",")} kg agora`:""}}
   return{p:mt.p||0,d:""}}
+/* Categorias saíram da tela (regra do Felipe, 10/09) — a função continua
+   porque as Finanças usam para achar as metas de renda e patrimônio. */
 const META_CATEGORIAS={intelectual:"Intelectual / espiritual",renda:"Renda mensal",patrimonio:"Patrimônio",corpo:"Corpo"};
 function metaCategoria(mt,i){
  const c=mt.c;if(META_CATEGORIAS[c])return c;
@@ -2157,17 +2158,16 @@ function vDash(){
       <div style="padding:16px 18px">
         <div style="display:flex;align-items:center;gap:10px"><span class="dot on"></span><b style="font-size:var(--fs-h3)">${esc(atual.t)}</b><span style="color:var(--dim);font-size:var(--fs-apoio);font-variant-numeric:tabular-nums">${atual.h}</span></div>
         <p style="color:var(--dim);font-size:var(--fs-apoio);margin:6px 0 0 17px">${esc(atual.d)}</p>
-        ${prox?`<p style="color:var(--dim);font-size:var(--fs-apoio);margin:12px 0 0 17px">Depois · <b style="color:var(--tx);font-weight:500">${esc(prox.t)}</b> às ${prox.h}</p>`:""}
       </div>
     </div>
     ${sonoRapidosHTML("dashSonoRapidos")}
   </div>
   <div class="secTit">Metas do ano<button class="linkEd" data-toggleedit="meta">${metaEditAberto?"fechar":"editar"}</button></div>
   <div class="mrow">
-    ${E.metas.map((mt,i)=>{const mi=metaInfo(mt,i),cat=metaCategoria(mt,i);return`<div class="mcard"><span class="l2">${META_CATEGORIAS[cat]}</span><span class="metaNome">${esc(mt.n)}</span><b class="mnum">${mi.p}%</b>${mi.d?`<span class="l2" style="text-transform:none;letter-spacing:0">${mi.d}</span>`:""}<div class="mbar">${barra(mi.p,mi.p>0&&mi.p<100)}</div></div>`}).join("")}
+    ${E.metas.map((mt,i)=>{const mi=metaInfo(mt,i);return`<div class="mcard"><span class="l2">${esc(mt.n)}</span><b class="mnum">${mi.p}%</b>${mi.d?`<span class="l2" style="text-transform:none;letter-spacing:0">${mi.d}</span>`:""}<div class="mbar">${barra(mi.p,mi.p>0&&mi.p<100)}</div></div>`}).join("")}
   </div>
   ${metaEditAberto?`<div class="secao" style="margin-bottom:24px"><div style="padding:6px 0">${Edit.lista({itens:E.metas,
-      campos:[{k:"c",r:"Área",tipo:"opcoes",opcoes:Object.entries(META_CATEGORIAS).map(([v,n])=>({v,n}))},{k:"n",r:"Meta",largo:1,ph:"Ex.: Ler 12 livros"},{k:"p",r:"% concluído (as automáticas ignoram)",tipo:"number"}],
+      campos:[{k:"n",r:"Meta",largo:1,ph:"Ex.: Ler 12 livros"},{k:"p",r:"% concluído (as automáticas ignoram)",tipo:"number"}],
       aoMudar:m=>{E.metas.forEach(x=>{x.p=Math.max(0,Math.min(100,+x.p||0))});if(m)salvar();pintar()},add:"adicionar meta"})}</div></div>`:""}
   <div class="secTit">As três alavancas</div>
   <div class="mrow">
