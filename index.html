@@ -1986,27 +1986,27 @@ function saudacoesPossiveis(){
   const L=[];
   const add=(...ts)=>ts.forEach(t=>L.push(F(t)));
 
-  if(h<5)      add("Ainda de pé, {n}?","Acordado até tarde, {n}?","A madrugada é sua, {n}.","Silêncio total, {n}. Aproveite.");
-  else if(h<8) add("Cedo assim, {n}.","{n}, você chegou antes do mundo.","Bom dia, {n}.","O dia é seu, {n} — chegou primeiro.");
-  else if(h<12)add("Bom dia, {n}.","Manhã na mão, {n}.","De pé, {n}.","{n}, a parte que rende é agora.");
-  else if(h<18)add("Boa tarde, {n}.","Metade do dia foi, {n}.","Segue firme, {n}.","Ainda dá tempo, {n}.");
-  else if(h<22)add("Boa noite, {n}.","Dia quase fechado, {n}.","Hora de encerrar bem, {n}.","Boa noite, {n}. O que faltou?");
-  else         add("Já é tarde, {n}.","A cama está chamando, {n}.","Fecha o dia, {n}.","Amanhã começa hoje, {n}.");
+  if(h<5)      add("Acordado até tarde, {n}?","Ainda de pé, {n}?","Boa madrugada, {n}.","Trabalhando tarde, {n}?");
+  else if(h<8) add("Bom dia, {n}.","De pé cedo, {n}?","Começando cedo hoje, {n}?","Bom dia bem cedo, {n}.");
+  else if(h<12)add("Bom dia, {n}.","Como vai, {n}?","Bom dia. Como está o dia, {n}?","Pronto quando você estiver, {n}.");
+  else if(h<18)add("Boa tarde, {n}.","Como está indo, {n}?","De volta, {n}?","Boa tarde. Tudo certo, {n}?");
+  else if(h<22)add("Boa noite, {n}.","Como foi o dia, {n}?","Fechando o dia, {n}?","Boa noite. Tudo certo, {n}?");
+  else         add("Boa noite, {n}.","Já é tarde, {n}.","Ficando até tarde, {n}?","Hora de descansar, {n}?");
 
   if(dp>=1&&dp<=DIAS_PLANO){
-    if(dp===1)add("Dia 1. Começou, {n}.");
-    else if(dp%10===0)add("{n}, dia "+dp+". Dois dígitos redondos.");
-    if(dp>=DIAS_PLANO-7)add("Reta final, {n}: dia "+dp+" de "+DIAS_PLANO+".");
+    if(dp===1)add("Dia 1 de "+DIAS_PLANO+", {n}.");
+    else if(dp%10===0)add("{n}, dia "+dp+" de "+DIAS_PLANO+".");
+    if(dp>=DIAS_PLANO-7)add("Dia "+dp+" de "+DIAS_PLANO+", {n}. Reta final.");
   }
-  if(total&&feitos===total)add("Dia fechado, {n}. Todos os hábitos.","Nada pendente hoje, {n}.");
-  else if(total&&feitos===0&&h>=12)add("Nenhum hábito marcado ainda, {n}.","O dia anda, {n}.");
-  else if(total&&feitos===total-1)add("Falta um só, {n}.","{n}, um hábito para fechar o dia.");
+  if(total&&feitos===total)add("Tudo marcado hoje, {n}.","Dia fechado, {n}.");
+  else if(total&&feitos===0&&h>=12)add("Nenhum hábito marcado ainda, {n}.","Nada marcado hoje ainda, {n}.");
+  else if(total&&feitos===total-1)add("Falta um hábito, {n}.","{n}, falta um para fechar o dia.");
   if(modOn("nofap")){
     const nfd=Math.max(0,difDias(hoje(),deIso(E.nofap.inicio))+1);
-    if(nfd>=7&&nfd%7===0)add("{n}, são "+(nfd/7)+(nfd===7?" semana":" semanas")+" de reboot.");
+    if(nfd>=7&&nfd%7===0)add("{n}, "+(nfd/7)+(nfd===7?" semana":" semanas")+" de reboot.");
   }
-  if(dsem===1&&h>=5&&h<12)add("Segunda, {n}. Recomeça o ciclo.");
-  if(dsem===0&&h>=12)add("Domingo, {n}. Descanso também é plano.");
+  if(dsem===1&&h>=5&&h<12)add("Segunda-feira, {n}.");
+  if(dsem===0&&h>=12)add("Domingo, {n}.");
   return L}
 
 function fraseDoDia(){
