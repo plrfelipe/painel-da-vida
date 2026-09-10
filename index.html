@@ -2009,11 +2009,6 @@ function saudacoesPossiveis(){
     const nfd=Math.max(0,difDias(hoje(),deIso(E.nofap.inicio))+1);
     if(nfd>=7&&nfd%7===0)add("{n}, "+(nfd/7)+(nfd===7?" semana":" semanas")+" de reboot.");
   }
-  const metaQuase=E.metas.map((mt,i)=>({n:mt.n,p:metaInfo(mt,i).p}))
-    .filter(x=>x.p>=80&&x.p<100).sort((a,b)=>b.p-a.p)[0];
-  if(metaQuase)add("{n}, \""+metaQuase.n+"\" está em "+metaQuase.p+"%. Quase lá.",
-    "Faltam "+(100-metaQuase.p)+"% para \""+metaQuase.n+"\", {n}. Hoje conta.");
-
   if(dsem===1&&h>=5&&h<12)add("Segunda-feira, {n}.");
   if(dsem===0&&h>=12)add("Domingo, {n}.");
   return L}
