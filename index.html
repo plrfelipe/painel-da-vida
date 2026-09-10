@@ -140,17 +140,17 @@ body.min .contaMenu:not([hidden]){display:flex;left:64px}
 main{margin-left:var(--w);transition:margin-left .18s ease;flex:1;min-width:0;padding:30px 33px;max-width:1200px}
 h1{font-size:var(--fs-h1);font-weight:590;letter-spacing:.01em;color:var(--tx);margin-bottom:21px}
 .sub{color:var(--dim);font-size:var(--fs-corpo);margin-bottom:30px}
-.cabecalho{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.cabecalho{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px}
 .cabecalho h1{margin-bottom:0}
-.tbar{display:flex;gap:10px;flex:none;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.tbar{display:flex;gap:10px;flex:0 1 auto;min-width:0;align-items:center;justify-content:flex-end;flex-wrap:wrap}
 .tpill{border:1px solid var(--line);border-radius:var(--r-pill);padding:5px 13px;font-size:var(--fs-apoio);color:var(--tx);
   display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tpillConta{background:transparent;font-family:inherit;line-height:inherit;letter-spacing:inherit;cursor:pointer;transition:border-color .15s,background .15s}
 .tpillConta:hover{border-color:var(--w32);background:var(--navHover)}
-.tpillAtualizar{width:30px;height:30px;padding:0;justify-content:center;background:transparent;cursor:pointer;font:inherit;transition:border-color .15s,color .15s,transform .15s}
+.tpillAtualizar{width:30px;height:30px;flex:none;padding:0;justify-content:center;background:transparent;cursor:pointer;font:inherit;transition:border-color .15s,color .15s,transform .15s}
 .tpillAtualizar:hover{border-color:var(--w32);color:var(--ok)}
 .tpillAtualizar:active{transform:scale(.94)}
-.tpillAtualizar svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tpillAtualizar svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tpillAtualizar.girando svg{animation:giraAtualizar .8s linear infinite}
 @keyframes giraAtualizar{to{transform:rotate(360deg)}}
 .tpill i{width:7px;height:7px;border-radius:50%;background:var(--dim);display:inline-block}
@@ -1975,34 +1975,38 @@ function arco(cx,cy,r,g1,g2){const[x1,y1]=pol(cx,cy,r,g1),[x2,y2]=pol(cx,cy,r,g2
    hábitos de hoje, sequência do reboot, dia da semana) + sorteio que troca
    a cada visita sem repetir a anterior. */
 function saudacoesPossiveis(){
-  const primeiro=(USUARIO_NOME&&USUARIO_NOME!=="Minha conta"?USUARIO_NOME.split(/\s+/)[0]:"");
-  const voc=primeiro?", "+primeiro:"";            // vocativo só quando há nome
+  const nome=(USUARIO_NOME&&USUARIO_NOME!=="Minha conta"?USUARIO_NOME.split(/\s+/)[0]:"");
   const ag=new Date(),h=ag.getHours(),dsem=ag.getDay();
   const hIso=hojeIso(),feitos=nHabitos(hIso),total=E.habitos.length;
   const dp=diaPlano();
+  /* {n} é o nome. Sem nome, o vocativo some e a frase segue de pé. */
+  const F=t=>(nome?t.replace(/\{n\}/g,nome)
+                  :t.replace(/,\s*\{n\}/g,"").replace(/\{n\},\s*/g,"").replace(/\{n\}/g,""))
+              .replace(/^./,c=>c.toUpperCase());
   const L=[];
+  const add=(...ts)=>ts.forEach(t=>L.push(F(t)));
 
-  if(h<5)      L.push("Ainda de pé"+voc+"?","Acordado até tarde"+voc+"?","A madrugada é sua.","Silêncio total. Aproveite.");
-  else if(h<8) L.push("Cedo assim"+voc+".","Antes do mundo acordar.","Bom dia"+voc+".","O dia é seu — chegou primeiro.");
-  else if(h<12)L.push("Bom dia"+voc+".","Manhã na mão.","De pé"+voc+".","A parte que rende é agora.");
-  else if(h<18)L.push("Boa tarde"+voc+".","Metade do dia foi.","Segue firme"+voc+".","Ainda dá tempo.");
-  else if(h<22)L.push("Boa noite"+voc+".","Dia quase fechado.","Hora de encerrar bem.","Boa noite. O que faltou?");
-  else         L.push("Já é tarde"+voc+".","A cama está chamando.","Fecha o dia"+voc+".","Amanhã começa hoje.");
+  if(h<5)      add("Ainda de pé, {n}?","Acordado até tarde, {n}?","A madrugada é sua, {n}.","Silêncio total, {n}. Aproveite.");
+  else if(h<8) add("Cedo assim, {n}.","{n}, você chegou antes do mundo.","Bom dia, {n}.","O dia é seu, {n} — chegou primeiro.");
+  else if(h<12)add("Bom dia, {n}.","Manhã na mão, {n}.","De pé, {n}.","{n}, a parte que rende é agora.");
+  else if(h<18)add("Boa tarde, {n}.","Metade do dia foi, {n}.","Segue firme, {n}.","Ainda dá tempo, {n}.");
+  else if(h<22)add("Boa noite, {n}.","Dia quase fechado, {n}.","Hora de encerrar bem, {n}.","Boa noite, {n}. O que faltou?");
+  else         add("Já é tarde, {n}.","A cama está chamando, {n}.","Fecha o dia, {n}.","Amanhã começa hoje, {n}.");
 
   if(dp>=1&&dp<=DIAS_PLANO){
-    if(dp===1)L.push("Dia 1. Começou.");
-    else if(dp%10===0)L.push("Dia "+dp+". Dois dígitos redondos.");
-    if(dp>=DIAS_PLANO-7)L.push("Reta final: dia "+dp+" de "+DIAS_PLANO+".");
+    if(dp===1)add("Dia 1. Começou, {n}.");
+    else if(dp%10===0)add("{n}, dia "+dp+". Dois dígitos redondos.");
+    if(dp>=DIAS_PLANO-7)add("Reta final, {n}: dia "+dp+" de "+DIAS_PLANO+".");
   }
-  if(total&&feitos===total)L.push("Dia fechado. Todos os hábitos.","Nada pendente hoje.");
-  else if(total&&feitos===0&&h>=12)L.push("Nenhum hábito marcado ainda.","O dia anda"+voc+".");
-  else if(total&&feitos===total-1)L.push("Falta um só.","Um hábito para fechar o dia.");
-  if(modOn("nofap")){                              // só para quem usa o módulo
+  if(total&&feitos===total)add("Dia fechado, {n}. Todos os hábitos.","Nada pendente hoje, {n}.");
+  else if(total&&feitos===0&&h>=12)add("Nenhum hábito marcado ainda, {n}.","O dia anda, {n}.");
+  else if(total&&feitos===total-1)add("Falta um só, {n}.","{n}, um hábito para fechar o dia.");
+  if(modOn("nofap")){
     const nfd=Math.max(0,difDias(hoje(),deIso(E.nofap.inicio))+1);
-    if(nfd>=7&&nfd%7===0)L.push(nfd/7+(nfd===7?" semana":" semanas")+" de reboot.");
+    if(nfd>=7&&nfd%7===0)add("{n}, são "+(nfd/7)+(nfd===7?" semana":" semanas")+" de reboot.");
   }
-  if(dsem===1&&h>=5&&h<12)L.push("Segunda. Recomeça o ciclo.");
-  if(dsem===0&&h>=12)L.push("Domingo. Descanso também é plano.");
+  if(dsem===1&&h>=5&&h<12)add("Segunda, {n}. Recomeça o ciclo.");
+  if(dsem===0&&h>=12)add("Domingo, {n}. Descanso também é plano.");
   return L}
 
 function fraseDoDia(){
