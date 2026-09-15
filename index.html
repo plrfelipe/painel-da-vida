@@ -114,7 +114,10 @@ nav a.on{color:var(--tx);background:var(--navOn)}
 body.min .rodape{justify-content:center;gap:0;padding:14px 0}.contaInfo p{font-size:var(--fs-corpo);color:var(--dim);line-height:1.65}.contaInfo p+p{margin-top:10px}
 body.min .contaMenu:not([hidden]){display:flex;left:64px}
 .privProtecao{display:flex;gap:14px;padding:18px}.privProtecao>svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--ok);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.privProtecao b{display:block;font-size:var(--fs-h3);font-weight:600;margin-bottom:5px}.privProtecao p{max-width:680px;color:var(--dim);font-size:var(--fs-corpo);line-height:1.65}.privSelos{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.privSelos span{border:1px solid var(--line);border-radius:var(--r-pill);padding:4px 10px;color:var(--dim);font-size:var(--fs-apoio)}
-.privLinha{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line)}.privLinha>div{min-width:0;flex:1}.privLinha b{display:block;font-size:var(--fs-corpo);font-weight:600}.privLinha span{display:block;color:var(--dim);font-size:var(--fs-apoio);margin-top:2px;overflow:hidden;text-overflow:ellipsis}.privLinha .bt{flex:none}.privLinha.perigo .bt{color:var(--err);border-color:color-mix(in srgb,var(--err) 35%,transparent)}
+.privLinha{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line)}.privLinha>div{min-width:0;flex:1}.privLinha b{display:block;font-size:var(--fs-corpo);font-weight:600}.privLinha span{display:block;color:var(--dim);font-size:var(--fs-apoio);margin-top:2px;overflow:hidden;text-overflow:ellipsis}.privLinha .bt,.privLinha .temaSel,.privLinha .idiomaSel{flex:none}.privLinha.perigo .bt{color:var(--err);border-color:color-mix(in srgb,var(--err) 35%,transparent)}
+.idiomaSel{display:inline-flex;gap:2px;background:var(--bg);border-radius:var(--r-item);padding:2px}
+.idiomaSel button{min-width:42px;height:28px;padding:0 10px;border:none;background:none;border-radius:var(--r-tag);color:var(--dim);font:600 12px/1 var(--fonte);cursor:pointer}
+.idiomaSel button:hover{color:var(--tx)}.idiomaSel button.on{background:var(--navOn);color:var(--tx)}
 /* o confete estoura do card para cima, no vazio acima da semana */
 .habCards.comConfete{position:relative}
 .cardConfete{position:absolute;left:0;right:0;bottom:0;top:-250px;z-index:5;pointer-events:none;overflow:hidden}
@@ -949,6 +952,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 <section id="onb" hidden aria-label="Questionário de reinicialização"></section>
 <section id="auth-screen" aria-label="Acesso ao painel">
 <div class="auth-card"><div class="logoTx">Painel <span>da Vida</span></div>
+<div class="idiomaSel" role="group" aria-label="Idioma" style="margin:0 auto 18px;width:max-content"><button type="button" data-idioma="pt">PT</button><button type="button" data-idioma="en">EN</button></div>
 <h1 id="auth-title">Seu espaço para cuidar da vida.</h1>
 <p id="auth-description">Entre na sua conta para continuar.</p>
 <form id="auth-form"><label id="name-field" hidden>Como podemos chamar você?<input id="auth-name" maxlength="60" autocomplete="given-name"></label>
@@ -1006,6 +1010,381 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 <script>
 const $=q=>document.querySelector(q);
 const J=JSON.stringify;
+
+let IDIOMA=(()=>{try{const s=localStorage.pvIdioma;if(s==="en"||s==="pt")return s;
+  return String(navigator.language||"").toLowerCase().startsWith("pt")?"pt":"en"}catch(e){return"pt"}})();
+const tr=(pt,en)=>IDIOMA==="en"?en:pt;
+
+/* A interface e os dados pessoais são camadas separadas: este dicionário só
+   traduz microcopy conhecida do painel. Notas, tarefas e diário ficam como foram escritos. */
+const UI_EN={
+  "Painel":"Life","da Vida":"Dashboard","Painel da Vida":"Life Dashboard","Reinicialização":"Reset","Mapa de Reinicialização":"Reset Map",
+  "Configurações":"Settings","Novidades do painel":"What's new","Privacidade":"Privacy","Ajuda":"Help",
+  "Dashboard":"Dashboard","Hábitos":"Habits","Rotina":"Routine","Devocional":"Devotional",
+  "Treino":"Training","Saúde":"Health","Sono":"Sleep","Leitura":"Reading","Finanças":"Finances",
+  "Minha conta":"My account","Atualizar painel":"Refresh dashboard","Recolher barra (⌘B)":"Collapse sidebar (⌘B)",
+  "Falar para preencher (M)":"Speak to update (M)","Ouvindo…":"Listening…","HOJE":"TODAY","Hoje":"Today",
+  "Perfil":"Profile","Foto":"Photo","Nome":"Name","Trocar":"Change","Enviar":"Upload","Remover":"Remove",
+  "Aparência":"Appearance","Tema":"Theme","Barra lateral recolhida":"Collapsed sidebar","Expandir":"Expand","Recolher":"Collapse",
+  "Idioma":"Language","Português":"Portuguese","Inglês":"English","fica salvo neste navegador":"saved in this browser",
+  "aparece na lateral":"shown in the sidebar","Atalho ⌘B a qualquer momento.":"Shortcut ⌘B at any time.",
+  "Claro, escuro ou seguindo o sistema.":"Light, dark, or follow the system.",
+  "Entender versículo":"Understand verse","leitor da Bíblia":"Bible reader","Explicação por IA":"AI explanation",
+  "LIGADA":"ON","DESLIGADA":"OFF","Tudo fica neste Mac":"Everything stays on this Mac",
+  "Sem conta":"No account","Sem nuvem":"No cloud","Sem rastreamento":"No tracking",
+  "Arquivo em texto que você pode ler":"A readable text file","O que sai daqui":"What leaves this Mac",
+  "e só quando você pede":"and only when you ask","Capítulo da Bíblia":"Bible chapter",
+  "Entender esta linha":"Understand this line","Seus dados":"Your data","cópia e limpeza":"copy and cleanup",
+  "Baixar uma cópia":"Download a copy","Baixar":"Download","Explicações guardadas":"Saved explanations",
+  "Fechar":"Close","Cancelar":"Cancel","Salvar":"Save","Apagar":"Delete","Editar":"Edit","Abrir":"Open",
+  "Semana atual":"Current week","Tarefa mais difícil de amanhã":"Tomorrow's hardest task","Notas recentes":"Recent notes",
+  "Horários de hoje":"Today's times","Promessas":"Promises","Direção":"Direction","Anti-visão":"Anti-vision","Visão":"Vision",
+  "As três alavancas":"The three levers","As três regras":"The three rules","Marcos":"Milestones",
+  "Autoavaliação":"Self-assessment","Jornada do reboot":"Reset journey","Jornada do sono":"Sleep journey",
+  "Dias ativos":"Active days","Dia":"Day","dias":"days","dia":"day","desde":"since","Semana":"Week",
+  "Gráfico de acompanhamento":"Progress chart","90 dias · hábitos por dia":"90 days · habits per day",
+  "Devocional de hoje":"Today's devotional","Favoritos":"Favorites","Histórico":"History","Diário":"Journal",
+  "Guardar no diário":"Save to journal","Copiar":"Copy","Compartilhar":"Share","Entender":"Understand",
+  "Treino de hoje":"Today's training","Ficha da semana":"Weekly plan","Exercícios e séries":"Exercises and sets",
+  "Editar treino":"Edit training","Progresso corporal":"Body progress","Peso atual":"Current weight","+ pesagem":"+ weigh-in",
+  "Lista de compras":"Shopping list","+ item":"+ item","30 coisas desconfortáveis, sozinho":"30 uncomfortable things, alone",
+  "Jejum de hoje":"Today's fast","Janela do jejum":"Fasting window","As três regras":"The three rules",
+  "Exame de referência":"Reference lab test","Refeições":"Meals","Como acordou":"How you woke up",
+  "Indo dormir agora":"Going to sleep now","Acordei agora":"I woke up","Guardar noite":"Save night",
+  "Cafeína":"Caffeine","Água":"Water","Adicionar xícara":"Add cup","Limite da cafeína":"Caffeine limit",
+  "Biblioteca":"Library","Lendo agora":"Reading now","Fila":"Queue","Lidos":"Read","Recomendados":"Recommended",
+  "Desejos":"Wishlist","+ livro":"+ book","Autor":"Author","Título":"Title","Páginas":"Pages",
+  "Resumo":"Summary","Contas":"Accounts","Gastos fixos":"Fixed expenses","Transações":"Transactions",
+  "+ Novo banco":"+ New account","+ Novo gasto":"+ New expense","+ Nova receita":"+ New income",
+  "Banco":"Account","Descrição":"Description","Valor":"Amount","Moeda":"Currency","Frequência":"Frequency",
+  "Categoria":"Category","Categorias":"Categories","por mês":"per month","por semana":"per week","por ano":"per year",
+  "Manual":"Manual","AUTO":"AUTO","Agora":"Now","Ainda vazio":"Still empty","Sem dados":"No data",
+  "A data ainda não chegou.":"This date hasn't arrived yet.","Já estava assim.":"It was already like this.",
+  "Conquista.":"Achievement.","Buscando o texto…":"Loading text…","Capítulo não encontrado.":"Chapter not found.",
+  "Abrir PDF":"Open PDF","Abrindo o PDF…":"Opening PDF…","Configurar":"Configure","Ativar lembrete":"Enable reminder",
+  "Adiar 10 min":"Snooze 10 min","Lembretes dos blocos":"Block reminders","Dia da semana":"Weekday",
+  "Horário":"Time","Bloco":"Block","Destaque":"Highlight","Descanso":"Rest","Bom":"Good","Bem":"Well",
+  "Cansado":"Tired","Péssimo":"Terrible","Ruim":"Bad","Neutro":"Neutral","Ótimo":"Great",
+  "Trabalho":"Work","Dinheiro":"Money","Social":"Social","Propósito":"Purpose","Gratidão":"Gratitude",
+  "Confissão":"Confession","Pedidos":"Requests","Família":"Family","Proteção":"Protection","Pessoas específicas":"Specific people"
+};
+Object.assign(UI_EN,{
+  "O painel é seu e roda neste Mac. Aqui ficam as poucas coisas que não são dado do dia.":"This dashboard is yours and runs on this Mac. These are the few settings that aren't daily data.",
+  "Altera só a interface; seus textos pessoais não são traduzidos.":"Changes only the interface; your personal writing is not translated.",
+  "Nenhuma foto — a lateral mostra a inicial.":"No photo — the sidebar shows your initial.",
+  "Ligada. Cada trecho é explicado uma vez e fica guardado em entendimentos.json.":"On. Each passage is explained once and saved in entendimentos.json.",
+  "Desligada — sem chave, o botão não aparece no leitor. Ponha a chave em chave_anthropic.txt, na pasta do painel.":"Off — without a key, the button is hidden in the reader. Put the key in chave_anthropic.txt in the dashboard folder.",
+  "Seguir o sistema":"Follow system","Claro":"Light","Escuro":"Dark","Trocar a foto do perfil":"Change profile photo",
+  "Permitir notificações":"Allow notifications","Testar aviso":"Test notification","Volume do aviso":"Notification volume",
+  "Os avisos funcionam com o painel aberto e o aparelho acordado. Para editar um horário, passe o mouse sobre o bloco na aba Rotina.":"Notifications work while the dashboard is open and the device is awake. To edit a time, hover over its block in Routine.",
+  "Amanhã":"Tomorrow","Ontem":"Yesterday","Outro horário":"Another time","Janela ideal para acordar":"Ideal wake-up window",
+  "Por ciclo circadiano":"Based on circadian rhythm","Última noite":"Last night","Dormiu":"Fell asleep","Acordou":"Woke up",
+  "Luz do dia":"Daylight","Cortar cafeína":"Stop caffeine","Desacelerar":"Wind down","início do registro":"tracking started",
+  "sem latência":"no latency","compare com a janela":"compare with your window","percepção pessoal":"personal perception",
+  "Relatório da semana":"Weekly report","Resumo da semana":"Weekly summary","MÉDIA":"AVERAGE","REGULARIDADE":"REGULARITY",
+  "MÉDIA AO DORMIR":"AVERAGE BEDTIME","MÉDIA AO ACORDAR":"AVERAGE WAKE TIME","sem registros":"no records",
+  "precisa de 2 noites":"needs 2 nights","esta semana":"this week","Janela para acordar":"Wake-up window",
+  "Acordar":"Wake up","Almoço":"Lunch","Jantar":"Dinner","Segundo bloco":"Second block","Último bloco":"Final block",
+  "Encerramento":"Wrap-up","Bloco de entrega":"Delivery block","Sol e piscina":"Sun and pool","Corte de cafeína":"Caffeine cutoff",
+  "Dormir":"Sleep","Acordar cedo":"Wake up early","Tomar Sol":"Get sunlight","Trabalho":"Work","Leitura":"Reading",
+  "Semana atual":"Current week","fechar":"close","editar":"edit","marcado sozinho":"marked automatically",
+  "Hoje, cada marcação conta.":"Today, every check counts.","Noite guardada":"Night saved","Guardar horários":"Save times",
+  "Onde os seus registros ficam e o que sai deste Mac.":"Where your records live and what leaves this Mac.",
+  "Baixar uma cópia":"Download a copy","Cópia baixada":"Copy downloaded","Painel atualizado":"Dashboard refreshed",
+  "Dormir cedo":"Sleep early","hábitos marcados":"habits checked","MAPA DE REINICIALIZAÇÃO · 90 DIAS":"RESET MAP · 90 DAYS",
+  "Como está indo, RMIDIA?":"How is it going, RMIDIA?","Brasil":"Brazil","BRASIL":"BRAZIL","volta em 24 out":"return on Oct 24","Metas do ano":"Yearly goals",
+  "Qualidade do sono":"Sleep quality","sem noite · cálculo automático":"no night recorded · automatic calculation",
+  "radar mensal · consistência diária":"monthly radar · daily consistency","todo dia, de preferência de manhã":"daily, preferably in the morning",
+  "Horário fixo, sem exceção":"Fixed schedule, no exceptions","Entregar antes de construir":"Deliver before building",
+  "Plantar o propósito":"Plant the purpose","Alavanca 01":"Lever 01","Alavanca 02":"Lever 02","Alavanca 03":"Lever 03",
+  "Na cama às 21h30, dormir 22h (23h é o limite), acordar 8h, todo dia. Sem cochilo de 2–4h. Sem cafeína após 16h. Cochilo máximo de 20 minutos, antes das 15h.":"In bed at 9:30 PM, asleep at 10 PM (11 PM is the limit), up at 8 AM, every day. No 2–4 hour naps. No caffeine after 4 PM. Nap for no more than 20 minutes, before 3 PM.",
+  "Nada de painel, automação ou ferramenta nova antes da entrega do dia estar publicada. Trabalho de sistema só depois das 16h.":"No dashboard, automation, or new tool before the day's delivery is published. Systems work only after 4 PM.",
+  "1 post por semana no Instagram sobre o que aprendeu operando 7 canais. Sem vender nada por três meses.":"One Instagram post per week about lessons from operating seven channels. Sell nothing for three months.",
+  "Produção, upload, thumbnails, análise":"Production, upload, thumbnails, analysis","2 xícaras · 200 ml cada · até 16:00":"2 cups · 200 ml each · by 4 PM",
+  "+ 1 xícara":"+ 1 cup","13% da meta de 2 L":"13% of the 2 L goal","0 / 12 lidos":"0 / 12 read",
+  "Ritual das 21h":"9 PM ritual","✓ salvo":"✓ saved","Nota do dia":"Daily note","Guardar no diário":"Save to journal",
+  "Aparece no Dashboard amanhã e é dona do bloco 8h30–11h30.":"It appears on the Dashboard tomorrow and owns the 8:30–11:30 AM block.",
+  "O que aconteceu — inclusive o motivo, se algo falhou dois dias seguidos":"What happened — including why, if something failed two days in a row",
+  "toque para abrir":"tap to open","% dos hábitos cumpridos por dia":"% of habits completed each day","Blocos":"Blocks","TIME":"TIME","BLOCK":"BLOCK",
+  "Água assim que acordar · agradecimento":"Water as soon as you wake up · gratitude","A Palavra antes do mundo":"The Word before the world",
+  "Café na mão, 3 horas de flow — o dia é ganho aqui":"Coffee in hand, three hours of flow — the day is won here",
+  "Força seg, qua e sex · cardio 30 min todo dia (mínimo 20)":"Strength Mon, Wed, Fri · 30 minutes of cardio daily (20 minimum)",
+  "A única janela de sol do dia · 15–30 min":"The day's only sunlight window · 15–30 min",
+  "Quebra o jejum (17h30 se jantou às 20h) · leve, com proteína":"Break the fast (17.5h if dinner was at 8 PM) · light, with protein",
+  "A partir daqui: painel, automação, estudo":"From here on: dashboard, automation, study","Fechar o dia de trabalho — termina às 20h":"Close the workday — it ends at 8 PM",
+  "Fecha a janela do jejum — sem tela":"Close the eating window — no screen","Definir a tarefa mais difícil de amanhã · encerrar o trabalho":"Set tomorrow's hardest task · close the workday",
+  "Já na cama · 10 páginas · luz baixa":"Already in bed · 10 pages · dim light","Oração e apagar — 23h é o limite, não a meta":"Prayer and lights out — 11 PM is the limit, not the goal",
+  "Corrigir":"Correct","Lembrete":"Reminder","Fiz o devocional agora":"I did the devotional now","Tomei café agora":"I had coffee now",
+  "Treinei agora":"I trained now","Tomei sol agora":"I got sunlight now","Almocei agora":"I had lunch now","Jantei agora":"I had dinner now","Li agora":"I read now",
+  "Força segunda, quarta e sexta — foco e descanso. Cardio 30 min todo dia (mínimo 20); nos outros dias, perna e abdômen só se tiver vontade.":"Strength Monday, Wednesday, and Friday — focus and recovery. Cardio for 30 minutes daily (20 minimum); on other days, legs and abs only if you feel like it.",
+  "Cardio hoje":"Cardio today","semanas seguidas com o hábito":"consecutive weeks with the habit","Marcar cardio feito":"Mark cardio done",
+  "CURRENT WEIGHT":"CURRENT WEIGHT","meta 80 kg · faltam 4":"80 kg goal · 4 to go","voz: \"fiz esteira 25 minutos\"":"voice: \"I did 25 minutes on the treadmill\"",
+  "de 200 min":"of 200 min","0 min esta semana":"0 min this week","nenhuma esteira ainda — ela vem depois do treino":"no treadmill yet — it comes after training",
+  "Meta semanal: 200 min · ~30 por dia (mínimo 20)":"Weekly goal: 200 min · ~30 per day (20 minimum)","segunda a sábado":"Monday through Saturday",
+  "Segunda":"Monday","Terça":"Tuesday","Quarta":"Wednesday","Quinta":"Thursday","Sexta":"Friday","Sábado":"Saturday","Domingo":"Sunday",
+  "Peito e tríceps":"Chest and triceps","Costas e bíceps":"Back and biceps","Pernas e ombros":"Legs and shoulders","Mercado":"Groceries",
+  "desmarcar todos":"uncheck all","Longevidade — a lição das lagostas":"Longevity — the lesson of lobsters",
+  "Jejum de 16h, janela entre 12h e 20h. Um clique quando comer.":"16-hour fast, eating window from noon to 8 PM. One click when you eat.",
+  "Em jejum":"Fasting","✓ Comi agora":"✓ I ate now","sem comer":"without food","Última refeição":"Last meal","Pode quebrar":"May break fast",
+  "Alvo máximo":"Maximum target","Fecha a janela":"Window closes","SEM COMER":"WITHOUT FOOD","Regra 1":"Rule 1","Regra 2":"Rule 2","Regra 3":"Rule 3",
+  "Dormir 22h":"Sleep at 10 PM","Comer duas vezes":"Eat twice","Nada novo depois das 20h":"Nothing new after 8 PM",
+  "A única âncora. Na cama às 21h30 — meia hora antes, todo dia, inclusive no difícil.":"The single anchor. In bed at 9:30 PM — half an hour early, every day, including the hard ones.",
+  "Piso, não teto. Duas refeições criam a redundância que protege a proteína.":"A floor, not a ceiling. Two meals create the redundancy that protects protein intake.",
+  "Se não termina em 60 minutos, não começa: vira a primeira de amanhã.":"If it cannot be finished in 60 minutes, don't start it: it becomes tomorrow's first task.",
+  "sem ordem fixa — você cumpre conteúdo, não sequência":"no fixed order — complete the substance, not a sequence",
+  "Sua janela de sono começa às 21:15. Hoje, o melhor ajuste é iniciar a desaceleração 45 minutos antes.":"Your sleep window starts at 9:15 PM. Today, the best adjustment is to begin winding down 45 minutes earlier.",
+  "Entre 07:30 e 08:00 · dormir às 22:00":"Between 7:30 and 8:00 AM · sleep at 10 PM","até 08:00":"until 8:00","janela de acordar":"wake-up window",
+  "NA CAMA":"IN BED","ADORMECEU":"FELL ASLEEP","ACORDOU":"WOKE UP","COMO ACORDOU":"HOW YOU WOKE UP","seus quatro marcadores":"your four markers",
+  "22 livros · 18 com PDF aqui no Mac. Dez páginas por dia, um livro por vez.":"22 books · 18 with PDFs on this Mac. Ten pages a day, one book at a time.",
+  "Na fila":"Queued","Lendo":"Reading","Dinheiro & Negócios":"Money & Business","Desenvolvimento":"Personal growth","Espiritualidade":"Spirituality",
+  "Página":"Page","Trilha de estudo":"Study path","um por semana":"one per week","Orçamento do mês":"Monthly budget",
+  "Entrou":"Income","Saiu":"Expenses","Sobrou":"Remaining","Em caixa":"Cash on hand","para onde o dinheiro foi":"where the money went",
+  "Transações recentes":"Recent transactions","Moradia":"Housing","Alimentação":"Food","Transporte":"Transportation","Entretenimento":"Entertainment","Ferramentas":"Tools"
+});
+Object.assign(UI_EN,{
+  "Mapa de Reinicialização · 90 dias":"Reset Map · 90 days","Na cama":"In bed","Adormeceu":"Fell asleep","Como acordou":"How you woke up",
+  "Seg":"Mon","Ter":"Tue","Qua":"Wed","Qui":"Thu","Sex":"Fri","Sáb":"Sat","Dom":"Sun",
+  "seg":"Mon","ter":"Tue","qua":"Wed","qui":"Thu","sex":"Fri","sáb":"Sat","dom":"Sun",
+  "ÂNCORA":"ANCHOR","Esteira":"Treadmill","+ item":"+ item","+ fixo":"+ fixed expense","+ categoria":"+ category",
+  "Média":"Average","Regularidade":"Regularity","Média ao dormir":"Average bedtime","Média ao acordar":"Average wake time",
+  "O painel inteiro vive em":"The entire dashboard lives in","Sem conta":"No account","Sem nuvem":"No cloud","Sem rastreamento":"No tracking",
+  "Ao abrir o leitor, o painel busca o texto na bible-api.com (Almeida) ou na API.Bible (NVI). Vai a referência, nunca os seus registros.":"When you open the reader, the dashboard fetches text from bible-api.com (Almeida) or API.Bible (NVI). Only the reference is sent, never your records.",
+  "Manda o versículo e o capítulo para o Claude — só quando você clica no botão.":"Sends the verse and chapter to Claude — only when you click the button.",
+  "Desligado: sem chave, nada é enviado.":"Off: without a key, nothing is sent.",
+  "O servidor lê as suas transcrições locais e só reage às que começam com \"painel\". O resto ele ignora.":"The server reads local transcripts and reacts only to those beginning with \"painel\". It ignores everything else.",
+  "O dados.json inteiro, do jeito que está agora.":"The complete dados.json exactly as it is now.",
+  "As respostas do \"Entender\" ficam em entendimentos.json e podem ser apagadas na mão, sem afetar nada.":"Answers from \"Understand\" are stored in entendimentos.json and can be deleted manually without affecting anything else.",
+  "cópia e limpeza":"copy and cleanup","Explicações guardadas":"Saved explanations","Origem":"Source","Não informar":"Don't specify","Normal":"Normal",
+  "Registrar uma noite":"Record a night","Ajustar noite":"Adjust night","Data em que acordou":"Date you woke up","Deitou":"Went to bed",
+  "Apagar registro":"Delete record","Ajuste os horários reais desta noite.":"Adjust the actual times for this night.",
+  "Ajustar ciclo circadiano":"Adjust circadian cycle","A janela termina no horário escolhido para acordar.":"The window ends at your chosen wake-up time.",
+  "Informar cafeína":"Log caffeine","Volume em ml":"Volume in ml","Cafeína estimada em mg":"Estimated caffeine in mg","Limite":"Limit",
+  "Ajustar água de hoje":"Adjust today's water","Total em ml":"Total in ml","Guardar total":"Save total","Meta atual":"Current goal"
+});
+Object.assign(UI_EN,{
+  "Cinco minutos":"Five minutes","Música":"Music","Ler":"Read","Meditar":"Meditate","Orar":"Pray","Registrar":"Journal",
+  "Agora":"Now","Um minuto de silêncio. Sem pressa, sem próxima tarefa — só isso.":"One minute of silence. No rush, no next task — just this.",
+  "✓ Feito por hoje":"✓ Done for today","Ver o devocional completo":"View full devotional","dia seguido":"day in a row","dias seguidos":"days in a row",
+  "Oração da manhã":"Morning prayer","para decorar — diga ao acordar":"learn it by heart — say it when you wake up",
+  "Pai, a ti rendo graças, porque o Senhor é bom e sempre me ouve. Obrigado por mais um dia. Conecto o meu espírito no Seu Espírito; meu espírito guia a minha alma; a minha alma governa sobre todas as energias que existem abaixo do céu e governa o meu corpo; o meu corpo foi chamado para obedecer e desfrutar todo o propósito. Eu te agradeço por hoje.":"Father, I give you thanks because you are good and always hear me. Thank you for another day. I connect my spirit to your Spirit; my spirit guides my soul; my soul governs every energy under heaven and governs my body; my body was called to obey and enjoy its full purpose. I thank you for today.",
+  "De manhã ouvirás a minha voz, ó Senhor; de manhã me apresentarei a ti, e vigiarei.":"Lord, in the morning you will hear my voice; in the morning I will lay my requests before you and watch expectantly.",
+  "Devocional de hoje":"Today's devotional","Abrir no leitor ao lado":"Open in the reader","Entender o texto — contexto e pontos de meditação":"Understand the text — context and reflection points",
+  "Contexto —":"Context —","Ler o salmo na íntegra":"Read the full psalm","♥ Favoritado":"♥ Favorited","♡ Favoritar":"♡ Favorite",
+  "⚡ Só tenho 5 minutos":"⚡ I only have 5 minutes","Ambiente":"Ambience","Registro do dia":"Daily entry",
+  "diário + oração":"journal + prayer","O que o texto falou com você — e o que você quer falar com Deus?":"What did the text say to you — and what do you want to say to God?",
+  "últimos registros":"latest entries","Destaque":"Highlight","Remover destaque":"Remove highlight","Comparar":"Compare",
+  "Versículo copiado":"Verse copied","Não consegui buscar a outra tradução.":"I couldn't load the other translation.",
+  "Onde estamos":"Where we are","O que diz":"What it says","Não consegui explicar agora — tente de novo daqui a pouco.":"I couldn't explain it right now — please try again shortly.",
+  "Copiado para compartilhar":"Copied for sharing","Sem internet para carregar o capítulo.":"No internet connection to load the chapter.",
+  "Capítulo não encontrado na NVI.":"Chapter not found in NVI.","Abrindo":"Opening","Oração":"Prayer",
+  "Gratidão para coroar o dia bom":"gratitude to crown a good day","direção para um dia morno":"direction for an ordinary day","refúgio para um dia pesado":"refuge for a difficult day",
+  "Ansiedade":"Anxiety","Medo":"Fear","Decisões":"Decisions","Perdão":"Forgiveness"
+});
+Object.assign(UI_EN,{
+  "“De manhã ouvirás a minha voz, ó Senhor; de manhã me apresentarei a ti, e vigiarei.” — Salmo 5:3":"“Lord, in the morning you will hear my voice; in the morning I will lay my requests before you and watch expectantly.” — Psalm 5:3",
+  "🎧 Música":"🎧 Music","📖 Ler":"📖 Read","💭 Meditar":"💭 Meditate","🙏 Orar":"🙏 Pray","📝 Registrar":"📝 Journal",
+  "🎧 Ambiente":"🎧 Ambience","📝 Registro do dia":"📝 Daily entry","diário + oração":"journal + prayer",
+  "Setembro é o mês do reboot — 90 dias, um recomeço só.":"September is reset month — 90 days, one fresh start.",
+  "Disciplina em um lugar vira força em todos.":"Discipline in one area becomes strength everywhere.",
+  "Semanas 3–5 — libido e ânimo podem sumir. Não é regressão: é o sistema recalibrando sem hiperestímulo.":"Weeks 3–5 — libido and drive may disappear. It is not regression; your system is recalibrating without overstimulation.",
+  "Próximo marco":"Next milestone","Um mês":"One month","Primeira semana":"First week","Duas semanas":"Two weeks","Dois meses":"Two months","Noventa dias":"Ninety days","Meio ano":"Half a year","Um ano":"One year",
+  "Recorde":"Record","Recaídas":"Relapses","Registrar recaída":"Log relapse","Campo de batalha":"Battleground",
+  "90 dias · verde limpo · vermelho recaída":"90 days · green clean · red relapse","DIAS LIMPOS":"CLEAN DAYS","MAIOR SEQUÊNCIA":"LONGEST STREAK","RECAÍDAS":"RELAPSES","TAXA DE VITÓRIA":"WIN RATE",
+  "Reboot — dia zero":"Reset — day zero","Abstinência":"Withdrawal","Clareza inicial":"Initial clarity","Reconstrução":"Rebuilding","Consolidação":"Consolidation","Reboot completo":"Reset complete",
+  "O contador zera e o sistema reinicia. O que vale é o próximo dia, não o anterior.":"The counter resets and the system restarts. The next day matters, not the previous one.",
+  "Semana 1 — pico da retirada: irritabilidade, vontade em ondas, sono bagunçado. É química, e passa.":"Week 1 — withdrawal peaks: irritability, urges in waves, disrupted sleep. It is chemistry, and it passes.",
+  "Semana 2 — as ondas ainda vêm, mas entre elas aparecem as primeiras janelas de clareza.":"Week 2 — waves still come, but the first windows of clarity appear between them.",
+  "O baseline sobe: motivação volta e novos circuitos de recompensa assumem o lugar do antigo.":"The baseline rises: motivation returns and new reward pathways replace the old one.",
+  "Ansiedade menor, clareza maior — os 'superpoderes' da comunidade. Energia sobrando: direcione.":"Less anxiety, more clarity — the community's 'superpowers.' Direct the extra energy.",
+  "Noventa dias — o marco do reboot. Não é abstinência: é outro jeito de operar.":"Ninety days — the reset milestone. It is not abstinence; it is a different way of operating.",
+  "Para onde a energia foi hoje — treino, vídeo, oração, o que for":"Where did your energy go today — training, video, prayer, anything",
+  "Energia direcionada":"Directed energy","Energia sem destino vira ansiedade — escreva o de hoje.":"Energy without direction becomes anxiety — write down today's destination.",
+  "nenhum registro ainda":"no entries yet","Cada dia registrado é a prova de que a energia teve destino.":"Every recorded day proves that the energy had a destination.",
+  "Por que fugir":"Why flee","Como fugir":"How to flee","passos na ordem":"steps in order"
+});
+Object.assign(UI_EN,{
+  "Dias · desde":"Days · since","dias limpos":"clean days","maior sequência":"longest streak","recaídas":"relapses","taxa de vitória":"win rate",
+  "de 7":"of 7","Sem comer":"Without food","SEM COMER":"WITHOUT FOOD","Autofagia — a reciclagem das células":"Autophagy — the cell's recycling system",
+  "Reciclagem celular":"Cell recycling","Manutenção das células":"Cell maintenance","Evidência humana em estudo":"Human evidence is still being studied","Sem hora universal de início":"No universal start time",
+  "A autofagia é a reciclagem interna das células: estruturas chamadas lisossomos decompõem componentes e reaproveitam seus materiais. Esse processo ajuda na manutenção celular e na adaptação à falta de nutrientes. O jejum pode influenciá-lo, mas não existe um horário universal para “ativar” a autofagia — nem comprovação de rejuvenescimento por esse motivo.":"Autophagy is the cell's internal recycling system: structures called lysosomes break down components and reuse their materials. This helps cell maintenance and adaptation when nutrients are scarce. Fasting may influence it, but there is no universal time when autophagy “switches on,” nor proof of rejuvenation for that reason.",
+  "Os estudos em humanos ainda são limitados. O contador mede tempo sem comer, não autofagia; não prolongue o jejum para tentar ativá-la.":"Human studies are still limited. The counter measures time without food, not autophagy; do not extend a fast in an attempt to activate it.",
+  "Fontes:":"Sources:","Estudo em humanos · 2025":"Human study · 2025","NIH · cuidados":"NIH · guidance",
+  "Provérbios 25:28 · 1 Coríntios 6:18":"Proverbs 25:28 · 1 Corinthians 6:18"
+});
+Object.assign(UI_EN,{
+  "Escreva e guarde — vira o Diário do reboot.":"Write and save — it becomes part of your reboot journal.",
+  "Apagar esta nota":"Delete this note","recaída":"relapse","limpo":"clean","Volume dos lembretes":"Reminder volume",
+  "Promessas da semana":"Weekly promises","Promessa":"Promise","Do dia":"Daily total",
+  "Segure o ponto para marcar, como nos hábitos. Esteira e NoFap marcam sozinhos — vêm do que o painel já sabe.":"Press and hold a dot to check it, just like habits. Treadmill and NoFap are checked automatically from dashboard activity.",
+  "o que você não quer":"what you do not want","o oposto exato":"the exact opposite",
+  "As promessas do chip ao lado nascem daqui: cada uma é um pedaço da anti-visão que você se recusa a repetir.":"The promises in the adjacent tab come from here: each one is a piece of the anti-vision you refuse to repeat."
+});
+Object.assign(UI_EN,{
+  "Acesso ao painel":"Dashboard access","Seu espaço para cuidar da vida.":"Your space to take care of your life.",
+  "Entre na sua conta para continuar.":"Sign in to your account to continue.","Senha":"Password","Entrar":"Sign in",
+  "Conectando…":"Connecting…","A publicação ainda está sendo configurada.":"The service is still being configured.",
+  "Criar uma conta":"Create an account","Esqueci minha senha":"Forgot my password","Como podemos chamar você?":"What should we call you?",
+  "Recuperar senha":"Recover password","Criar nova senha":"Create a new password","Inscrever-se":"Sign up","Enviar link":"Send link","Salvar nova senha":"Save new password",
+  "Crie sua conta. Seus registros ficam no seu painel.":"Create your account. Your records stay in your dashboard.",
+  "Enviaremos um link para você criar uma nova senha.":"We will send you a link to create a new password.",
+  "Escolha uma nova senha com pelo menos oito caracteres.":"Choose a new password with at least eight characters.",
+  "Já está cadastrado? Entrar":"Already registered? Sign in","Voltar para entrar":"Back to sign in",
+  "Personalize sua conta e as áreas que aparecem no painel.":"Customize your account and the areas shown on your dashboard.",
+  "Conta":"Account","informações do perfil":"profile information","Foto de perfil":"Profile photo","JPG, PNG ou WebP · máximo de 5 MB":"JPG, PNG, or WebP · maximum 5 MB",
+  "Trocar foto":"Change photo","Escolher foto":"Choose photo","E-mail":"Email","Editar":"Edit",
+  "Áreas do painel":"Dashboard areas","mostre apenas o que você usa":"show only what you use",
+  "A Palavra, salmos e diário espiritual":"Scripture, psalms, and spiritual journal","Contador de reboot e diário de transmutação":"Reboot counter and transmutation journal",
+  "Idioma do painel":"Dashboard language","Muda a interface e a Bíblia; seus textos pessoais não são traduzidos.":"Changes the interface and the Bible; your personal writing is not translated.",
+  "Controle seus registros e as informações ligadas à sua conta.":"Control your records and the information connected to your account.",
+  "Seus dados são protegidos":"Your data is protected","As informações trafegam por conexão criptografada e ficam armazenadas com criptografia. Cada conta acessa somente os próprios registros por meio de regras de segurança.":"Your information travels over an encrypted connection and is stored securely. Account-level security rules ensure each account can access only its own records.",
+  "Conexão segura":"Secure connection","Dados criptografados":"Encrypted data","Acesso isolado por conta":"Account-isolated access",
+  "Dados da conta":"Account data","Exportar meus dados":"Export my data","Baixe uma cópia dos registros deste painel.":"Download a copy of this dashboard's records.","Exportar":"Export",
+  "Área de segurança":"Security area","ações protegidas por confirmação":"actions protected by confirmation","Reiniciar o painel":"Reset dashboard","Apaga todo o progresso e volta ao questionário inicial.":"Deletes all progress and returns to the initial questionnaire.","Reiniciar":"Reset",
+  "Excluir minha conta":"Delete my account","Remove permanentemente a conta e todos os registros.":"Permanently removes the account and all records.","Excluir":"Delete",
+  "Meu Painel da Vida":"My Life Dashboard","Documentação":"Documentation","Novidades não lidas":"Unread updates"
+});
+Object.assign(UI_EN,{
+  "Questionário de reinicialização":"Reset questionnaire","Preparando seu recomeço.":"Preparing your fresh start.",
+  "Noventa dias,":"Ninety days,","um recomeço só.":"one fresh start.",
+  "Sete respostas rápidas para montar um painel que combine com sua vida, suas metas e o que precisa mudar agora.":"Seven quick answers to build a dashboard around your life, your goals, and what needs to change now.",
+  "PERGUNTAS":"QUESTIONS","MAIS OU MENOS":"APPROXIMATELY","DIAS DE MAPA":"DAYS ON THE MAP","Começar":"Get started",
+  "1 · Ponto de partida":"1 · Starting point","Onde você está hoje":"Where you are today","Uma fotografia rápida da rotina e das áreas que mais importam.":"A quick snapshot of your routine and the areas that matter most.",
+  "Como é um dia comum seu":"What a typical day looks like","Ex.: acordo tarde, olho o celular, demoro para trabalhar, treino quando dá e durmo depois da meia-noite.":"Example: I wake up late, check my phone, delay work, train when I can, and sleep after midnight.",
+  "Trabalho e renda hoje":"Work and income today","Ex.: trabalho sozinho, a renda cobre a vida e quero crescer":"Example: I work alone, my income covers my life, and I want to grow",
+  "Como está cada área, de 0 a 10":"Rate each area from 0 to 10",
+  "2 · Direção":"2 · Direction","O que precisa mudar":"What needs to change","O contraste entre o que você quer deixar e o dia que deseja construir.":"The contrast between what you want to leave behind and the day you want to build.",
+  "O que você não aceita continuar vivendo":"What you refuse to keep living","Ex.: acordar sem horário, procrastinar, depender de uma renda só e terminar o dia sem entregar.":"Example: waking without a schedule, procrastinating, relying on one income source, and ending the day without delivering.",
+  "Como seria um dia que deu certo":"What a successful day would look like","Ex.: acordar 7h, treinar, entregar o trabalho principal, aumentar a renda, ler e dormir no horário.":"Example: wake at 7, train, deliver the main work, grow income, read, and sleep on time.",
+  "3 · Foco":"3 · Focus","O que vem primeiro":"What comes first","Escolha a prioridade dos próximos dias e identifique a distração que mais atrapalha.":"Choose your priority for the next few days and identify the distraction that gets in the way most.",
+  "Sua prioridade imediata":"Your immediate priority","Consertar o sono e o horário":"Fix sleep and schedule","Voltar a entregar todo dia":"Deliver every day again","Recuperar o corpo":"Restore my body","Organizar o dinheiro":"Organize my finances","Cortar as distrações":"Cut distractions","Achar propósito no que faço":"Find purpose in my work","Melhorar a alimentação":"Improve my diet","Mover o corpo":"Move my body","Planejar a semana":"Plan the week",
+  "Para onde você foge quando deveria agir":"Where you escape when you should act","Ex.: abro redes sociais, vídeos ou começo outra ferramenta.":"Example: I open social media, watch videos, or start another tool.","O hábito que mais puxa você para trás":"The habit that holds you back most","Ex.: celular na cama ou dormir sem horário":"Example: phone in bed or sleeping without a schedule",
+  "4 · Metas":"4 · Goals","O que você quer alcançar":"What you want to achieve","O que precisa estar verdadeiro para você olhar para trás e falar":"What needs to be true for you to look back and say","“valeu a pena”":"“it was worth it”","Uma meta clara para cada área":"One clear goal for each area",
+  "Intelectual ou espiritual":"Intellectual or spiritual","Ex.: Ler 12 livros":"Example: Read 12 books","Renda mensal":"Monthly income","Ex.: Ganhar R$ 20 mil por mês":"Example: Earn R$20,000 per month","Patrimônio":"Net worth","Ex.: Juntar R$ 100 mil":"Example: Save R$100,000","Corpo":"Body","Ex.: Chegar aos 80 kg":"Example: Reach 80 kg",
+  "Quatro direções: evolução interior, renda recorrente, patrimônio e corpo. Metas com número são acompanhadas automaticamente quando possível.":"Four directions: inner growth, recurring income, net worth, and body. Numeric goals are tracked automatically whenever possible.",
+  "5 · Estrutura":"5 · Structure","O relógio do seu dia":"Your daily clock","O horário é a alavanca que sustenta o resto.":"Your schedule is the lever that supports everything else.","A rotina inteira do painel nasce daqui":"Your entire dashboard routine starts here","ajustada a você.":"adapted to you.",
+  "Acordar":"Wake up","Dormir":"Sleep","Peso atual (kg) — opcional":"Current weight (kg) — optional","Meta de peso (kg) — opcional":"Weight goal (kg) — optional","Dias de treino":"Training days","Seg":"Mon","Ter":"Tue","Qua":"Wed","Qui":"Thu","Sex":"Fri","Sáb":"Sat","Dom":"Sun",
+  "6 · Hábitos":"6 · Habits","O que você vai repetir":"What you will repeat","Escolha poucos hábitos que realmente sustentem suas metas.":"Choose a few habits that truly support your goals.","Cinco hábitos cumpridos valem mais que dez esquecidos.":"Five completed habits are worth more than ten forgotten ones.",
+  "7 · Compromissos":"7 · Commitments","O que completa seu painel":"What completes your dashboard","Escolha suas linhas pessoais e as áreas que deseja acompanhar.":"Choose your personal commitments and the areas you want to track.","Promessas diárias":"Daily promises","Áreas opcionais":"Optional areas","A Palavra, salmos e diário espiritual":"Scripture, psalms, and a spiritual journal","Contador de reboot e diário pessoal":"Reboot counter and personal journal",
+  "Sem cafeína depois das 16h":"No caffeine after 4 PM","Sem celular nos 30 min ao acordar":"No phone for 30 minutes after waking","Entregar antes de construir":"Deliver before building","Jantar sem tela":"Screen-free dinner","Sem rede social antes do primeiro bloco":"No social media before the first work block","Exercício ou cardio":"Exercise or cardio","Dormir no mesmo horário":"Sleep at the same time","Arrumar cama":"Make the bed","Organizar a casa":"Organize the house","Planejar o dia":"Plan the day","Cumprir a tarefa principal":"Complete the main task","Beber água ao acordar":"Drink water after waking","Preparar o dia seguinte":"Prepare the next day","30 min sem tela antes de dormir":"30 screen-free minutes before sleep",
+  "Seu painel está pronto.":"Your dashboard is ready.","É isto que vai te esperar todo dia. Nada aqui é definitivo — tudo se ajusta depois, quando a vida mostrar o que precisa mudar.":"This is what will be waiting for you every day. Nothing here is permanent — you can adjust everything as life shows you what needs to change.","Abrir meu painel":"Open my dashboard",
+  "Seus 90 dias":"Your 90 days","Primeiro foco":"First focus","Opcionais":"Optional areas","consertar o horário":"fix my schedule","a definir":"to be defined","nenhuma":"none",
+  "Mapa de Reinicialização":"Reset Map","← voltar":"← back","Continuar":"Continue","pular esta":"skip this","Preparando…":"Preparing…"
+});
+Object.assign(UI_EN,{
+  "\"Como a cidade com os muros derrubados, assim é quem não sabe dominar-se.\"":"“Like a city whose walls are broken through is a person who lacks self-control.”",
+  "Provérbios 25:28 · NVI":"Proverbs 25:28 · WEB",
+  "Contra esse pecado você não luta — você foge, e corre para os braços daquele que você ama.":"You do not stand and fight this sin — you flee from it and run toward the arms of the one you love.",
+  "O único pecado que a Bíblia chama de \"contra o próprio corpo\" — e o único ladrão para quem nós mesmos abrimos a porta (João 10:10). Cada vez que entra, ele leva a clareza, a luta, o lugar e o tempo — o único que ninguém devolve.":"The Bible describes this sin as being against one's own body — a thief to whom we open the door ourselves. Each time it enters, it takes clarity, strength, place, and time — the one thing no one can return.",
+  "O mal não precisa te destruir — só te distrair. Jesus veio para dar vida, e vida em abundância.":"Evil does not need to destroy you — only distract you. Jesus came to give life, and life abundantly."
+});
+Object.assign(UI_EN,{
+  "Triglicerídeos":"Triglycerides","Ácido úrico":"Uric acid","Glicose de jejum":"Fasting glucose","Gordura no sangue":"Blood fat",
+  "Açúcar no sangue":"Blood sugar","Glicose média · 3 meses":"Average glucose · 3 months","Colesterol bom":"Good cholesterol","Colesterol ruim":"Bad cholesterol",
+  "Enzima do fígado":"Liver enzyme","Resíduo da frutose":"Fructose byproduct",
+  "Álcool zero · ultraprocessado fora":"No alcohol · eliminate ultra-processed foods","Álcool zero · gordura do fígado":"No alcohol · reduce liver fat",
+  "Medir fruta doce e batata (frutose)":"Limit sweet fruit and potatoes (fructose)","Janela de 16–18h repetida":"Repeat a 16–18h fasting window",
+  "Média de 3 meses — jejum + treino":"Three-month average — fasting + training","Força 3× na semana — dieta quase não move":"Strength training 3× a week — diet has little effect",
+  "70 pontos raramente vêm de hábito":"A 70-point change rarely comes from habits alone",
+  "30–60 dias":"30–60 days","60–90 dias":"60–90 days","90 dias +":"90+ days","na consulta":"at the appointment",
+  "DIETA":"DIET","JEJUM":"FASTING","TREINO":"TRAINING","MÉDICO":"DOCTOR","dieta":"diet","jejum":"fasting","treino":"training","médico":"doctor"
+});
+Object.assign(UI_EN,{
+  "dias · desde":"days · since","A vontade passa em 20 minutos — você fica.":"The urge passes in 20 minutes — you remain.",
+  "Energia é moeda: gaste criando.":"Energy is currency: spend it creating.","Cada dia limpo é um tijolo no muro.":"Every clean day is another brick in the wall.",
+  "Não negocie com a onda — surfe.":"Do not negotiate with the wave — surf it.","Clareza é o prêmio.":"Clarity is the reward.",
+  "Fugir é a vitória — 1 Coríntios 6:18.":"Fleeing is victory — 1 Corinthians 6:18.","O que você não gasta à noite, você usa de dia.":"What you do not spend at night, you can use during the day.",
+  "Surfe a onda":"Surf the wave","Não lute — observe a vontade como uma onda: ela cresce, quebra e passa em 20–30 minutos. Adie dez minutos e ela perde a força.":"Do not fight it — watch the urge like a wave: it rises, breaks, and passes in 20–30 minutes. Delay ten minutes and it loses strength.",
+  "Choque o corpo":"Shock the body","Banho frio, vinte flexões ou dez minutos de rua. O reset físico corta o ciclo e devolve o comando ao córtex.":"Take a cold shower, do twenty push-ups, or walk outside for ten minutes. The physical reset breaks the cycle and returns control to the cortex.",
+  "Direcione a energia":"Direct the energy","Grave um vídeo, escreva um roteiro, abra a Nota do dia. Energia sem destino vira ansiedade — dê destino a ela.":"Record a video, write a script, or open the Daily note. Energy without direction becomes anxiety — give it somewhere to go."
+});
+Object.assign(UI_EN,{
+  "“Ensina-nos a contar os nossos dias, para que alcancemos coração sábio.” — Salmo 90:12":"“Teach us to count our days, that we may gain a heart of wisdom.” — Psalm 90:12",
+  "↑ Entrou":"↑ Income","↓ Saiu":"↓ Expenses","Sobrou":"Remaining","Faltou":"Shortfall","Livre":"Available",
+  "fixos":"fixed","variável":"variable","variáveis":"variable","resultado de setembro":"September result",
+  "conta":"account","contas":"accounts","lançamento":"entry","lançamentos":"entries"
+});
+Object.assign(UI_EN,{
+  "Uma visão automática do que você está fazendo. Os números vêm dos seus registros no painel.":"An automatic view of what you are doing. The numbers come from your dashboard records.",
+  "Seu mês até agora":"Your month so far","Seu progresso, registrado no dia a dia.":"Your progress, recorded day by day.","ATUALIZA SOZINHO":"UPDATES AUTOMATICALLY",
+  "Dias ativos":"Active days","Treinos da ficha":"Planned training","registrados neste mês":"recorded this month","sessões previstas até hoje":"sessions planned through today",
+  "dia registrado":"day recorded","dias registrados":"days recorded","adicione uma pesagem":"add a weigh-in","Marcos do mês":"Monthly milestones",
+  "gerados pelo que aconteceu":"generated from what happened","Todos os treinos previstos até hoje foram concluídos":"All training sessions planned through today are complete",
+  "Força e cardio estão em dia neste mês.":"Strength and cardio are on track this month.","Ritmo semanal alcançado até aqui.":"Weekly pace achieved so far.",
+  "Contado diretamente pelo histórico do devocional.":"Counted directly from devotional history.","Meta de peso alcançada":"Weight goal reached","Peso":"Weight",
+  "Registro acompanhado pelo painel.":"Record tracked by the dashboard.","Progresso vindo da aba Leitura.":"Progress from the Reading area.",
+  "Os primeiros marcos aparecem com o uso":"Your first milestones appear as you use the dashboard",
+  "Marque um hábito, treino, leitura ou pesagem e esta visão começa a ganhar forma.":"Check a habit, training session, reading, or weigh-in and this view will begin to take shape.",
+  "Sem prazo, sem ordem. Cada um marcado é uma prova de que você aguenta a própria companhia.":"No deadline, no order. Every completed item proves that you can enjoy your own company."
+});
+const UI_RE=[
+  [/^(\d+) hábitos$/,(_,n)=>`${n} habits`],[/^(\d+) hábito$/,(_,n)=>`${n} habit`],
+  [/^Dia (\d+) de (\d+)$/,(_,a,b)=>`Day ${a} of ${b}`],[/^Semana (\d+)$/,(_,n)=>`Week ${n}`],
+  [/^Brasil em (\d+) dias$/,(_,n)=>`Brazil in ${n} days`],[/^Voo hoje$/,"Flight today"],[/^No Brasil$/,"In Brazil"],
+  [/^desde (.+)$/,(_,d)=>`since ${d}`],[/^(\d+) dias$/,(_,n)=>`${n} days`],[/^(\d+) dia$/,(_,n)=>`${n} day`],
+  [/^(\d+) ativos$/,(_,n)=>`${n} active`],[/^(\d+) notas$/,(_,n)=>`${n} notes`],[/^(\d+) pendentes$/,(_,n)=>`${n} pending`],
+  [/^(\d+) registros$/,(_,n)=>`${n} records`],[/^(\d+) contas$/,(_,n)=>`${n} accounts`],[/^(\d+) lançamento$/,(_,n)=>`${n} entry`],
+  [/^(\d+) lançamentos$/,(_,n)=>`${n} entries`],[/^volta em (.+)$/,(_,d)=>`return on ${d}`],
+  [/^(\d+) de (\d+) noites · fecha domingo$/,(_,a,b)=>`${a} of ${b} nights · closes Sunday`],
+  [/^(\d+) no diário hoje$/,(_,n)=>`${n} in today's journal`],[/^toque para abrir · (.+)$/,(_,x)=>`tap to open · ${x.replace(/\bdias\b/g,"days").replace(/\bdia\b/g,"day").replace(/\bnotas\b/g,"notes").replace(/\bnota\b/g,"note").replace(/\bpendentes\b/g,"pending").replace("diário + oração","journal + prayer").replace("telômeros e estresse oxidativo","telomeres and oxidative stress").replace("o que move cada número","what moves each number").replace("ciência e jejum","science and fasting").replace("um por semana","one per week")}`],
+  [/^([A-Za-z]+, [A-Za-z]+ \d+) — (\d+) hábitos\. Fale com o Claude e ele marca por você\.$/,(_,d,n)=>`${d} — ${n} habits. Tell Claude and it will check them for you.`],
+  [/^(\d+) de (\d+) páginas · faltam (\d+) \((\d+) dias a 10\/dia\)$/,(_,a,b,c,d)=>`${a} of ${b} pages · ${c} left (${d} days at 10/day)`],
+  [/^(\d+) de (\d+)$/,(_,a,b)=>`${a} of ${b}`],[/^(\d+) dia com 16h$/,(_,n)=>`${n} day at 16h`],
+  [/^(\d+) dias com 16h$/,(_,n)=>`${n} days at 16h`],[/^setembro de (\d{4})$/,(_,y)=>`September ${y}`],
+  [/^Quebra às (.+)$/,(_,x)=>`Break fast at ${x}`],[/^última refeição (.+) · ontem$/,(_,x)=>`last meal ${x} · yesterday`],
+  [/^última refeição (.+) · hoje$/,(_,x)=>`last meal ${x} · today`],[/^última refeição (.+) · yesterday$/,(_,x)=>`last meal ${x} · yesterday`],
+  [/^última refeição (.+) · today$/,(_,x)=>`last meal ${x} · today`],[/^(.+) · ontem$/,(_,x)=>`${x} · yesterday`],[/^(.+) · hoje$/,(_,x)=>`${x} · today`],
+  [/^meta (\d+)h · quebra às (.+)$/,(_,h,x)=>`${h}h goal · break fast at ${x}`],[/^média (.+) · meta (.+)$/,(_,a,b)=>`average ${a} · goal ${b}`],
+  [/^R\$(.+) de R\$(.+)$/,(_,a,b)=>`R$${a} of R$${b}`],[/^(\d+)% comprometido$/,(_,n)=>`${n}% committed`],
+  [/^Fixos (.+)$/,(_,x)=>`Fixed ${x}`],[/^Variáveis (.+)$/,(_,x)=>`Variable ${x}`],[/^Estourou$/,()=>"Over budget"],
+  [/^(\d+)% do que saiu no mês$/,(_,n)=>`${n}% of monthly spending`],[/^R\$(.+) \/ mês$/,(_,x)=>`R$${x} / month`],
+  [/^resultado de setembro$/,()=>"September result"],[/^setembro de (\d{4}) — (.+)$/,(_,y,q)=>`September ${y} — ${q}`],
+  [/^(\d+) dias seguidos$/,(_,n)=>`${n} days in a row`],[/^(\d+) dia seguido$/,(_,n)=>`${n} day in a row`],
+  [/^dias · desde (.+)$/,(_,d)=>`days · since ${d}`],[/^de R\$(.+)$/,(_,v)=>`of R$${v}`],
+  [/^dia (\d+) · fase (\d+) de (\d+)$/,(_,d,a,b)=>`day ${d} · phase ${a} of ${b}`],[/^dia (\d+)\+$/,(_,d)=>`day ${d}+`],
+  [/^(\d+) dia com destino esta semana$/,(_,n)=>`${n} day with a destination this week`],[/^(\d+) dias com destino esta semana$/,(_,n)=>`${n} days with a destination this week`],
+  [/^toque para abrir · (\d+) dias · (\d+) notas$/,(_,d,n)=>`tap to open · ${d} days · ${n} notes`],
+  [/^(\d+) passos na ordem$/,(_,n)=>`${n} steps in order`],[/^Abrindo (.+)…$/,(_,x)=>`Opening ${x}…`],
+  [/^Próximo marco · (.+)$/,(_,x)=>`Next milestone · ${{"Primeira semana":"First week","Duas semanas":"Two weeks","Um mês":"One month","Dois meses":"Two months","Noventa dias":"Ninety days","Meio ano":"Half a year","Um ano":"One year"}[x]||x}`],
+  [/^Tarefa mais difícil de amanhã \((.+)\)$/,(_,d)=>`Tomorrow's hardest task (${d})`],
+  [/^Resumo de (.+)$/,(_,m)=>`${m} summary`],[/^de (\d+) dias até hoje$/,(_,n)=>`of ${n} days through today`],
+  [/^(\d+) de (\d+) marcações$/,(_,a,b)=>`${a} of ${b} checks`],[/^(\d+) de (\d+) treinos da ficha concluídos$/,(_,a,b)=>`${a} of ${b} planned sessions completed`],
+  [/^Faltam (\d+) sessões previstas até hoje\.$/,(_,n)=>`${n} planned sessions remain through today.`],
+  [/^(.+) foi o hábito mais constante$/,(_,x)=>`${UI_EN[x]||x} was the most consistent habit`],[/^Registrado em (\d+) de (\d+) dias deste mês\.$/,(_,a,b)=>`Recorded on ${a} of ${b} days this month.`],
+  [/^(.+) · limpo$/,(_,x)=>`${x} · clean`],[/^(.+) · recaída$/,(_,x)=>`${x} · relapse`],
+  [/^(\d+) de (\d+) · (\d+)%$/,(_,a,b,p)=>`${a} of ${b} · ${p}%`],[/^Editar lembrete de (.+)$/,(_,x)=>`Edit reminder for ${UI_EN[x]||x}`],
+  [/^acordar (.+) · dormir (.+)$/,(_,a,b)=>`wake at ${a} · sleep at ${b}`],[/^(\d+) dias por semana$/,(_,n)=>`${n} days per week`],[/^sem treino fixo$/,"no fixed training schedule"],
+  [/^(\d+) minutos de esteira registrados$/,(_,n)=>`${n} treadmill minutes recorded`],[/^(\d+) minutos para acompanhar a meta semanal\.$/,(_,n)=>`${n} minutes to keep pace with the weekly goal.`],
+  [/^Devocional presente em (\d+) dias$/,(_,n)=>`Devotional recorded on ${n} days`],[/^Peso atual: (.+)$/,(_,x)=>`Current weight: ${x}`],
+  [/^(\d+) movimentação financeira$/,(_,n)=>`${n} financial transaction`],[/^(\d+) movimentações financeiras$/,(_,n)=>`${n} financial transactions`],
+  [/^Resultado registrado no mês: (.+)\.$/,(_,x)=>`Result recorded this month: ${x}.`],[/^(\d+) livro concluído na biblioteca$/,(_,n)=>`${n} book completed in the library`],
+  [/^(\d+) livros concluídos na biblioteca$/,(_,n)=>`${n} books completed in the library`],[/^(\d+) páginas acumuladas nos livros em andamento\.$/,(_,n)=>`${n} pages accumulated across books in progress.`],
+  [/^(1 João|Provérbios|Filipenses|João|Mateus|Marcos|Lucas|Gênesis|Apocalipse|Salmos)( \d+)?$/,(_,b,n)=>({"1 João":"1 John","Provérbios":"Proverbs","Filipenses":"Philippians","João":"John","Mateus":"Matthew","Marcos":"Mark","Lucas":"Luke","Gênesis":"Genesis","Apocalipse":"Revelation","Salmos":"Psalms"}[b])+(n||"")]
+];
+const TEXTO_PT=new WeakMap(),ATR_PT=new WeakMap();
+function traduzUi(s){
+  if(IDIOMA!=="en")return s;
+  if(UI_EN[s])return UI_EN[s];
+  for(const [re,out] of UI_RE)if(re.test(s))return typeof out==="function"?s.replace(re,out):out;
+  return s}
+function localizarDOM(root=document.body){
+  document.documentElement.lang=IDIOMA==="en"?"en":"pt-BR";
+  document.title=tr("Painel da Vida","Life Dashboard");
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let n;while(n=w.nextNode()){
+    if(n.parentElement&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentElement.tagName))continue;
+    if(!TEXTO_PT.has(n))TEXTO_PT.set(n,n.nodeValue);
+    const base=TEXTO_PT.get(n),trim=base.trim();
+    if(!trim)continue;
+    const novo=traduzUi(trim);n.nodeValue=base.replace(trim,novo)}
+  root.querySelectorAll?.("[title],[aria-label],[placeholder]").forEach(el=>{
+    let base=ATR_PT.get(el);if(!base){base={};for(const a of ["title","aria-label","placeholder"])if(el.hasAttribute(a))base[a]=el.getAttribute(a);ATR_PT.set(el,base)}
+    for(const [a,v] of Object.entries(base))el.setAttribute(a,IDIOMA==="en"?traduzUi(v):v)});
+  document.querySelectorAll("[data-idioma]").forEach(b=>b.classList.toggle("on",b.dataset.idioma===IDIOMA))}
+const OBS_IDIOMA=new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{
+  if(n.nodeType===Node.ELEMENT_NODE)localizarDOM(n);
+  else if(n.nodeType===Node.TEXT_NODE&&n.parentElement)localizarDOM(n.parentElement)})));
+OBS_IDIOMA.observe(document.body,{childList:true,subtree:true});
+localizarDOM(document.body);
 
 
 
@@ -1125,6 +1504,20 @@ const DESAFIOS=[
  "Passe um dia inteiro sem entretenimento (sem TV, redes sociais ou música)",
  "Sente-se sozinho e pergunte: tenho orgulho da pessoa que estou me tornando?"];
 
+const DESAFIOS_EN=[
+ "Eat alone at a restaurant without using your phone","Go to the movies alone","Spend an hour alone in a café simply observing people",
+ "Travel alone to a new city","Attend an event or class where you know no one","Spend a full day alone without messaging or calling anyone",
+ "Write down your greatest fears and face one of them","Turn off your phone for an entire day","Sit in silence for 30 minutes without distractions",
+ "Write honestly about your mistakes and what they taught you","Meditate every day for 30 days and notice what changes",
+ "Go to the gym alone consistently","Take a solo adventure: a hike or long walk","List everything that scares you or keeps you from moving forward",
+ "Read an entire book in a quiet place","Write a personal mission for your life","List the habits that are keeping you stuck",
+ "Spend a full day alone in nature","Take a long drive without a fixed destination","Ask yourself difficult questions about your future",
+ "Start a conversation with a stranger","Go somewhere you feel slightly out of place","Try a new hobby alone","Attend a networking event alone",
+ "Take a course or workshop where you are a beginner","Write, without limiting yourself, the life you truly want",
+ "Reflect on your childhood and how it shaped you","Create a plan for the next five years of your life",
+ "Spend a full day without entertainment: no TV, social media, or music","Sit alone and ask: am I proud of the person I am becoming?"
+];
+
 const TRILHA=[
  ["Princípios da Mente","Neuroplasticidade","Metacognição","Vieses cognitivos (incl. inconscientes)","Psicologia da atenção","Fadiga de decisão","Ciência da procrastinação"],
  ["Funcionamento Humano","Inteligência emocional","Arquitetura de hábitos","Human Design","Astrologia aplicada ao autoconhecimento","Comportamento humano","Antropologia","Epigenética","Cronobiologia","Ciência do sono"],
@@ -1165,8 +1558,8 @@ const deIso=s=>{const[a,m,d]=s.split("-").map(Number);return new Date(a,m-1,d)};
 const hoje=()=>zerar(new Date());
 const hojeIso=()=>iso(hoje());
 const difDias=(a,b)=>Math.round((zerar(a)-zerar(b))/DIA_MS);
-const fmtLonga=d=>d.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
-const fmtCurta=d=>d.toLocaleDateString("pt-BR",{day:"2-digit",month:"short"});
+const fmtLonga=d=>d.toLocaleDateString(IDIOMA==="en"?"en-US":"pt-BR",{weekday:"long",day:"numeric",month:"long"});
+const fmtCurta=d=>d.toLocaleDateString(IDIOMA==="en"?"en-US":"pt-BR",{day:"2-digit",month:"short"});
 const diaPlano=()=>difDias(hoje(),INICIO)+1;   // <1 = ainda não começou
 
 
@@ -1891,6 +2284,37 @@ const SALMOS = [
   "Senhor, com tudo o que tenho, eu te louvo hoje. Obrigado pelo fôlego de mais um dia. Amém."]];
 
 
+const SALMOS_EN={
+ 23:["The Lord is my shepherd; I shall lack nothing. He leads me beside still waters. Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me.","God's guidance and presence in dark valleys"],
+ 27:["The Lord is my light and my salvation. Whom shall I fear? One thing I have asked of the Lord: that I may dwell in his house all the days of my life.","courage and a clear priority in the middle of fear"],
+ 34:["I will bless the Lord at all times. Taste and see that the Lord is good. Blessed is the one who takes refuge in him.","gratitude, trust, and remembering God's help"],
+ 37:["Commit your way to the Lord. Trust also in him, and he will act. Rest in the Lord and wait patiently for him.","surrendering control and waiting without anxiety"],
+ 46:["God is our refuge and strength, a very present help in trouble. Be still, and know that I am God.","finding stillness and refuge when life feels unstable"],
+ 51:["Create in me a clean heart, O God. Renew a right spirit within me. A broken and contrite heart you will not despise.","honest repentance and inner renewal"],
+ 62:["My soul rests in God alone. Trust in him at all times. Pour out your heart before him. God is a refuge for us.","silence, honest prayer, and security in God"],
+ 90:["Teach us to count our days, that we may gain a heart of wisdom. Satisfy us in the morning with your loving kindness.","the brevity of life and living with wisdom"],
+ 91:["The one who dwells in the secret place of the Most High will rest in the shadow of the Almighty. He is my refuge and my fortress.","making God's presence a home, not an emergency visit"],
+ 100:["Serve the Lord with gladness. Come before his presence with singing. Give thanks to him, for the Lord is good.","joyful worship and gratitude"],
+ 103:["Praise the Lord, my soul, and do not forget all his benefits: who forgives, heals, and redeems your life from destruction.","remembering grace, forgiveness, and care"],
+ 116:["I love the Lord because he listens to my voice. What will I give to the Lord for all his benefits toward me?","responding to a God who listens"],
+ 121:["I lift up my eyes to the hills. My help comes from the Lord, who made heaven and earth. He who keeps you will not slumber.","looking toward God for watchful help"],
+ 127:["Unless the Lord builds the house, those who build it labor in vain. It is vain to rise early and stay up late, for he gives sleep to his loved ones.","work, dependence on God, and rest"],
+ 130:["Out of the depths I have cried to you, Lord. My soul waits for the Lord more than watchmen wait for the morning.","hope and patient prayer from a deep place"],
+ 133:["See how good and pleasant it is for brothers to live together in unity. There the Lord commands the blessing.","community, unity, and the cost of isolation"],
+ 139:["Lord, you have searched me and known me. Where could I go from your Spirit? Where could I flee from your presence?","being fully known and still fully loved"],
+ 145:["Every day I will praise you. The Lord is good to all, and his tender mercies are over all his works.","daily praise and God's faithful goodness"],
+ 150:["Praise God in his sanctuary. Praise him with trumpet, harp, strings, and cymbals. Let everything that has breath praise the Lord.","joyful, expressive praise"]
+};
+function salmoLocal(s){
+  if(IDIOMA!=="en"||!s)return s;
+  const e=SALMOS_EN[s[0]];if(!e)return s;
+  const tema=e[1];
+  return[s[0],"Psalms "+s[0],e[0],
+    "A psalm about "+tema+". Read it as an invitation to bring this part of your life before God today.",
+    ["Notice what this psalm reveals about God's character.","Name honestly where "+tema+" meets your life today.","Turn the central line into a short prayer before moving on."],
+    "Where do you most need "+tema+" today?",
+    "Lord, meet me today with "+tema+". Help me trust you and respond with honesty. Amen."]}
+
 const PLANO_CTX={
  "1 João":["Carta de João já idoso, a comunidades sacudidas por mestres que negavam que Jesus tinha vindo em carne de verdade. Ele não escreve para assustar: escreve para dar certeza a quem ficou em dúvida se a própria fé é real.",
   ["João repete três testes ao longo da carta: obedecer, amar o irmão e crer em quem Jesus é.",
@@ -2540,7 +2964,7 @@ function vMarcos(){
       ${barra(n/DESAFIOS.length*100,n>0&&n<DESAFIOS.length)}
       <p style="font-size:var(--fs-apoio);color:var(--dim);margin-top:10px">Sem prazo, sem ordem. Cada um marcado é uma prova de que você aguenta a própria companhia.</p>
     </div>
-    ${DESAFIOS.map((t,i)=>`<label class="crow${f.includes(i)?" feito":""}"><input type="checkbox" data-desafio="${i}" ${f.includes(i)?"checked":""}><span>${esc(t)}</span><span class="cdet">${i+1}</span></label>`).join("")}
+    ${(IDIOMA==="en"?DESAFIOS_EN:DESAFIOS).map((t,i)=>`<label class="crow${f.includes(i)?" feito":""}"><input type="checkbox" data-desafio="${i}" ${f.includes(i)?"checked":""}><span>${esc(t)}</span><span class="cdet">${i+1}</span></label>`).join("")}
   </details>`})()}`}
 
 function vConfiguracoes(){return`
@@ -2557,6 +2981,12 @@ function vConfiguracoes(){return`
     <div class="cab2">Áreas do painel<span class="nota">mostre apenas o que você usa</span></div>
     ${[["devocional","Devocional","A Palavra, salmos e diário espiritual"],["nofap","NoFap","Contador de reboot e diário de transmutação"]].map(([id,n,d])=>
       `<label class="crow${modOn(id)?" feito":""}"><input type="checkbox" data-modulo="${id}" ${modOn(id)?"checked":""}><span>${n}<span class="cdet" style="display:block;font-weight:400">${d}</span></span></label>`).join("")}
+  </div>
+  <div class="secao" style="margin-top:24px">
+    <div class="cab2">Idioma<span class="nota">fica salvo neste navegador</span></div>
+    <div class="privLinha"><div><b>Idioma do painel</b><span>Muda a interface e a Bíblia; seus textos pessoais não são traduzidos.</span></div>
+      <div class="idiomaSel" role="group" aria-label="Idioma"><button type="button" data-idioma="pt">PT</button><button type="button" data-idioma="en">EN</button></div>
+    </div>
   </div>`}
 
 function vPrivacidade(){return`
@@ -2958,7 +3388,7 @@ function vNofap(){
       <div class="v4corpo">
         ${(()=>{
           const seg=new Date(hoje().getTime()-((hoje().getDay()+6)%7)*DIA_MS);
-          const nn=["seg","ter","qua","qui","sex","sáb","dom"];
+          const nn=IDIOMA==="en"?["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]:["seg","ter","qua","qui","sex","sáb","dom"];
           const ds=[...Array(7)].map((_,i)=>iso(new Date(seg.getTime()+i*DIA_MS)));
           const feitos=ds.filter(s2=>(nf.transmutacao[s2]||"").trim()).length;
           const det=ds.map((s2,i)=>(nf.transmutacao[s2]||"").trim()?nn[i]:null).filter(Boolean).join(" · ");
@@ -2995,8 +3425,8 @@ function vNofap(){
           <p class="dvTexto" style="margin:0 0 4px">"Como a cidade com os muros derrubados, assim é quem não sabe dominar-se."</p>
           <p style="font-size:var(--fs-mini);letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin:0">Provérbios 25:28</p>
         </div>
-        <p class="dvTexto" style="margin:0">Contra esse pecado você não luta — você <b>foge</b>, e corre para os braços daquele que você ama.</p>
-        <p style="font-size:var(--fs-apoio);color:var(--dim);margin:0">O único pecado que a Bíblia chama de "contra o próprio corpo" — e o único ladrão para quem nós mesmos abrimos a porta (João 10:10). Cada vez que entra, ele leva <b style="color:var(--tx)">a clareza</b>, <b style="color:var(--tx)">a luta</b>, <b style="color:var(--tx)">o lugar</b> e <b style="color:var(--tx)">o tempo</b> — o único que ninguém devolve.</p>
+        <p class="dvTexto" style="margin:0">${IDIOMA==="en"?'You do not stand and fight this sin — you <b>flee</b> from it and run toward the arms of the one you love.':'Contra esse pecado você não luta — você <b>foge</b>, e corre para os braços daquele que você ama.'}</p>
+        <p style="font-size:var(--fs-apoio);color:var(--dim);margin:0">${IDIOMA==="en"?'The Bible describes this sin as being against one\'s own body — a thief to whom we open the door ourselves. Each time it enters, it takes <b style="color:var(--tx)">clarity</b>, <b style="color:var(--tx)">strength</b>, <b style="color:var(--tx)">place</b>, and <b style="color:var(--tx)">time</b> — the one thing no one can return.':'O único pecado que a Bíblia chama de "contra o próprio corpo" — e o único ladrão para quem nós mesmos abrimos a porta (João 10:10). Cada vez que entra, ele leva <b style="color:var(--tx)">a clareza</b>, <b style="color:var(--tx)">a luta</b>, <b style="color:var(--tx)">o lugar</b> e <b style="color:var(--tx)">o tempo</b> — o único que ninguém devolve.'}</p>
         <p style="font-size:var(--fs-apoio);color:var(--tx);font-style:italic;margin:0">O mal não precisa te destruir — só te distrair. Jesus veio para dar vida, e vida em abundância.</p>
       </div>`:""}
     </div>
@@ -3009,7 +3439,17 @@ function vNofap(){
   </div>`}
 
 
-let capAberto=null,capCarregando=null,versosSel=new Set(),ancoraSel=null;
+let capAberto=null,capCarregando=null,capReq=0,versosSel=new Set(),ancoraSel=null;
+const tradPadrao=()=>IDIOMA==="en"?"web":"almeida";
+const tradOutra=t=>t==="web"?"kjv":"web";
+const tradNome=t=>({almeida:"Almeida",web:"WEB",kjv:"KJV"}[t]||String(t).toUpperCase());
+function refApiBiblia(livroCap,trad){
+  const m=livroCap.match(/^(.+?)\s+(\d+)$/);if(!m)return"";
+  const nome=m[1].trim().toLowerCase(),n=m[2];
+  const en={"1 joão":"1+john","provérbios":"proverbs","filipenses":"philippians","joão":"john",
+    "mateus":"matthew","marcos":"mark","lucas":"luke","gênesis":"genesis","apocalipse":"revelation","salmos":"psalms"};
+  const pt={...en,"salmos":"salmos"};
+  return`${(trad==="almeida"?pt:en)[nome]||nome}+${n}`}
 function limparSel(){versosSel.clear();ancoraSel=null;
   document.querySelectorAll(".versos p.sel").forEach(p=>p.classList.remove("sel"));
   document.querySelector(".selPop")?.remove()}
@@ -3026,7 +3466,7 @@ function pintarPop(extra=""){
   const card=document.querySelector(".leitorCard");if(!card)return;
   const el=document.createElement("div");el.className="selPop";
   el.innerHTML=`
-    <div class="selCab"><span><b>${esc(refSel())}</b> · ALMEIDA</span>
+    <div class="selCab"><span><b>${esc(refSel())}</b> · ${tradNome(capAberto.trad).toUpperCase()}</span>
       <button class="selX" data-selfechar title="Fechar">✕</button></div>
     <div class="selRow"><span>Destaque</span><span class="selCores">
       ${["am","vd","az","rs"].map(c=>`<button class="mtDot" data-mtcor="${c}"></button>`).join("")}
@@ -3058,26 +3498,24 @@ async function copiarSel(){
   try{await navigator.clipboard.writeText(`"${textoSel()}" — ${refSel()}`)}catch(e){}
   toast('<span class="tok">✓</span> Versículo copiado');limparSel()}
 async function compartilharSel(){
-  const t=`"${textoSel()}" — ${refSel()} (Almeida)`;
+  const t=`"${textoSel()}" — ${refSel()} (${tradNome(capAberto.trad)})`;
   if(navigator.share){try{await navigator.share({text:t})}catch(e){}}
   else{try{await navigator.clipboard.writeText(t)}catch(e){}
     toast('<span class="tok">✓</span> Copiado para compartilhar')}
   limparSel()}
-async function lerCapitulo(livroCap,trad="almeida"){
+async function lerCapitulo(livroCap,trad=tradPadrao()){
   const m=livroCap.match(/^(.+?)\s+(\d+)$/);if(!m)return;
-  const nome=m[1].trim().toLowerCase(),n=m[2];
-  const LIVRO_API={"1 joão":"1+john","provérbios":"proverbs","filipenses":"philippians","joão":"john",
-    "mateus":"matthew","marcos":"mark","lucas":"luke","gênesis":"genesis","apocalipse":"revelation","salmos":"salmos"};
+  const req=++capReq;
   versosSel.clear();capCarregando=livroCap;capAberto=null;pintar();
   try{
-    {   // só Almeida nesta versão: é domínio público. NVI exige licença própria.
-      const r=await fetch(`https://bible-api.com/${LIVRO_API[nome]||nome}+${n}?translation=almeida`);
+    {
+      const r=await fetch(`https://bible-api.com/${refApiBiblia(livroCap,trad)}?translation=${trad}`);
       const d=await r.json();
-      if(capCarregando!==livroCap)return;
-      if(d.verses&&d.verses.length)capAberto={ref:d.reference,versos:d.verses,trad:"almeida",livroCap};
+      if(req!==capReq)return;
+      if(d.verses&&d.verses.length)capAberto={ref:d.reference,versos:d.verses,trad,livroCap};
       else toast('<span class="terr">Capítulo não encontrado.</span>');
     }
-  }catch(e){if(capCarregando!==livroCap)return;toast('<span class="terr">Sem internet para carregar o capítulo.</span>')}
+  }catch(e){if(req!==capReq)return;toast('<span class="terr">Sem internet para carregar o capítulo.</span>')}
   capCarregando=null;pintar()}
 
 function linkBiblia(livroCap){
@@ -3086,12 +3524,13 @@ function linkBiblia(livroCap){
   const nome=m[1].trim().toLowerCase(),n=m[2];
   const COD={"1 joão":"1JN","provérbios":"PRO","filipenses":"PHP","joão":"JHN",
     "mateus":"MAT","marcos":"MRK","lucas":"LUK","gênesis":"GEN","apocalipse":"REV","salmos":"PSA"};
-  return`https://www.bible.com/pt/bible/212/${COD[nome]||"PSA"}.${n}.ARC`}
+  return IDIOMA==="en"?`https://www.bible.com/bible/111/${COD[nome]||"PSA"}.${n}.NIV`
+                       :`https://www.bible.com/pt/bible/212/${COD[nome]||"PSA"}.${n}.ARC`}
 
 let dvRapido=false;
 function vDevocional(){
   const hIso=hojeIso(),diaIdx=Math.floor(zerar(hoje()).getTime()/DIA_MS);
-  const sal=SALMOS[diaIdx%SALMOS.length];
+  const sal=salmoLocal(SALMOS[diaIdx%SALMOS.length]);
   const [num,ref,texto,ctx,pontos,pergunta,oracao]=sal;
   const hist=E.devocional.historico[hIso]||{};
   const estagios=hist.estagios||[false,false,false,false,false];
@@ -3102,7 +3541,7 @@ function vDevocional(){
   const diarioRecente=Object.entries(E.devocional.historico)
     .filter(([,r])=>r.diario).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,6);
   const st=streakDevocional();
-  const favSalmos=E.devocional.favoritos.map(n=>SALMOS.find(s=>s[0]===n)).filter(Boolean);
+  const favSalmos=E.devocional.favoritos.map(n=>salmoLocal(SALMOS.find(s=>s[0]===n))).filter(Boolean);
 
   if(dvRapido)return`
   <div class="cabecalho"><h1>Devocional</h1>${pillsTopo()}</div>
@@ -3156,7 +3595,8 @@ function vDevocional(){
   ${capCarregando?`<div class="secao leitorCard" style="margin-bottom:0"><div class="cab2">Abrindo ${esc(capCarregando)}…</div><div class="versos"><p style="color:var(--dim)">Buscando o texto…</p></div></div>`:""}
   ${capAberto?`<div class="secao leitorCard" style="margin-bottom:0;border-color:var(--w14)">
     <div class="cab2">${esc(capAberto.ref)}<span class="nota" style="display:flex;gap:5px;align-items:center">
-      <span class="trad on">ALMEIDA</span>
+      <button class="trad ${capAberto.trad===tradPadrao()?"on":""}" data-trad="${tradPadrao()}">${tradNome(tradPadrao()).toUpperCase()}</button>
+      ${IDIOMA==="en"?`<button class="trad ${capAberto.trad===tradOutra(tradPadrao())?"on":""}" data-trad="${tradOutra(tradPadrao())}">${tradNome(tradOutra(tradPadrao())).toUpperCase()}</button>`:""}
       <button class="bt ghost" data-fechacap="1" style="font-size:10px;padding:4px 10px;margin-left:4px">✕</button></span></div>
     <div class="versos">${capAberto.versos.map(v=>{const g=(E.devocional.grifos[capAberto.livroCap]||{})[v.verse];return `<p data-verso="${v.verse}"${g?` class="g-${g}"`:""}><sup>${v.verse}</sup>${esc(v.text.trim())}</p>`}).join("")}</div>
   </div>`:""}
@@ -3623,7 +4063,7 @@ function vSaude(){
             <text x="50" y="62" text-anchor="middle" font-size="8" fill="var(--dim)">de 7</text>
           </svg>
           <div class="v4info"><b>${semOk} ${semOk===1?"dia":"dias"} com ${JEJUM_META}h</b>
-            <span>${(()=>{const nn=["seg","ter","qua","qui","sex","sáb","dom"];
+            <span>${(()=>{const nn=IDIOMA==="en"?["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]:["seg","ter","qua","qui","sex","sáb","dom"];
               const det=semana.map((x,i)=>x.h!=null?`${nn[i]} ${Math.round(x.h)}h`:null).filter(Boolean).join(" · ");
               return det||"sem registro ainda"})()}</span>
             <span>${semMedia!=null?`média ${horasTx(semMedia)} · `:""}meta 7 × ${JEJUM_META}h</span></div>`})()}
@@ -3646,7 +4086,7 @@ function vSaude(){
   <details class="secao sosDet" data-estudoautofagia="1">
     <summary class="cab2" style="cursor:pointer;list-style:none">Autofagia — a reciclagem das células<span class="nota">toque para abrir · ciência e jejum</span></summary>
     <div style="padding:16px 18px;max-width:680px">
-      <p style="font-size:var(--fs-corpo);line-height:1.55;color:var(--tx)">A <b>autofagia</b> é a reciclagem interna das células: estruturas chamadas <b>lisossomos</b> decompõem componentes e reaproveitam seus materiais. Esse processo ajuda na manutenção celular e na adaptação à falta de nutrientes. O jejum pode influenciá-lo, mas <b>não existe um horário universal para “ativar” a autofagia</b> — nem comprovação de rejuvenescimento por esse motivo.</p>
+      <p style="font-size:var(--fs-corpo);line-height:1.55;color:var(--tx)">${IDIOMA==="en"?'<b>Autophagy</b> is the cell\'s internal recycling system: structures called <b>lysosomes</b> break down components and reuse their materials. This supports cell maintenance and adaptation when nutrients are scarce. Fasting may influence it, but <b>there is no universal time when autophagy switches on</b>, nor proof of rejuvenation for that reason.':'A <b>autofagia</b> é a reciclagem interna das células: estruturas chamadas <b>lisossomos</b> decompõem componentes e reaproveitam seus materiais. Esse processo ajuda na manutenção celular e na adaptação à falta de nutrientes. O jejum pode influenciá-lo, mas <b>não existe um horário universal para “ativar” a autofagia</b> — nem comprovação de rejuvenescimento por esse motivo.'}</p>
       <p style="font-size:var(--fs-apoio);color:var(--dim);margin-top:10px">Os estudos em humanos ainda são limitados. O contador mede tempo sem comer, não autofagia; não prolongue o jejum para tentar ativá-la.</p>
       <p style="font-size:var(--fs-apoio);color:var(--dim);margin-top:10px">Fontes: <a href="https://www.nobelprize.org/prizes/medicine/2016/press-release/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Nobel · 2016</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40345145/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Estudo em humanos · 2025</a> · <a href="https://www.nia.nih.gov/news/calorie-restriction-and-fasting-diets-what-do-we-know" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">NIH · cuidados</a></p>
     </div>
@@ -3892,6 +4332,7 @@ function pintar(){
  pintarNav();$("#main").innerHTML=V[vista]();
  window.PanelUpdates?.refresh();
  atualizarAvatares();
+ localizarDOM(document.body);
 }
 function atualizarAvatares(){
  const inicial=(USUARIO_NOME||"P").slice(0,1).toUpperCase();
@@ -4393,6 +4834,12 @@ document.addEventListener("click",ev=>{const b=ev.target.closest("#temaSel butto
   if(b.dataset.tema==="sistema")ls.del("pvTema");else ls.set("pvTema",b.dataset.tema);
   aplicarTema()});
 aplicarTema();
+
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-idioma]");if(!b)return;
+  IDIOMA=b.dataset.idioma==="en"?"en":"pt";localStorage.pvIdioma=IDIOMA;
+  if(!$("#auth-screen")?.hidden){localizarDOM(document.body);return}
+  const cap=capAberto?.livroCap||capCarregando;
+  if(cap)lerCapitulo(cap,tradPadrao());else pintar()});
 
 
 function aplicarMin(){document.body.classList.toggle("min",ls.get("pvMin")==="1")}

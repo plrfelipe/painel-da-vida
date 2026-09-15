@@ -222,7 +222,7 @@ window.ONB = (() => {
  function resumo(){
   const hoje = new Date();
   const fim = new Date(hoje.getTime()+89*86400000);
-  const dia = d => d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
+  const dia = d => d.toLocaleDateString(localStorage.pvIdioma==='en'?'en-US':'pt-BR',{day:'2-digit',month:'short'});
   const nomes = (ids,lista) => ids.map(i=>(lista.find(x=>x.id===i)||{}).n).filter(Boolean);
   const metas = (resp.metas||[]).filter(m=>m&&m.trim());
   const prio = (PRIORIDADES.find(p=>p.id===resp.prioridade)||{}).n;
