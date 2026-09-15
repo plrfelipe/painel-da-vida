@@ -1301,6 +1301,26 @@ Object.assign(UI_EN,{
   "Ir para o bloco":"Go to block","Fechar aviso":"Close alert","Escolha um horário válido e pelo menos um dia.":"Choose a valid time and at least one day."
 });
 Object.assign(UI_EN,{
+  "Dormir e acordar na mesma hora todos os dias — inclusive no fim de semana. Sem cochilo longo, cafeína cortada no meio da tarde.":"Go to sleep and wake up at the same time every day — including weekends. No long naps, and stop caffeine in the afternoon.",
+  "A noite protege a manhã":"The evening protects the morning","Encerrar o dia antes de deitar: tela fora do quarto, leitura leve, luz baixa.":"Wind down before bed: keep screens out of the bedroom, read something light, and dim the lights.",
+  "A âncora é o acordar":"Wake-up time is the anchor","Levantar na hora marcada mesmo depois de uma noite ruim. O relógio se acerta de manhã, não de noite.":"Get up at the scheduled time even after a bad night. Your body clock resets in the morning, not at night.",
+  "Nada de ferramenta, sistema ou projeto novo antes da entrega do dia estar feita.":"No new tool, system, or project before today's main delivery is complete.",
+  "A mais difícil primeiro":"Hardest first","Decidida na véspera, feita no primeiro bloco — o dia é ganho de manhã.":"Choose it the night before and complete it in the first block — win the day in the morning.",
+  "Terminar o que começou":"Finish what you started","Um projeto por vez até o fim. O resto espera no estacionamento.":"One project at a time until it is finished. Everything else waits in the parking lot.",
+  "Treino nos dias marcados":"Train on scheduled days","Os dias combinados são inegociáveis. Curto e feito vale mais que perfeito e adiado.":"Scheduled days are non-negotiable. Short and completed beats perfect and postponed.",
+  "Comida que joga a favor":"Food that works for you","Proteína em cada refeição, horário fixo para comer, nenhuma decisão de comida tomada com fome.":"Protein at every meal, consistent mealtimes, and no food decisions made while hungry.",
+  "Movimento todo dia":"Move every day","Cardio ou caminhada nos dias sem força — o corpo não tira folga inteira.":"Do cardio or walk on non-strength days — your body never takes a full day off.",
+  "Anotar tudo que entra e sai":"Record every inflow and outflow","Todo gasto registrado no dia em que acontece. Não existe gasto pequeno demais para anotar.":"Record every expense on the day it happens. No expense is too small to track.",
+  "Teto do mês definido":"Set a monthly ceiling","Um orçamento decidido no dia 1 e revisado no fim — não renegociado no meio.":"Set the budget on day one and review it at the end — do not renegotiate it midway.",
+  "Primeiro a reserva":"Save first","Separar a sobra assim que entra, antes de qualquer gasto opcional.":"Move money to savings as soon as it arrives, before any optional spending.",
+  "A fuga tem nome":"Name the escape","Saber exatamente para onde você foge — e bloquear esse caminho no primeiro bloco.":"Know exactly where you escape to — and block that path during the first work block.",
+  "Um bloco de cada vez":"One block at a time","90 minutos numa coisa só, sem trocar de tela. Profundidade vem de não interromper.":"Spend 90 minutes on one thing without switching screens. Depth comes from staying uninterrupted.",
+  "Sem rede antes da entrega":"No social media before delivery","Rede social só depois da entrega do dia. O mundo pode esperar até lá.":"Use social media only after the day's delivery. The world can wait until then.",
+  "Plantar antes de colher":"Plant before harvesting","Compartilhar o que está aprendendo, sem vender nada por enquanto.":"Share what you are learning without selling anything yet.",
+  "Estudo com destino":"Study with a purpose","Uma hora por dia no que você quer construir — estudo dirigido, não curiosidade solta.":"Spend one hour a day studying what you want to build — focused study, not aimless curiosity.",
+  "Gente do caminho":"People on the same path","Uma conversa por semana com alguém que já faz o que você quer fazer.":"Have one conversation a week with someone already doing what you want to do."
+});
+Object.assign(UI_EN,{
   "\"Como a cidade com os muros derrubados, assim é quem não sabe dominar-se.\"":"“Like a city whose walls are broken through is a person who lacks self-control.”",
   "Provérbios 25:28 · NVI":"Proverbs 25:28 · WEB",
   "Contra esse pecado você não luta — você foge, e corre para os braços daquele que você ama.":"You do not stand and fight this sin — you flee from it and run toward the arms of the one you love.",
@@ -2661,8 +2681,8 @@ function vDash(){
     <div class="secao" style="margin-bottom:0">
       <div class="cab2">Agora<span class="nota">${new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</span></div>
       <div style="padding:16px 18px">
-        <div style="display:flex;align-items:center;gap:10px"><span class="dot on"></span><b style="font-size:var(--fs-h3)">${esc(atual.t)}</b><span style="color:var(--dim);font-size:var(--fs-apoio);font-variant-numeric:tabular-nums">${atual.h}</span></div>
-        <p style="color:var(--dim);font-size:var(--fs-apoio);margin:6px 0 0 17px">${esc(atual.d)}</p>
+        <div style="display:flex;align-items:center;gap:10px"><span class="dot on"></span><b style="font-size:var(--fs-h3)">${esc(traduzUi(atual.t))}</b><span style="color:var(--dim);font-size:var(--fs-apoio);font-variant-numeric:tabular-nums">${atual.h}</span></div>
+        <p style="color:var(--dim);font-size:var(--fs-apoio);margin:6px 0 0 17px">${esc(traduzUi(atual.d))}</p>
       </div>
     </div>
     ${sonoRapidosHTML("dashSonoRapidos")}
@@ -2676,7 +2696,7 @@ function vDash(){
       aoMudar:m=>{E.metas.forEach(x=>{x.p=Math.max(0,Math.min(100,+x.p||0))});if(m)salvar();pintar()},add:"adicionar meta"})}</div></div>`:""}
   <div class="secTit">As três alavancas</div>
   <div class="mrow">
-    ${alavancasDe().map((a,i)=>`<div class="mcard"><span class="l2">Alavanca 0${i+1}</span><b>${esc(a.t)}</b><p>${esc(a.d)}</p></div>`).join("")}
+    ${alavancasDe().map((a,i)=>`<div class="mcard"><span class="l2">Alavanca 0${i+1}</span><b>${esc(traduzUi(a.t))}</b><p>${esc(traduzUi(a.d))}</p></div>`).join("")}
   </div>
   <div class="${IDIOMA==="en"?"":"duas"}" style="margin-bottom:24px">
   <div class="secao pvFoldCard${E.preferencias?.cardsOcultos?.autoavaliacao?' pvRecolhido':''}" data-card="autoavaliacao" style="margin-bottom:0">

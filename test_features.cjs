@@ -100,6 +100,14 @@ test('every built-in routine block and routine control has an English translatio
  assert.match(html,/esc\(traduzUi\(r\.t\)\)/);assert.match(html,/esc\(traduzUi\(r\.d\)\)/);assert.match(html,/esc\(traduzUi\(p\.n\)\)/);
  const features=fs.readFileSync('panel-features.js','utf8');assert.match(features,/function pvUi/);assert.match(features,/pvUi\(title\)/);
 });
+test('every priority-based dashboard lever is rendered through English translation',()=>{
+ const html=fs.readFileSync('index.html','utf8'),translations=html.slice(html.indexOf('const UI_EN='),html.indexOf('const UI_RE='));
+ const levers=html.slice(html.indexOf('const ALAVANCAS_PRIO='),html.indexOf('const alavancasDe='));
+ const texts=[...levers.matchAll(/\b[td]:"([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(texts.length,36);for(const text of texts)assert.ok(translations.includes(JSON.stringify(text)+':'),`missing lever translation: ${text}`);
+ assert.match(html,/alavancasDe\(\)\.map\(\(a,i\)=>`[^`]*traduzUi\(a\.t\)[^`]*traduzUi\(a\.d\)/);
+ assert.match(html,/traduzUi\(atual\.t\)/);assert.match(html,/traduzUi\(atual\.d\)/);
+});
 test('go to block opens the blocks tab and focuses the matching row without marking habits',()=>{
  const target={dataset:{blocolembrete:'2:Treino'},focus:()=>target.focused=true,scrollIntoView:o=>target.scroll=o,classList:{add:c=>target.highlight=c,remove:()=>{}}},saved={};let paints=0;
  const ctx={document:{addEventListener:()=>{},querySelectorAll:()=>[{dataset:{blocolembrete:'0:Acordar'}},target]},setInterval:()=>{},setTimeout:()=>{},window:{matchMedia:()=>({matches:true})},ls:{set:(k,v)=>saved[k]=v},pintar:()=>paints++,vista:'config',chipRotina:'promessas'};
