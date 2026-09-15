@@ -75,6 +75,8 @@
   font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;padding:12px 26px;cursor:pointer}
 .onbBt:hover{opacity:.9}
 .onbBt:disabled{opacity:.45;cursor:default}
+.onbBt.girando{display:inline-flex;align-items:center;gap:9px}
+.onbBt.girando svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:giraAtualizar .8s linear infinite}
 .onbVoltar{background:none;border:none;color:var(--dim);font-size:12.5px;cursor:pointer;padding:6px}
 .onbVoltar:hover{color:var(--tx)}
 .onbPular{margin-left:auto;background:none;border:none;color:var(--dim);font-size:12px;cursor:pointer;padding:6px}
