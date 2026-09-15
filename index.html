@@ -2489,6 +2489,30 @@ function saudacoesPossiveis(){
   const L=[];
   const add=(...ts)=>ts.forEach(t=>L.push(F(t)));
 
+  if(IDIOMA==="en"){
+    if(h<5)add("Still awake, {n}?","Working late, {n}?");
+    else if(h<8)add("Good morning, {n}.","An early start, {n}?");
+    else if(h<12)add("Good morning, {n}.","Ready when you are, {n}.");
+    else if(h<18)add("Good afternoon, {n}.","How is it going, {n}?");
+    else if(h<22)add("Good evening, {n}.","How was your day, {n}?");
+    else add("Good evening, {n}.","Time to rest, {n}?");
+    if(h>=5)add("Good to see you, {n}.","Where shall we start, {n}?","Hey, {n}. Ready to get started?","What is on your mind today, {n}?");
+    if(dp>=1&&dp<=DIAS_PLANO){
+      if(dp===1||dp%10===0)add(`Day ${dp} of ${DIAS_PLANO}, {n}.`);
+      if(dp>=DIAS_PLANO-7)add(`Day ${dp} of ${DIAS_PLANO}, {n}. The home stretch.`);
+    }
+    if(total&&feitos===total)add("All habits checked today, {n}.","Day complete, {n}.");
+    else if(total&&feitos===0&&h>=12)add("No habits checked yet, {n}.");
+    else if(total&&feitos===total-1)add("One habit left, {n}.");
+    if(modOn("nofap")){
+      const nfd=Math.max(0,difDias(hoje(),deIso(E.nofap.inicio))+1);
+      if(nfd>=7&&nfd%7===0)add(`{n}, ${nfd/7} ${nfd===7?"week":"weeks"} of reboot.`);
+    }
+    if(dsem===1&&h>=5&&h<12)add("A new Monday, {n}.");
+    if(dsem===0&&h>=12)add("Happy Sunday, {n}.");
+    return L;
+  }
+
   if(h<5)      add("Acordado até tarde, {n}?","Ainda de pé, {n}?","Boa madrugada, {n}.","Trabalhando tarde, {n}?");
   else if(h<8) add("Bom dia, {n}.","De pé cedo, {n}?","Começando cedo hoje, {n}?","Bom dia bem cedo, {n}.");
   else if(h<12)add("Bom dia, {n}.","Como vai, {n}?","Bom dia. Como está o dia, {n}?","Pronto quando você estiver, {n}.");
@@ -2518,7 +2542,7 @@ function saudacoesPossiveis(){
 
 function fraseDoDia(){
   const L=saudacoesPossiveis();
-  if(!L.length)return"Bem-vindo.";
+  if(!L.length)return tr("Bem-vindo.","Welcome.");
   const ultima=ls.get("pvSaudacao");
   const pool=L.length>1?L.filter(f=>f!==ultima):L;
   const f=pool[Math.floor(Math.random()*pool.length)];
@@ -2568,7 +2592,45 @@ const CITACOES=[
  ["Não é falta de tempo: é excesso de coisas que não deveriam existir.","Trabalhe 4 Horas por Semana · Timothy Ferriss"],
  ["O que você mede em dólar, você deixa de medir em desespero.","Renda em Dólar · Erik B. Cardoso"],
  ["Coragem é fazer a coisa certa quando você não sabe como vai dar certo.","Charlie Kirk"]];
-const citacao=()=>CITACOES[Math.floor(Math.random()*CITACOES.length)];
+const CITACOES_EN=[
+ ["Those who sow in tears will reap with songs of joy.","Psalms 126:5"],
+ ["This is the day the Lord has made; let us rejoice and be glad in it.","Psalms 118:24"],
+ ["Weeping may last for a night, but joy comes in the morning.","Psalms 30:5"],
+ ["Commit your way to the Lord; trust in him, and he will act.","Psalms 37:5"],
+ ["The Lord is my shepherd; I shall not want.","Psalms 23:1"],
+ ["Be still, and know that I am God.","Psalms 46:10"],
+ ["Your word is a lamp to my feet and a light to my path.","Psalms 119:105"],
+ ["Be strong and courageous; do not be afraid or discouraged.","Joshua 1:9"],
+ ["Those who wait upon the Lord will renew their strength.","Isaiah 40:31"],
+ ["I can do all things through him who strengthens me.","Philippians 4:13"],
+ ["Less, but better.","Essentialism · Greg McKeown"],
+ ["If it is not a clear yes, it is a clear no.","Essentialism · Greg McKeown"],
+ ["You can do anything, but not everything.","Essentialism · Greg McKeown"],
+ ["You do not rise to the level of your goals; you fall to the level of your systems.","Atomic Habits · James Clear"],
+ ["Every action is a vote for the person you want to become.","Atomic Habits · James Clear"],
+ ["Resistance cannot be seen, touched, or heard, but it can be felt.","The War of Art · Steven Pressfield"],
+ ["The amateur has excuses. The professional shows up every day.","The War of Art · Steven Pressfield"],
+ ["Sleep is the foundation that supports diet and exercise.","Why We Sleep · Matthew Walker"],
+ ["There is no aspect of the body that sleep does not improve.","Why We Sleep · Matthew Walker"],
+ ["Make an offer so good people feel foolish saying no.","$100M Offers · Alex Hormozi"],
+ ["Wealth means owning assets that earn while you sleep.","The Almanack of Naval Ravikant · Eric Jorgenson"],
+ ["Specific income cannot be rented; it must be built.","The Almanack of Naval Ravikant · Eric Jorgenson"],
+ ["The rich buy assets. The poor buy liabilities they believe are assets.","Rich Dad Poor Dad · Robert Kiyosaki"],
+ ["Most people work for money. The rich make money work for them.","Rich Dad Poor Dad · Robert Kiyosaki"],
+ ["You are paid for the value you deliver in an hour, not for the hour itself.","Secrets of the Millionaire Mind · T. Harv Eker"],
+ ["Either you control your mind, or it controls you.","Outwitting the Devil · Napoleon Hill"],
+ ["Thought is the creative energy of the universe.","The Master Key System · Charles Haanel"],
+ ["What you consistently focus on, you attract.","The Law of Attraction · William W. Atkinson"],
+ ["Willpower runs out; your environment can sustain you.","Willpower Doesn't Work · Benjamin Hardy"],
+ ["To change your life, break the habit of being yourself.","Breaking the Habit of Being Yourself · Joe Dispenza"],
+ ["The mind has two systems: one decides quickly, the other checks slowly.","Thinking, Fast and Slow · Daniel Kahneman"],
+ ["Organizing your mind means externalizing what it does not need to carry.","The Organized Mind · Daniel Levitin"],
+ ["Focus means choosing what never makes it onto the list.","Focus · Rafael Grattapaglia"],
+ ["Anxiety is the body trying to solve tomorrow's problem today.","Stress and Anxiety · Rafael Grattapaglia"],
+ ["There is too much that should not be on your schedule.","The 4-Hour Workweek · Timothy Ferriss"],
+ ["What you measure in dollars, you stop measuring in desperation.","Income in Dollars · Erik B. Cardoso"],
+ ["Courage is doing the right thing without knowing how it will work out.","Charlie Kirk"]];
+const citacao=()=>{const lista=IDIOMA==="en"?CITACOES_EN:CITACOES;return lista[Math.floor(Math.random()*lista.length)]};
 
 let constelAnimou=false,constelOnAntes=null,constelCompletaAntes=false;
 function constelacaoSVG(){
@@ -2695,7 +2757,7 @@ function vDash(){
     <div class="heroStats">
       <div class="hstat"><span class="l">Hoje</span><b>${m}<small> / ${E.habitos.length}</small></b><span class="s">hábitos marcados</span></div>
       <div class="hstat"><span class="l">Reboot</span><b>${nfDias}<small> ${nfDias===1?"dia":"dias"}</small></b><span class="s">desde ${fmtCurta(deIso(E.nofap.inicio))}</span></div>
-      <div class="hstat"><span class="l">Plano</span><b>${Math.max(0,difDias(FIM,hoje()))}<small> dias</small></b><span class="s">para concluir o ciclo</span></div>
+      <div class="hstat"><span class="l">${tr("Plano","Plan")}</span><b>${Math.max(0,difDias(FIM,hoje()))}<small> ${tr("dias","days")}</small></b><span class="s">${tr("para concluir o ciclo","to complete the cycle")}</span></div>
     </div>
   </div>
   ${falhas.length&&!(E.dias[h]||{}).nota?`<div class="alerta"><div><b>Regra dos dois dias.</b> Falhou ontem e anteontem: ${falhas.map(esc).join(" · ")}.<span>Um dia é ruído. Dois seguidos pedem o motivo — escreva na Nota do dia (aba Hábitos) e este aviso sai.</span></div></div>`:""}
