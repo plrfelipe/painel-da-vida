@@ -46,11 +46,11 @@
 .rotTb tr:focus-within .rotAcao{opacity:1;pointer-events:auto}
 .rotTb .pvLembreteChip{opacity:0;pointer-events:none;transition:opacity .15s}
 .pvBloco:hover .pvLembreteChip,.pvBloco:focus-within .pvLembreteChip,.pvLembreteChip:focus-visible{opacity:1;pointer-events:auto}
-#pvReminderAlerts{inset:16px 16px auto auto;width:min(320px,calc(100vw - 32px));height:auto;max-height:calc(100dvh - 32px);padding:0;border:0;background:transparent;gap:8px;align-content:start}
-#pvReminderAlerts .pvAlert{min-height:0;height:auto;padding:12px 14px;border-radius:var(--r-card);box-shadow:0 4px 18px #0002;font-size:var(--fs-corpo);overflow-wrap:anywhere}
+#pvReminderAlerts{inset:12px 12px auto auto;width:min(328px,calc(100vw - 24px));height:auto;max-height:calc(100dvh - 24px);padding:4px;box-sizing:border-box;border:0;background:transparent;gap:8px;align-content:start;overflow-x:hidden}
+#pvReminderAlerts .pvAlert{width:100%;min-height:0;height:auto;padding:12px 14px;box-sizing:border-box;border-radius:var(--r-card);background-clip:padding-box;box-shadow:0 4px 18px #0002;font-size:var(--fs-corpo);overflow:hidden;overflow-wrap:anywhere}
 #pvReminderAlerts .pvAlert p{margin:5px 0 10px;font-size:var(--fs-apoio);color:var(--dim)}
 #pvReminderAlerts .pvAlert>div{gap:6px;flex-wrap:wrap}
-#pvReminderAlerts .pvAlert .bt{padding:4px 10px;font-size:11px;min-height:26px}
+#pvReminderAlerts .pvAlert .bt{min-width:0;padding:4px 10px;font-size:11px;min-height:26px;border-radius:var(--r-item);box-sizing:border-box;background-clip:padding-box}
 @media(hover:none){.rotTb .pvLembreteChip{opacity:1;pointer-events:auto}}
 .pvDialog.pvModal .campo .pvCheck{display:flex;align-items:center;gap:8px;margin:0 0 16px;color:var(--tx);font-size:var(--fs-corpo);cursor:pointer;min-height:24px}
 .pvDialog.pvModal .campo .pvCheck input[type=checkbox]{width:16px;height:16px;min-height:0;flex:0 0 16px;margin:0;padding:0;accent-color:var(--ok)}
@@ -72,6 +72,7 @@
 .pvAvisoCab time{flex:none;color:var(--dim);font-size:var(--fs-apoio);font-variant-numeric:tabular-nums}
 .pvAvisoFechar{flex:none;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:var(--r-pill);background:none;color:var(--dim);font-family:inherit;font-weight:400;font-size:18px;line-height:1;cursor:pointer;padding:0}
 .pvAvisoFechar:hover{color:var(--tx);background:var(--w05)}
+#pvReminderAlerts .pvAvisoAcoes{width:100%;flex-wrap:nowrap}
 #pvReminderAlerts .pvAvisoAcoes .bt{flex:1;height:28px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;line-height:1}
 .rotTb .pvBlocoAvisado{outline:1px solid var(--ok);outline-offset:-1px}
 @media(pointer:coarse){.pvAvisoFechar{width:44px;height:44px}#pvReminderAlerts .pvAvisoAcoes .bt{min-height:44px}}

@@ -114,3 +114,10 @@ test('compact reminder has time, dismiss and navigation; snooze preserves its sc
  const before=Date.now();card.actions['[data-snooze]'].click();assert.ok(ctx.E.lembretes['2:Treino'].snoozeUntil>=before+600000);assert.equal(ctx.E.lembretes['2:Treino'].time,'11:20');assert.equal(saves,1);assert.equal(card.removed,true);
  ctx.mostrarLembrete('Treino','2:Treino');cards[1].actions['[data-dismiss]'].onclick();assert.equal(cards[1].removed,true);assert.equal(saves,1);
 });
+test('compact reminder preserves rounded card and button corners inside its scroll area',()=>{
+ const css=fs.readFileSync('panel-features.css','utf8');
+ assert.match(css,/#pvReminderAlerts\{[^}]*padding:4px[^}]*overflow-x:hidden/);
+ assert.match(css,/#pvReminderAlerts \.pvAlert\{[^}]*box-sizing:border-box[^}]*background-clip:padding-box[^}]*overflow:hidden/);
+ assert.match(css,/#pvReminderAlerts \.pvAlert \.bt\{[^}]*border-radius:var\(--r-item\)[^}]*background-clip:padding-box/);
+ assert.match(css,/#pvReminderAlerts \.pvAvisoAcoes\{width:100%;flex-wrap:nowrap\}/);
+});
