@@ -1536,6 +1536,9 @@ const JEJUM_META=16;         // horas de jejum que fecham o dia
 
 function regrasJejum(){
   const dormir=E?.perfil?.dormir||"22:00";
+  if(IDIOMA==="en")return[["Rule 1",`Sleep at ${dormir}`,"The single anchor. Get in bed half an hour earlier — every day, including difficult ones."],
+   ["Rule 2","Eat twice","A floor, not a ceiling. Two meals create the redundancy that protects protein intake."],
+   ["Rule 3",`Nothing new after ${hTx(jantarMin())}`,"If it cannot be finished in 60 minutes, do not start it: it becomes tomorrow's first task."]];
   return[["Regra 1",`Dormir ${dormir}`,"A única âncora. Na cama meia hora antes — todo dia, inclusive no difícil."],
    ["Regra 2","Comer duas vezes","Piso, não teto. Duas refeições criam a redundância que protege a proteína."],
    ["Regra 3",`Nada novo depois das ${hTx(jantarMin())}`,"Se não termina em 60 minutos, não começa: vira a primeira de amanhã."]]}
@@ -3863,29 +3866,38 @@ function vFinancas(){
   const mensalFixo=f=>emReal(f)*(f.freq==="semana"?52/12:f.freq==="ano"?1/12:1);
   const pausado=(f,d=hoje())=>!!(f.pausaDe&&f.pausaAte&&iso(d)>=f.pausaDe&&iso(d)<f.pausaAte);
   const totalFixos=(E.financas.fixos||[]).filter(f=>!pausado(f)).reduce((s,f)=>s+mensalFixo(f),0);
+  const mesNome=new Date(hoje().getFullYear(),hoje().getMonth(),1).toLocaleDateString(IDIOMA==="en"?"en-US":"pt-BR",{month:"long"});
+  const frases=IDIOMA==="en"?[
+    "every real saved buys one more day of freedom.",
+    "it is not how much you earn; it is how much you keep.",
+    "wealth is owning assets that earn while you sleep.",
+    "whoever controls fixed costs controls their own time.",
+    "money is a terrible master but an excellent servant.",
+    "saving means buying months of choice in the future.",
+    "“The house of the wise contains stores of choice food.” — Proverbs 21:20",
+    "financial freedom begins when saving becomes a habit."
+  ]:["cada real guardado é um dia a mais de liberdade.",
+    "não é quanto você ganha: é quanto você mantém.",
+    "riqueza é ter ativos que ganham enquanto você dorme.",
+    "quem controla o custo fixo controla o próprio tempo.",
+    "o dinheiro é péssimo senhor, mas excelente servo.",
+    "guardar é comprar meses de escolha lá na frente.",
+    "“na casa do sábio há depósitos de coisas preciosas.” — Provérbios 21:20",
+    "a liberdade financeira começa quando a sobra vira hábito."];
   return`
   <div class="cabecalho"><h1>Finanças</h1>${pillsTopo()}</div>
-  <div class="sub" style="margin-bottom:22px">${NOME_MES[hoje().getMonth()]} de ${hoje().getFullYear()} — ${(()=>{
-    const F=["cada real guardado é um dia a mais de liberdade.",
-      "não é quanto você ganha: é quanto você mantém.",
-      "riqueza é ter ativos que ganham enquanto você dorme.",
-      "quem controla o custo fixo controla o próprio tempo.",
-      "o dinheiro é péssimo senhor, mas excelente servo.",
-      "guardar é comprar meses de escolha lá na frente.",
-      "“na casa do sábio há depósitos de coisas preciosas.” — Provérbios 21:20",
-      "a liberdade financeira começa quando a sobra vira hábito."];
-    return F[Math.floor(Math.random()*F.length)]})()}</div>
+  <div class="sub" style="margin-bottom:22px">${IDIOMA==="en"?`${mesNome} ${hoje().getFullYear()}`:`${mesNome} de ${hoje().getFullYear()}`} — ${frases[Math.floor(Math.random()*frases.length)]}</div>
   ${(()=>{const saiu=totalFixos+despesas,res=receitas-saiu;
     const nv=doMes.filter(t=>t.tipo==="despesa").length;
     return`<div class="fnStats">
     <div class="fnStat"><span class="l2">↑ Entrou</span><b class="pos">${fmtR(receitas)}</b>
-      <span class="s3">${doMes.filter(t=>t.tipo==="receita").length} lançamento${doMes.filter(t=>t.tipo==="receita").length===1?"":"s"}</span></div>
+      <span class="s3">${(()=>{const n=doMes.filter(t=>t.tipo==="receita").length;return IDIOMA==="en"?`${n} ${n===1?"entry":"entries"}`:`${n} lançamento${n===1?"":"s"}`})()}</span></div>
     <div class="fnStat"><span class="l2">↓ Saiu</span><b class="neg">${fmtR(Math.round(saiu))}</b>
-      <span class="s3">fixos ${fmtR(Math.round(totalFixos))}${nv?` + ${nv} variáve${nv===1?"l":"is"}`:""}</span></div>
+      <span class="s3">${IDIOMA==="en"?"fixed":"fixos"} ${fmtR(Math.round(totalFixos))}${nv?` + ${nv} ${IDIOMA==="en"?(nv===1?"variable":"variables"):`variáve${nv===1?"l":"is"}`}`:""}</span></div>
     <div class="fnStat destaque"><span class="l2">= ${res>=0?"Sobrou":"Faltou"}</span><b class="${res>=0?"pos":"neg"}">${fmtR(Math.round(Math.abs(res)))}</b>
-      <span class="s3">resultado de ${NOME_MES[hoje().getMonth()].toLowerCase()}</span></div>
-    <div class="fnStat" data-caixaedit="1" style="cursor:pointer" title="Toque para editar o dinheiro em caixa"><span class="l2">Em caixa</span><b>${fmtR(saldoBancos)}</b>
-      <span class="s3">${E.financas.contas.length} conta${E.financas.contas.length===1?"":"s"} · editar</span></div>
+      <span class="s3">${IDIOMA==="en"?`result for ${mesNome}`:`resultado de ${mesNome}`}</span></div>
+    <div class="fnStat" data-caixaedit="1" style="cursor:pointer" title="${tr("Toque para editar o dinheiro em caixa","Tap to edit cash on hand")}"><span class="l2">Em caixa</span><b>${fmtR(saldoBancos)}</b>
+      <span class="s3">${(()=>{const n=E.financas.contas.length;return IDIOMA==="en"?`${n} ${n===1?"account":"accounts"} · edit`:`${n} conta${n===1?"":"s"} · editar`})()}</span></div>
   </div>`})()}
   <div class="dvBts" style="margin-bottom:20px">
     <button class="bt" data-novareceita="1">+ Nova receita</button>
@@ -3893,22 +3905,22 @@ function vFinancas(){
     <button class="bt ghost" data-novaconta="1">+ Novo banco</button>
   </div>
   <div class="secao">
-    <div class="cab2">Orçamento do mês<span class="nota" data-orcedit="1" style="cursor:pointer" title="Toque para editar">${+E.financas.orcamento?fmtR(+E.financas.orcamento):"definir teto"}</span></div>
+    <div class="cab2">Orçamento do mês<span class="nota" data-orcedit="1" style="cursor:pointer" title="${tr("Toque para editar","Tap to edit")}">${+E.financas.orcamento?fmtR(+E.financas.orcamento):tr("definir teto","set limit")}</span></div>
     <div style="padding:14px 18px">
       ${(()=>{const orc=+E.financas.orcamento||0;
-        if(!orc)return`<div style="color:var(--dim);font-size:var(--fs-apoio)">Sem teto definido para este mês.
-          <button class="bt ghost" data-orcedit="1" style="margin-left:8px;font-size:10px;padding:4px 10px">Definir orçamento</button></div>`;
+        if(!orc)return`<div style="color:var(--dim);font-size:var(--fs-apoio)">${tr("Sem teto definido para este mês.","No budget limit set for this month.")}
+          <button class="bt ghost" data-orcedit="1" style="margin-left:8px;font-size:10px;padding:4px 10px">${tr("Definir orçamento","Set budget")}</button></div>`;
         const comp=totalFixos+despesas,resta=orc-comp;
         const pf=Math.min(100,totalFixos/orc*100),pv=Math.min(100-pf,despesas/orc*100);
         const diasResta=Math.max(1,new Date(hoje().getFullYear(),hoje().getMonth()+1,0).getDate()-hoje().getDate());
         return`<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
-          <b style="font-size:18px;font-variant-numeric:tabular-nums">${fmtR(Math.round(comp))} <small style="color:var(--dim);font-weight:400;font-size:12px">de ${fmtR(orc)}</small></b>
-          <span style="font-size:11px;color:var(--dim)">${Math.round(comp/orc*100)}% comprometido</span></div>
+          <b style="font-size:18px;font-variant-numeric:tabular-nums">${fmtR(Math.round(comp))} <small style="color:var(--dim);font-weight:400;font-size:12px">${tr("de","of")} ${fmtR(orc)}</small></b>
+          <span style="font-size:11px;color:var(--dim)">${Math.round(comp/orc*100)}% ${tr("comprometido","committed")}</span></div>
         <div class="orcBarra"><i class="fx" style="width:${pf}%"></i><i class="vr" style="width:${pv}%"></i></div>
         <div class="orcLeg">
-          <span><i class="fx"></i>Fixos ${fmtR(Math.round(totalFixos))}</span>
-          <span><i class="vr"></i>Variáveis ${fmtR(despesas)}</span>
-          <span style="margin-left:auto">${resta>=0?`Livre <b style="color:var(--ok)">${fmtR(Math.round(resta))}</b> · ${fmtR(Math.max(0,Math.floor(resta/diasResta)))}/dia`:`Estourou <b style="color:var(--err)">${fmtR(Math.round(-resta))}</b>`}</span>
+          <span><i class="fx"></i>${tr("Fixos","Fixed")} ${fmtR(Math.round(totalFixos))}</span>
+          <span><i class="vr"></i>${tr("Variáveis","Variable")} ${fmtR(despesas)}</span>
+          <span style="margin-left:auto">${resta>=0?`${tr("Livre","Available")} <b style="color:var(--ok)">${fmtR(Math.round(resta))}</b> · ${fmtR(Math.max(0,Math.floor(resta/diasResta)))}/${tr("dia","day")}`:`${tr("Estourou","Over budget")} <b style="color:var(--err)">${fmtR(Math.round(-resta))}</b>`}</span>
         </div>`})()}
     </div>
   </div>
@@ -3922,28 +3934,28 @@ function vFinancas(){
       const gasto=doMes.filter(t=>t.tipo==="despesa"&&t.cat===n).reduce((s,t)=>s+t.valor,0)
         +(E.financas.fixos||[]).filter(f=>f.cat===n&&!pausado(f)).reduce((s,f)=>s+mensalFixo(f),0);
       const pct=totSaiu?Math.round(gasto/totSaiu*100):0;
-      return`<div class="fnCat"><button class="catEd" data-catedit="${esc(n)}" title="Editar categoria">editar</button><span class="l2">${esc(n)}</span><b>${fmtR(gasto)}</b>
-        ${barra(pct,pct>0&&pct<100)}<span class="s2">${pct}% do que saiu no mês</span></div>`}).join("")})()}
+      return`<div class="fnCat"><button class="catEd" data-catedit="${esc(n)}" title="${tr("Editar categoria","Edit category")}">${tr("editar","edit")}</button><span class="l2">${esc(traduzUi(n))}</span><b>${fmtR(gasto)}</b>
+        ${barra(pct,pct>0&&pct<100)}<span class="s2">${pct}% ${tr("do que saiu no mês","of monthly spending")}</span></div>`}).join("")})()}
   </div>
   ${(()=>{
     const fx=E.financas.fixos||[];
     if(!fx.length)return"";
-    const orig=f=>{const v=f.valor.toLocaleString("pt-BR");
-      return`${f.moeda==="IDR"?"Rp":f.moeda==="USD"?"US$":"R$"} ${v}/${f.freq==="semana"?"semana":f.freq==="ano"?"ano":"mês"}`};
+    const orig=f=>{const v=f.valor.toLocaleString(IDIOMA==="en"?"en-US":"pt-BR");
+      return`${f.moeda==="IDR"?"Rp":f.moeda==="USD"?"US$":"R$"} ${v}/${f.freq==="semana"?tr("semana","week"):f.freq==="ano"?tr("ano","year"):tr("mês","month")}`};
     const pausados=fx.filter(f=>f.pausaDe&&f.pausaAte);
     const totalPausa=fx.filter(f=>!(f.pausaDe&&f.pausaAte)).reduce((s,f)=>s+mensalFixo(f),0);
     return`<div class="secao">
-    <div class="cab2">Gastos fixos<span class="nota">${fmtR(Math.round(totalFixos))} / mês</span>
+    <div class="cab2">Gastos fixos<span class="nota">${fmtR(Math.round(totalFixos))} / ${tr("mês","month")}</span>
       <button class="bt ghost" data-fixonovo="1" style="margin-left:12px;font-size:10px;padding:4px 10px">+ fixo</button></div>
     ${fx.map((f,i)=>{const p=pausado(f);
-      return`<div class="fnTx${p?" fxPausado":""}" data-fixoedit="${i}" style="cursor:pointer" title="Toque para editar">
-      <b>${esc(f.n)}<span class="s3" style="font-weight:400">${esc(f.cat)} · ${orig(f)}${f.pausaDe?` · pausa ${fmtCurta(deIso(f.pausaDe))} → ${fmtCurta(deIso(f.pausaAte))}`:""}</span></b>
-      <span class="v">${p?"pausado":`${fmtR(Math.round(mensalFixo(f)))}<small style="color:var(--dim);font-weight:400;font-size:10px">/mês</small>`}</span></div>`}).join("")}
+      return`<div class="fnTx${p?" fxPausado":""}" data-fixoedit="${i}" style="cursor:pointer" title="${tr("Toque para editar","Tap to edit")}">
+      <b>${esc(f.n)}<span class="s3" style="font-weight:400">${esc(traduzUi(f.cat))} · ${orig(f)}${f.pausaDe?` · ${tr("pausa","pause")} ${fmtCurta(deIso(f.pausaDe))} → ${fmtCurta(deIso(f.pausaAte))}`:""}</span></b>
+      <span class="v">${p?tr("pausado","paused"):`${fmtR(Math.round(mensalFixo(f)))}<small style="color:var(--dim);font-weight:400;font-size:10px">/${tr("mês","month")}</small>`}</span></div>`}).join("")}
   </div>`})()}
   <div class="duas" style="margin-bottom:24px;align-items:start">
   <div class="secao" style="margin-bottom:0">
     <div class="cab2">Banco</div>
-    ${E.financas.contas.map((c,i)=>`<div class="fnTx" data-contaedit="${i}" style="cursor:pointer" title="Toque para editar o saldo"><b>${esc(c.n)}${c.usd?`<span class="s3" style="font-weight:400">US$ ${c.usd.toLocaleString("pt-BR")} · câmbio ${String(c.cotacao).replace(".",",")}</span>`:""}</b><span class="v">${fmtR(c.saldo||0)}</span></div>`).join("")}
+    ${E.financas.contas.map((c,i)=>`<div class="fnTx" data-contaedit="${i}" style="cursor:pointer" title="${tr("Toque para editar o saldo","Tap to edit balance")}"><b>${esc(c.n)}${c.usd?`<span class="s3" style="font-weight:400">US$ ${c.usd.toLocaleString(IDIOMA==="en"?"en-US":"pt-BR")} · ${tr("câmbio","exchange rate")} ${String(c.cotacao).replace(".",IDIOMA==="en"?".":",")}</span>`:""}</b><span class="v">${fmtR(c.saldo||0)}</span></div>`).join("")}
     ${(()=>{const éGrana=x=>/R\$\s*\d|\d\s*(mil|k)\b/i.test(x.n||"");
       const md=E.metas.find((x,ix)=>éGrana(x)&&metaCategoria(x,ix)==="patrimonio")||E.metas.find(éGrana);if(!md)return"";
       const mi=metaInfo(md,E.metas.indexOf(md));return`<div style="padding:10px 18px 14px">
@@ -3952,8 +3964,8 @@ function vFinancas(){
   </div>
   <div class="secao" style="margin-bottom:0">
     <div class="cab2">Transações recentes</div>
-    ${recentes.length?recentes.map(t=>`<div class="fnTx" data-txedit="${t._i}" style="cursor:pointer" title="Toque para editar"><time>${fmtCurta(deIso(t.data))}</time><b>${esc(t.desc)}</b><span class="v ${t.tipo==="receita"?"pos":"neg"}">${t.tipo==="receita"?"+":"−"}${fmtR(t.valor)}</span></div>`).join("")
-      :`<div class="vazio"><b>Nenhuma transação ainda</b><span>Use os botões acima ou diga: "gastei 50 reais no mercado"</span></div>`}
+    ${recentes.length?recentes.map(t=>`<div class="fnTx" data-txedit="${t._i}" style="cursor:pointer" title="${tr("Toque para editar","Tap to edit")}"><time>${fmtCurta(deIso(t.data))}</time><b>${esc(t.desc)}</b><span class="v ${t.tipo==="receita"?"pos":"neg"}">${t.tipo==="receita"?"+":"−"}${fmtR(t.valor)}</span></div>`).join("")
+      :`<div class="vazio"><b>${tr("Nenhuma transação ainda","No transactions yet")}</b><span>${tr('Use os botões acima ou diga: "gastei 50 reais no mercado"','Use the buttons above or say: "I spent 50 reais at the market"')}</span></div>`}
   </div>
   </div>`}
 
@@ -4018,8 +4030,8 @@ function comi(hhmm,antiga){
   if(r.length)E.saude.refeicoes[h]=r;else delete E.saude.refeicoes[h];
   salvar();pintar();
   const j=jejumDoDia(h);
-  toast(hhmm?`<span class="tok">✓</span> Refeição às ${hhmm}${!antiga&&j!=null?` · ${horasTx(j)} de jejum`:""}`
-             :`<span class="terr">✗</span> Refeição de ${antiga} apagada`)}
+  toast(hhmm?`<span class="tok">✓</span> ${tr("Refeição às","Meal at")} ${hhmm}${!antiga&&j!=null?` · ${horasTx(j)} ${tr("de jejum","fasting")}`:""}`
+             :`<span class="terr">✗</span> ${tr(`Refeição de ${antiga} apagada`,`Meal at ${antiga} deleted`)}`)}
 
 
 function ultimaRefInfo(){
@@ -4029,7 +4041,7 @@ function ultimaRefInfo(){
       return{dia:s,hhmm:t,ts:x}}}
   return null}
 const quandoTx=d=>{const dif=difDias(d,hoje());
-  return dif===0?"hoje":dif===1?"amanhã":dif===-1?"ontem":fmtCurta(d)};
+  return dif===0?tr("hoje","today"):dif===1?tr("amanhã","tomorrow"):dif===-1?tr("ontem","yesterday"):fmtCurta(d)};
 
 
 function bolaJejum(){
@@ -4040,7 +4052,7 @@ function bolaJejum(){
     <circle id="jjArco" cx="50" cy="50" r="40" fill="none" stroke="var(--ok)" stroke-width="4.5" stroke-linecap="round"
       stroke-dasharray="251.2" stroke-dashoffset="${off}" transform="rotate(-90 50 50)"/>
     <text id="jjNum" x="50" y="47" text-anchor="middle" font-size="15" font-weight="600" fill="var(--tx)" style="font-variant-numeric:tabular-nums">${jAg!=null?horasTx(jAg):"—"}</text>
-    <text x="50" y="61" text-anchor="middle" font-size="7.5" fill="var(--dim)">sem comer</text>
+    <text x="50" y="61" text-anchor="middle" font-size="7.5" fill="var(--dim)">${tr("sem comer","fasting")}</text>
   </svg>`}
 
 function vSaude(){
@@ -4052,7 +4064,7 @@ function vSaude(){
     if(!r.length)return new Date(ui.ts.getTime()+JEJUM_META*36e5);
     const ag=new Date(),as20=new Date(hoje().getTime()),jm=jantarMin();as20.setHours(Math.floor(jm/60),jm%60,0,0);
     return new Date((ag>=as20?ui.ts:as20).getTime()+JEJUM_META*36e5)})();
-  const estado=r.length?(r.length===1?"Janela aberta":"Janela fechada"):jAg!=null?"Em jejum":"Sem refeição registrada";
+  const estado=r.length?(r.length===1?tr("Janela aberta","Eating window open"):tr("Janela fechada","Eating window closed")):jAg!=null?tr("Em jejum","Fasting"):tr("Sem refeição registrada","No meal recorded");
   const corEstado=r.length?(r.length===1?"var(--run)":"#3fb950"):jAg!=null?"#3fb950":"var(--dim)";
 
   
@@ -4066,13 +4078,13 @@ function vSaude(){
 
   return`
   <div class="cabecalho"><h1>Saúde</h1>${pillsTopo()}</div>
-  <div class="sub" style="margin-bottom:22px">Jejum de ${JEJUM_META}h, janela de 8h fechando no jantar (${hTx(jantarMin())}). Um clique quando comer.</div>
+  <div class="sub" style="margin-bottom:22px">${IDIOMA==="en"?`${JEJUM_META}-hour fast, with an 8-hour eating window closing at dinner (${hTx(jantarMin())}). One tap when you eat.`:`Jejum de ${JEJUM_META}h, janela de 8h fechando no jantar (${hTx(jantarMin())}). Um clique quando comer.`}</div>
 
   <div class="trHoje">
     <div class="trTexto">
       <span class="selo"><i style="background:${corEstado}"></i>${estado}</span>
-      <div class="trGrupo">${quebra?`Quebra às ${hhmmJ(quebra.getHours()*60+quebra.getMinutes())}${difDias(quebra,hoje())>0?" · amanhã":""}`:"Marque a primeira refeição"}</div>
-      <p style="font-size:var(--fs-apoio);color:var(--dim);margin:2px 0 0">${ui?`última refeição ${ui.hhmm} · ${quandoTx(deIso(ui.dia))}`:`meta de ${JEJUM_META}h · janela fecha às ${hTx(jantarMin())}`}</p>
+      <div class="trGrupo">${quebra?`${tr("Quebra às","May break fast at")} ${hhmmJ(quebra.getHours()*60+quebra.getMinutes())}${difDias(quebra,hoje())>0?` · ${tr("amanhã","tomorrow")}`:""}`:tr("Marque a primeira refeição","Record your first meal")}</div>
+      <p style="font-size:var(--fs-apoio);color:var(--dim);margin:2px 0 0">${ui?`${tr("última refeição","last meal")} ${ui.hhmm} · ${quandoTx(deIso(ui.dia))}`:`${tr("meta de","goal")} ${JEJUM_META}h · ${tr("janela fecha às","window closes at")} ${hTx(jantarMin())}`}</p>
       <div class="dvBts" style="margin-top:18px">
         <button class="bt" data-comi="1">✓ Comi agora</button>
         <button class="bt ghost" data-comihora="1">Outro horário</button>
@@ -4085,8 +4097,8 @@ function vSaude(){
   ${(()=>{
     const ag=new Date();
     if(!ui)return`<div class="secao">
-      <div class="cab2">Janela do jejum<span class="nota">sem refeição registrada</span></div>
-      <div class="vazio"><b>O relógio começa na primeira refeição</b><span>Toque em “Comi agora” e a janela aparece aqui: quando quebra, quando fecha e quando dormir.</span></div>
+      <div class="cab2">${tr("Janela do jejum","Fasting window")}<span class="nota">${tr("sem refeição registrada","no meal recorded")}</span></div>
+      <div class="vazio"><b>${tr("O relógio começa na primeira refeição","The clock starts with your first meal")}</b><span>${tr("Toque em “Comi agora” e a janela aparece aqui: quando quebra, quando fecha e quando dormir.","Tap “I ate now” and the window appears here: when to break the fast, when it closes, and when to sleep.")}</span></div>
     </div>`;
     const as20=new Date(hoje().getTime()),jm=jantarMin();as20.setHours(Math.floor(jm/60),jm%60,0,0);
     const dormeTx=E?.perfil?.dormir||"22:00";
@@ -4099,25 +4111,25 @@ function vSaude(){
       const ult=deIso(h);ult.setHours(+r[r.length-1].split(":")[0],+r[r.length-1].split(":")[1],0,0);
       const quebraProx=new Date((ag>=as20?ult:as20).getTime()+JEJUM_META*36e5);
       passos=[
-        ["Quebrou o jejum",pri,jHoje!=null?`depois de ${horasTx(jHoje)} sem comer`:"primeira refeição do dia"],
-        ["Fecha a janela",as20,"última refeição do dia"],
-        ["Dormir",as22,"na cama meia hora antes"],
-        ["Pode quebrar",quebraProx,`${JEJUM_META}h depois de fechar a janela`]];
-      nota=`quebrou às ${r[0]}${jHoje!=null?` · ${horasTx(jHoje)} de jejum`:""}`;
+        [tr("Quebrou o jejum","Broke the fast"),pri,jHoje!=null?`${tr("depois de","after")} ${horasTx(jHoje)} ${tr("sem comer","fasting")}`:tr("primeira refeição do dia","first meal of the day")],
+        [tr("Fecha a janela","Window closes"),as20,tr("última refeição do dia","last meal of the day")],
+        [tr("Dormir","Sleep"),as22,tr("na cama meia hora antes","get in bed half an hour earlier")],
+        [tr("Pode quebrar","May break fast"),quebraProx,`${JEJUM_META}h ${tr("depois de fechar a janela","after closing the eating window")}`]];
+      nota=`${tr("quebrou às","broke fast at")} ${r[0]}${jHoje!=null?` · ${horasTx(jHoje)} ${tr("de jejum","fasting")}`:""}`;
     }else{
       
       const mais=hrs=>new Date(ui.ts.getTime()+hrs*36e5);
       passos=[
-        ["Última refeição",ui.ts,"o relógio zerou aqui"],
-        ["Pode quebrar",mais(JEJUM_META),`meta de ${JEJUM_META}h do mapa`],
-        ["Alvo máximo",mais(18),"acima de 18h vira refeição perdida"],
-        ["Fecha a janela",as20<ag?new Date(as20.getTime()+DIA_MS):as20,`última refeição do dia, ${hTx(jantarMin())}`],
-        ["Dormir",as22<ag?new Date(as22.getTime()+DIA_MS):as22,"na cama meia hora antes"]];
-      nota=`última refeição ${ui.hhmm} · ${quandoTx(deIso(ui.dia))}`;
+        [tr("Última refeição","Last meal"),ui.ts,tr("o relógio zerou aqui","the clock started here")],
+        [tr("Pode quebrar","May break fast"),mais(JEJUM_META),`${tr("meta de","goal")} ${JEJUM_META}h ${tr("do mapa","from your plan")}`],
+        [tr("Alvo máximo","Maximum target"),mais(18),tr("acima de 18h vira refeição perdida","over 18h becomes a missed meal")],
+        [tr("Fecha a janela","Window closes"),as20<ag?new Date(as20.getTime()+DIA_MS):as20,`${tr("última refeição do dia","last meal of the day")}, ${hTx(jantarMin())}`],
+        [tr("Dormir","Sleep"),as22<ag?new Date(as22.getTime()+DIA_MS):as22,tr("na cama meia hora antes","get in bed half an hour earlier")]];
+      nota=`${tr("última refeição","last meal")} ${ui.hhmm} · ${quandoTx(deIso(ui.dia))}`;
     }
     let atIdx=passos.findIndex(p=>p[1]>ag);if(atIdx<0)atIdx=passos.length;
     return`<div class="secao">
-      <div class="cab2">Janela do jejum<span class="nota">${nota}</span></div>
+      <div class="cab2">${tr("Janela do jejum","Fasting window")}<span class="nota">${nota}</span></div>
       <div class="jornStep jjSemRisco">
         ${passos.map(([t,d,detalhe],i)=>{
           const passou=d<=ag,at=i===atIdx;
@@ -4133,7 +4145,7 @@ function vSaude(){
       <div class="pgCorpo">
         <div><span class="l">Sem comer</span>
           ${(jHoje??jAg)!=null?`<b id="jjCardNum">${horasTx(jHoje??jAg)}</b>`:'<b style="font-size:20px;color:var(--dim)">—</b>'}
-          <span class="var">${jHoje!=null?`meta ${JEJUM_META}h · quebrou às ${primeiraRef(h)}`:quebra?`meta ${JEJUM_META}h · quebra às ${hhmmJ(quebra.getHours()*60+quebra.getMinutes())}`:`meta ${JEJUM_META}h`}</span>
+          <span class="var">${jHoje!=null?`${tr("meta","goal")} ${JEJUM_META}h · ${tr("quebrou às","broke fast at")} ${primeiraRef(h)}`:quebra?`${tr("meta","goal")} ${JEJUM_META}h · ${tr("quebra às","break fast at")} ${hhmmJ(quebra.getHours()*60+quebra.getMinutes())}`:`${tr("meta","goal")} ${JEJUM_META}h`}</span>
         </div>
       </div>
       <div class="pgBarra">
@@ -4150,13 +4162,13 @@ function vSaude(){
             <circle cx="50" cy="50" r="40" fill="none" stroke="var(--ok)" stroke-width="4.5" stroke-linecap="round"
               stroke-dasharray="251.2" stroke-dashoffset="${off}" transform="rotate(-90 50 50)"/>
             <text x="50" y="47" text-anchor="middle" font-size="16" font-weight="600" fill="var(--tx)">${semOk}</text>
-            <text x="50" y="62" text-anchor="middle" font-size="8" fill="var(--dim)">de 7</text>
+            <text x="50" y="62" text-anchor="middle" font-size="8" fill="var(--dim)">${tr("de 7","of 7")}</text>
           </svg>
-          <div class="v4info"><b>${semOk} ${semOk===1?"dia":"dias"} com ${JEJUM_META}h</b>
+          <div class="v4info"><b>${semOk} ${IDIOMA==="en"?(semOk===1?"day":"days"):(semOk===1?"dia":"dias")} ${tr("com","at")} ${JEJUM_META}h</b>
             <span>${(()=>{const nn=IDIOMA==="en"?["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]:["seg","ter","qua","qui","sex","sáb","dom"];
               const det=semana.map((x,i)=>x.h!=null?`${nn[i]} ${Math.round(x.h)}h`:null).filter(Boolean).join(" · ");
-              return det||"sem registro ainda"})()}</span>
-            <span>${semMedia!=null?`média ${horasTx(semMedia)} · `:""}meta 7 × ${JEJUM_META}h</span></div>`})()}
+              return det||tr("sem registro ainda","no records yet")})()}</span>
+            <span>${semMedia!=null?`${tr("média","average")} ${horasTx(semMedia)} · `:""}${tr("meta","goal")} 7 × ${JEJUM_META}h</span></div>`})()}
       </div>
     </div>
   </div>
@@ -4168,7 +4180,7 @@ function vSaude(){
 
   <details class="secao sosDet" data-detexame="1" ${exameDetAberto?"open":""}>
     <summary class="cab2" style="cursor:pointer;list-style:none">Exame de referência<span class="nota">toque para abrir · o que move cada número</span></summary>
-    ${E.saude.exames.length?"":`<div class="vazio"><b>Nenhum exame registrado</b><span>Copie os valores do seu último exame de sangue — é a referência para comparar no fim dos 90 dias.</span></div>`}
+    ${E.saude.exames.length?"":`<div class="vazio"><b>${tr("Nenhum exame registrado","No lab tests recorded")}</b><span>${tr("Copie os valores do seu último exame de sangue — é a referência para comparar no fim dos 90 dias.","Copy the values from your latest blood test — this is the baseline for comparison at the end of 90 days.")}</span></div>`}
     <div style="padding:6px 0">${Edit.lista({itens:E.saude.exames,
       campos:[{k:"n",r:"Exame",ph:"Ex.: Triglicerídeos"},{k:"v",r:"Valor",ph:"Ex.: 150"},{k:"u",r:"Unidade",ph:"mg/dL"}],
       aoMudar:m=>{if(m)salvar();pintar()},add:"adicionar exame"})}</div>
@@ -4177,14 +4189,14 @@ function vSaude(){
     <summary class="cab2" style="cursor:pointer;list-style:none">Autofagia — a reciclagem das células<span class="nota">toque para abrir · ciência e jejum</span></summary>
     <div style="padding:16px 18px;max-width:680px">
       <p style="font-size:var(--fs-corpo);line-height:1.55;color:var(--tx)">${IDIOMA==="en"?'<b>Autophagy</b> is the cell\'s internal recycling system: structures called <b>lysosomes</b> break down components and reuse their materials. This supports cell maintenance and adaptation when nutrients are scarce. Fasting may influence it, but <b>there is no universal time when autophagy switches on</b>, nor proof of rejuvenation for that reason.':'A <b>autofagia</b> é a reciclagem interna das células: estruturas chamadas <b>lisossomos</b> decompõem componentes e reaproveitam seus materiais. Esse processo ajuda na manutenção celular e na adaptação à falta de nutrientes. O jejum pode influenciá-lo, mas <b>não existe um horário universal para “ativar” a autofagia</b> — nem comprovação de rejuvenescimento por esse motivo.'}</p>
-      <p style="font-size:var(--fs-apoio);color:var(--dim);margin-top:10px">Os estudos em humanos ainda são limitados. O contador mede tempo sem comer, não autofagia; não prolongue o jejum para tentar ativá-la.</p>
-      <p style="font-size:var(--fs-apoio);color:var(--dim);margin-top:10px">Fontes: <a href="https://www.nobelprize.org/prizes/medicine/2016/press-release/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Nobel · 2016</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40345145/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Estudo em humanos · 2025</a> · <a href="https://www.nia.nih.gov/news/calorie-restriction-and-fasting-diets-what-do-we-know" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">NIH · cuidados</a></p>
+      <p style="font-size:var(--fs-apoio);color:var(--dim);margin-top:10px">${tr("Os estudos em humanos ainda são limitados. O contador mede tempo sem comer, não autofagia; não prolongue o jejum para tentar ativá-la.","Human studies are still limited. The counter measures time without food, not autophagy; do not extend your fast to try to activate it.")}</p>
+      <p style="font-size:var(--fs-apoio);color:var(--dim);margin-top:10px">${tr("Fontes","Sources")}: <a href="https://www.nobelprize.org/prizes/medicine/2016/press-release/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Nobel · 2016</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40345145/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">${tr("Estudo em humanos","Human study")} · 2025</a> · <a href="https://www.nia.nih.gov/news/calorie-restriction-and-fasting-diets-what-do-we-know" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">NIH · ${tr("cuidados","guidance")}</a></p>
     </div>
     <div style="padding:0 18px 16px;display:flex;gap:6px;flex-wrap:wrap;max-width:680px">
-      <span class="tag verde">Reciclagem celular</span>
-      <span class="tag verde">Manutenção das células</span>
-      <span class="tag amarela">Evidência humana em estudo</span>
-      <span class="tag amarela">Sem hora universal de início</span>
+      <span class="tag verde">${tr("Reciclagem celular","Cell recycling")}</span>
+      <span class="tag verde">${tr("Manutenção das células","Cell maintenance")}</span>
+      <span class="tag amarela">${tr("Evidência humana em estudo","Human evidence under study")}</span>
+      <span class="tag amarela">${tr("Sem hora universal de início","No universal start time")}</span>
     </div>
   </details>`}
 

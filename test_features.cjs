@@ -138,6 +138,23 @@ test('dynamic devotional mood and completion states are translated before render
  const light=html.slice(html.indexOf('function efeitoLuz()'),html.indexOf('function abrirModal('));
  assert.equal((light.match(/traduzUi\(/g)||[]).length,2);
 });
+test('health dynamic cards and rules render their English variants at the source',()=>{
+ const html=fs.readFileSync('index.html','utf8');
+ const healthStart=html.indexOf('function comi('),health=html.slice(healthStart,html.indexOf('/* ── aba Sono',healthStart));
+ const rules=html.slice(html.indexOf('function regrasJejum()'),html.indexOf('const AVAL_DIMS'));
+ for(const english of ['Meal at','today','tomorrow','yesterday','Eating window open','No meal recorded','May break fast at','last meal','broke fast at','break fast at','no records yet','average'])
+  assert.ok(health.includes(english),`missing dynamic Health English: ${english}`);
+ for(const english of ['Sleep at','Eat twice','Nothing new after','The single anchor.'])
+  assert.ok(rules.includes(english),`missing fasting rule English: ${english}`);
+ assert.match(health,/IDIOMA==="en"\?`\$\{JEJUM_META\}-hour fast/);
+});
+test('finance dynamic summaries and empty states render their English variants at the source',()=>{
+ const html=fs.readFileSync('index.html','utf8');
+ const finance=html.slice(html.indexOf('function vFinancas()'),html.indexOf('const hm2min'));
+ for(const english of ['every real saved buys one more day of freedom.','entry','entries','fixed','variables','result for','No budget limit set for this month.','set limit','of monthly spending','exchange rate','No transactions yet'])
+  assert.ok(finance.includes(english),`missing dynamic Finance English: ${english}`);
+ assert.match(finance,/toLocaleDateString\(IDIOMA==="en"\?"en-US":"pt-BR",\{month:"long"\}\)/);
+});
 test('go to block opens the blocks tab and focuses the matching row without marking habits',()=>{
  const target={dataset:{blocolembrete:'2:Treino'},focus:()=>target.focused=true,scrollIntoView:o=>target.scroll=o,classList:{add:c=>target.highlight=c,remove:()=>{}}},saved={};let paints=0;
  const ctx={document:{addEventListener:()=>{},querySelectorAll:()=>[{dataset:{blocolembrete:'0:Acordar'}},target]},setInterval:()=>{},setTimeout:()=>{},window:{matchMedia:()=>({matches:true})},ls:{set:(k,v)=>saved[k]=v},pintar:()=>paints++,vista:'config',chipRotina:'promessas'};
