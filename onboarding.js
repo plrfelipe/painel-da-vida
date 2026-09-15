@@ -107,64 +107,37 @@ window.ONB = (() => {
  /* ── as telas ─────────────────────────────────────────────── */
  const TELAS = [
   { hero:true, titulo:'Noventa dias,<br>um recomeço só.',
-    sub:'Sete respostas rápidas para montar um painel que combine com sua vida, suas metas e o que precisa mudar agora.',
+    sub:'Cinco perguntas para personalizar seu painel. Os detalhes podem ser ajustados depois.',
     corpo(){ return `<div class="onbFatos">
-      <div class="onbFato"><b>7</b><span>PERGUNTAS</span></div>
-      <div class="onbFato"><b>5 min</b><span>MAIS OU MENOS</span></div>
+      <div class="onbFato"><b>5</b><span>PERGUNTAS</span></div>
+      <div class="onbFato"><b>2 min</b><span>MAIS OU MENOS</span></div>
       <div class="onbFato"><b>90</b><span>DIAS DE MAPA</span></div>
     </div>` }, bt:'Começar', semVoltar:true },
 
-  { fase:'1 · Ponto de partida', titulo:'Onde você está hoje',
-    sub:'Uma fotografia rápida da rotina e das áreas que mais importam.',
-    corpo(){ return texto('diaTipico','Como é um dia comum seu',
-      'Ex.: acordo tarde, olho o celular, demoro para trabalhar, treino quando dá e durmo depois da meia-noite.')
-      + linha('trabalho','Trabalho e renda hoje','Ex.: trabalho sozinho, a renda cobre a vida e quero crescer')
-      + `<div class="onbCampo"><label class="onbRot">Como está cada área, de 0 a 10</label>${AREAS.map(([id,nome])=>{
-      const v = (resp.aval||{})[id] ?? 5;
-      return `<div class="onbNota"><span class="n">${nome}</span>
-        <input type="range" min="0" max="10" step="0.5" value="${v}" data-nota="${id}">
-        <span class="v" data-vnota="${id}">${v}</span></div>`}).join('')}</div>` },
-    liga(){ raiz.querySelectorAll('[data-nota]').forEach(r=>{
-      r.oninput = () => { resp.aval = resp.aval||{}; resp.aval[r.dataset.nota] = +r.value;
-        raiz.querySelector(`[data-vnota="${r.dataset.nota}"]`).textContent = r.value } }) } },
-
-  { fase:'2 · Direção', titulo:'O que precisa mudar',
-    sub:'O contraste entre o que você quer deixar e o dia que deseja construir.',
-    corpo(){ return texto('antiRotina','O que você não aceita continuar vivendo',
-        'Ex.: acordar sem horário, procrastinar, depender de uma renda só e terminar o dia sem entregar.')
-      + texto('visao','Como seria um dia que deu certo',
-        'Ex.: acordar 7h, treinar, entregar o trabalho principal, aumentar a renda, ler e dormir no horário.') } },
-
-  { fase:'3 · Foco', titulo:'O que vem primeiro',
-    sub:'Escolha a prioridade dos próximos dias e identifique a distração que mais atrapalha.',
+  { fase:'Prioridade', titulo:'O que vem primeiro',
+    sub:'Qual área você quer melhorar primeiro?',
     corpo(){ return `<div class="onbCampo"><label class="onbRot">Sua prioridade imediata</label>
         <div class="onbEscolhas">${PRIORIDADES.map(p=>
           `<span class="onbOp ${resp.prioridade===p.id?'on':''}" data-prio="${p.id}">${p.n}</span>`).join('')}</div></div>
-      ${texto('distracao','Para onde você foge quando deveria agir','Ex.: abro redes sociais, vídeos ou começo outra ferramenta.')}
-      ${linha('habitosRuins','O hábito que mais puxa você para trás','Ex.: celular na cama ou dormir sem horário')}` },
+      ` },
     liga(){ raiz.querySelectorAll('[data-prio]').forEach(o=>o.onclick=()=>{
       resp.prioridade = resp.prioridade===o.dataset.prio ? null : o.dataset.prio;
       raiz.querySelectorAll('[data-prio]').forEach(x=>x.classList.toggle('on', x.dataset.prio===resp.prioridade)) }) } },
 
-  { fase:'4 · Metas', titulo:'O que você quer alcançar',
+  { fase:'Meta', titulo:'O que você quer alcançar',
     sub:'O que precisa estar verdadeiro para você olhar para trás e falar <b>“valeu a pena”</b>.',
-    corpo(){ return `<div class="onbCampo"><label class="onbRot">Uma meta clara para cada área</label>
-      <div class="onbMetas">${META_CATEGORIAS.map((cat,i)=>`<label class="onbMeta"><span>${cat.n}</span><input type="text" data-meta="${i}" maxlength="40" value="${esc((resp.metas||[])[i]||'')}" placeholder="${cat.ph}"></label>`).join('')}</div>
-      <div class="onbDica">Quatro direções: evolução interior, renda recorrente, patrimônio e corpo. Metas com número são acompanhadas automaticamente quando possível.</div></div>` } },
+    corpo(){ return `<div class="onbCampo"><label class="onbRot">${tr('Qual resultado você quer alcançar nos próximos 90 dias?','What result do you want to achieve in the next 90 days?')}</label>
+      <select data-campo="metaCategoria">${META_CATEGORIAS.map((c,i)=>`<option value="${i}" ${String(resp.metaCategoria||0)===String(i)?'selected':''}>${esc(traduzUi(c.n))}</option>`).join('')}</select>
+      <input type="text" data-campo="metaPrincipal" maxlength="40" value="${esc(resp.metaPrincipal||'')}" placeholder="${tr('Ex.: Ler 3 livros em 90 dias','Example: Read 3 books in 90 days')}">
+      <div class="onbDica">${tr('Comece com uma meta concreta. Você pode adicionar outras no painel.','Start with one concrete goal. You can add more in the dashboard.')}</div></div>` } },
 
-  { fase:'5 · Estrutura', titulo:'O relógio do seu dia',
+  { fase:'Horários', titulo:'O relógio do seu dia',
     sub:'O horário é a alavanca que sustenta o resto. <b>A rotina inteira do painel nasce daqui</b>, ajustada a você.',
     corpo(){ return `<div class="onbCampo" style="display:flex;gap:14px">
         <div style="flex:1"><label class="onbRot">Acordar</label>
           <input type="time" data-campo="acordar" value="${esc(resp.acordar||'07:00')}"></div>
         <div style="flex:1"><label class="onbRot">Dormir</label>
           <input type="time" data-campo="dormir" value="${esc(resp.dormir||'23:00')}"></div>
-      </div>
-      <div class="onbCampo" style="display:flex;gap:14px">
-        <div style="flex:1"><label class="onbRot">Peso atual (kg) — opcional</label>
-          <div class="onbPesoChip"><input type="number" step="0.1" inputmode="decimal" data-campo="peso" value="${esc(resp.peso||'')}" placeholder="82"><span>kg</span></div></div>
-        <div style="flex:1"><label class="onbRot">Meta de peso (kg) — opcional</label>
-          <div class="onbPesoChip"><input type="number" step="0.1" inputmode="decimal" data-campo="pesoMeta" value="${esc(resp.pesoMeta||'')}" placeholder="75"><span>kg</span></div></div>
       </div>
       <div class="onbCampo"><label class="onbRot">Dias de treino</label>
         <div class="onbEscolhas">${DIAS.map(([d,n])=>
@@ -176,7 +149,7 @@ window.ONB = (() => {
         i<0 ? resp.treino.push(d) : resp.treino.splice(i,1);
         o.classList.toggle('on', i<0)}) } },
 
-  { fase:'6 · Hábitos', titulo:'O que você vai repetir',
+  { fase:'Hábitos', titulo:'O que você vai repetir',
     sub:'Escolha poucos hábitos que realmente sustentem suas metas.',
     corpo(){ return `<div class="onbCampo"><div class="onbEscolhas">${HABITOS.map(h=>
           `<span class="onbOp ${(resp.habitos||['acordar','treino','trabalho','leitura','dormir']).includes(h.id)?'on':''}" data-hab="${h.id}">${h.n}</span>`).join('')}</div>
@@ -188,20 +161,15 @@ window.ONB = (() => {
         i<0 ? resp.habitos.push(h) : resp.habitos.splice(i,1);
         o.classList.toggle('on', i<0)}) } },
 
-  { fase:'7 · Compromissos', titulo:'O que completa seu painel',
-    sub:'Escolha suas linhas pessoais e as áreas que deseja acompanhar.',
-    corpo(){ return `<div class="onbCampo">
-        <label class="onbRot">Promessas diárias</label>
-        <div class="onbEscolhas">${PROMESSAS.map(p=>
-          `<span class="onbOp ${(resp.promessas||['cafeina','celular']).includes(p.id)?'on':''}" data-prom="${p.id}">${p.n}</span>`).join('')}</div>
-      </div>
-      <div class="onbCampo"><label class="onbRot">Áreas opcionais</label>
+  { fase:'Áreas', titulo:'O que completa seu painel',
+    sub:'Escolha as áreas opcionais que deseja acompanhar.',
+    corpo(){ return `      <div class="onbCampo"><label class="onbRot">Áreas opcionais</label>
         <div class="onbEscolhas" style="flex-direction:column;align-items:stretch">
           ${[['devocional','Devocional','A Palavra, salmos e diário espiritual'],['nofap','NoFap','Contador de reboot e diário pessoal']].map(([id,n,d])=>
-            `<span class="onbOp ${(resp.modulos||{devocional:true})[id]?'on':''}" data-mod="${id}" style="display:block;text-align:left"><b>${n}</b> — ${d}</span>`).join('')}
+            `<span class="onbOp ${(resp.modulos||{devocional:true})[id]?'on':''}" data-mod="${id}" style="display:block;text-align:left"><b>${traduzUi(n)}</b> — ${traduzUi(d)}</span>`).join('')}
         </div></div>` },
     liga(){
-      resp.promessas = resp.promessas || ['cafeina','celular'];
+      resp.promessas = resp.promessas || [];
       resp.modulos = resp.modulos || {devocional:true,nofap:false};
       raiz.querySelectorAll('[data-prom]').forEach(o=>o.onclick=()=>{
         const p=o.dataset.prom, i=resp.promessas.indexOf(p);
@@ -222,8 +190,8 @@ window.ONB = (() => {
  function resumo(){
   const hoje = new Date();
   const fim = new Date(hoje.getTime()+89*86400000);
-  const dia = d => d.toLocaleDateString(localStorage.pvIdioma==='en'?'en-US':'pt-BR',{day:'2-digit',month:'short'});
-  const nomes = (ids,lista) => ids.map(i=>(lista.find(x=>x.id===i)||{}).n).filter(Boolean);
+  const dia = d => d.toLocaleDateString(IDIOMA==='en'?'en-US':'pt-BR',{day:'2-digit',month:'short'});
+  const nomes = (ids,lista) => ids.map(i=>(lista.find(x=>x.id===i)||{}).n).filter(Boolean).map(traduzUi);
   const metas = (resp.metas||[]).filter(m=>m&&m.trim());
   const prio = (PRIORIDADES.find(p=>p.id===resp.prioridade)||{}).n;
   return [
@@ -232,8 +200,6 @@ window.ONB = (() => {
    ['Rotina', `acordar ${resp.acordar||'07:00'} · dormir ${resp.dormir||'23:00'}`],
    ['Treino', (resp.treino||[]).length ? (resp.treino||[]).length+' dias por semana' : 'sem treino fixo'],
    ['Hábitos', nomes(resp.habitos||[],HABITOS).join(' · ') || '—'],
-   ['Promessas', [...nomes(resp.promessas||[],PROMESSAS),
-      (resp.modulos&&resp.modulos.nofap)?'NoFap':null].filter(Boolean).join(' · ') || '—'],
    ['Metas', metas.length ? metas.join(' · ') : 'a definir'],
    ['Opcionais', [ (resp.modulos?resp.modulos.devocional:true)?'Devocional':null,
                    (resp.modulos&&resp.modulos.nofap)?'NoFap':null ].filter(Boolean).join(' · ') || 'nenhuma'],
@@ -278,8 +244,8 @@ window.ONB = (() => {
     respondidoEm:new Date().toISOString()
   };
   e.tarefas = Object.assign({}, e.tarefas, semanaUm());
-  e.aval = Object.assign({}, e.aval, {[iso(hoje).slice(0,7)]: Object.assign(
-    {trabalho:5,dinheiro:5,saude:5,sono:5,social:5,proposito:5}, resp.aval||{})});
+  e.aval = Object.assign({}, e.aval);
+  if(resp.aval) e.aval[iso(hoje).slice(0,7)] = Object.assign({},resp.aval);
 
   const metaTipos = META_CATEGORIAS.map(c=>c.id);
   const metas = (resp.metas||[]).map((m,i)=>({texto:m||'',c:metaTipos[i]||''})).filter(m=>m.texto.trim())
@@ -297,7 +263,7 @@ window.ONB = (() => {
   const pro = resp.promessas||[];
   const escolhidas = PROMESSAS.filter(p=>pro.includes(p.id));
   if(e.perfil.modulos.nofap) escolhidas.push(PROMESSA_NOFAP);
-  if(escolhidas.length) e.promessas = escolhidas
+  e.promessas = escolhidas
     .map(p=>{const o={id:p.id,n:p.n,full:p.n}; if(p.auto)o.auto=p.auto; return o});
 
   const peso = parseFloat(String(resp.peso||'').replace(',','.'));
@@ -341,7 +307,7 @@ window.ONB = (() => {
   const lista = extras[resp.prioridade] || PLANO_SEMANA[resp.prioridade] || PLANO_SEMANA.sono;
   const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   const t = {};
-  lista.forEach((tarefa,i)=>{ const d=new Date(); d.setDate(d.getDate()+i); t[iso(d)]=tarefa });
+  lista.forEach((tarefa,i)=>{ const d=new Date(); d.setDate(d.getDate()+i); t[iso(d)]=traduzUi(tarefa) });
   return t;
  }
 
@@ -377,14 +343,15 @@ window.ONB = (() => {
  /* ── navegação ────────────────────────────────────────────── */
  function coletar(){
   raiz.querySelectorAll('[data-campo]').forEach(c=>resp[c.dataset.campo]=c.value);
+  if(raiz.querySelector('[data-campo="metaPrincipal"]')){resp.metas=[];resp.metas[+resp.metaCategoria||0]=resp.metaPrincipal||'';}
   const metas = [...raiz.querySelectorAll('[data-meta]')];
   if(metas.length) resp.metas = metas.map(m=>m.value);
  }
 
  function pinta(dir){
-  const t = TELAS[passo], pct = Math.round(passo/(TELAS.length-1)*100);
+  const t = TELAS[passo], pct = Math.min(100,Math.round(passo/5*100));
   raiz.innerHTML = `<div class="onbCaixa">
-    ${t.hero?'':`<div class="onbTopo"><span class="onbPasso">${t.fase?t.fase+' · ':''}${passo}/${TELAS.length-1}</span>
+    ${t.hero?'':`<div class="onbTopo"><span class="onbPasso">${t.final?tr('Resumo','Summary'):traduzUi(t.fase)+' · '+passo+'/5'}</span>
       <span class="onbBarra"><i style="width:${pct}%"></i></span></div>`}
     <div class="onbTela ${t.hero?'onbHero':''}" id="onbTela">
       ${t.hero?'<span class="onbSelo"><i></i>Mapa de Reinicialização</span>':''}
@@ -400,6 +367,7 @@ window.ONB = (() => {
     </div></div>`;
   requestAnimationFrame(()=>{ const b=raiz.querySelector('.onbBarra i'); if(b) b.style.width=pct+'%' });
   if(t.liga) t.liga();
+  localizarDOM(raiz);
   const vai = () => { tocarClique(); coletar(); avanca(1) };
   raiz.querySelector('#onbBt').onclick = t.final ? () => { tocarClique(); concluir() } : vai;
   const v = raiz.querySelector('#onbVoltar'); if(v) v.onclick = () => { coletar(); avanca(-1) };

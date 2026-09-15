@@ -46,7 +46,7 @@
 .onbMetas{display:grid;grid-template-columns:1fr 1fr;gap:10px}.onbMeta{display:block;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:11px}.onbMeta>span{display:block;color:var(--dim);font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin:0 3px 7px}.onbMeta>input[type=text]{border:0!important;background:transparent!important;padding:3px!important;border-radius:0!important}.onbMeta:focus-within{border-color:var(--ok)}
 .onbRot{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;
   color:var(--dim);font-weight:600;margin-bottom:8px}
-#onb textarea,#onb input[type=text],#onb input[type=time]{width:100%;background:var(--card);
+#onb select,#onb textarea,#onb input[type=text],#onb input[type=time]{width:100%;background:var(--card);
   border:1px solid var(--line);border-radius:10px;color:var(--tx);padding:12px 14px;
   font:14px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;outline:none;resize:vertical}
 #onb textarea:focus,#onb input:focus{border-color:var(--w22)}
