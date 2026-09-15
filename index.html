@@ -1857,8 +1857,6 @@ function abrirQuestionario(){
    salvar(); await flushSave();
    if(PV.hasPending()) throw new Error("Não foi possível salvar suas respostas. Tente de novo.");
    pintar();
-   document.body.classList.remove("onb-aberto");
-   const telaOnb=document.getElementById("onb"); if(telaOnb)telaOnb.hidden=true;
    resolve();
   });
  });

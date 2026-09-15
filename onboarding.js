@@ -386,7 +386,8 @@ window.ONB = (() => {
   bt.disabled = true; bt.classList.add('girando');
   bt.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>${tr('Atualizando painel…','Refreshing dashboard…')}`;
   try{
-   await terminar(montarEstado);
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   await Promise.all([terminar(montarEstado),new Promise(resolve=>setTimeout(resolve,900))]);
    raiz.hidden = true; document.body.classList.remove('onb-aberto');
   }catch(err){
    raiz.querySelector('#onbErro').textContent = err && err.message ? err.message : 'Não foi possível salvar. Tente novamente.';
