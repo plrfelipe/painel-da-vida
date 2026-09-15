@@ -1324,6 +1324,21 @@ Object.assign(UI_EN,{
   "Gente do caminho":"People on the same path","Uma conversa por semana com alguém que já faz o que você quer fazer.":"Have one conversation a week with someone already doing what you want to do."
 });
 Object.assign(UI_EN,{
+  "Carnes e proteínas":"Meat & protein","Verduras & Vegetais":"Vegetables & greens","Frutas":"Fruit","Comidas":"Staples",
+  "Bebidas":"Beverages","Temperos":"Seasonings","Higiene pessoal":"Personal care","Limpeza":"Cleaning","Outros":"Other",
+  "Frango":"Chicken","Ovos":"Eggs","Carne":"Beef","Fígado":"Liver","Salmão":"Salmon",
+  "Batata doce":"Sweet potato","Cenoura":"Carrot","Rúcula":"Arugula","Abacate":"Avocado","Tomate":"Tomato",
+  "Banana":"Banana","Mamão":"Papaya","Abacaxi":"Pineapple","Melancia":"Watermelon","Maçã":"Apple","Limão":"Lemon",
+  "Arroz":"Rice","Aveia":"Oats","Iogurte natural":"Plain yogurt","Queijo mussarela":"Mozzarella cheese","Mel":"Honey","Semente de abóbora":"Pumpkin seeds",
+  "Café":"Coffee","Água de coco":"Coconut water","Água com gás":"Sparkling water","Chá":"Tea","Suco natural":"Natural juice",
+  "Sal":"Salt","Manteiga":"Butter","Azeite":"Olive oil","Alho":"Garlic","Pimenta-do-reino":"Black pepper",
+  "Pasta de dente":"Toothpaste","Escova de dente":"Toothbrush","Sabonete":"Soap","Shampoo":"Shampoo","Desodorante":"Deodorant","Lâmina de barbear":"Razor blades",
+  "Detergente":"Dish soap","Sabão em pó":"Laundry detergent","Esponja":"Sponge","Papel toalha":"Paper towels","Saco de lixo":"Trash bags",
+  "Lista vazia":"Empty list","Comece do zero com “+ item” — ou puxe a lista básica.":"Start from scratch with “+ item” or load the basic list.",
+  "Usar a lista básica":"Use the basic list","Adicionar ao mercado":"Add grocery item","lista da semana":"weekly list","Item":"Item",
+  "Ex.: Arroz":"Example: Rice","Ex.: Comidas":"Example: Staples"
+});
+Object.assign(UI_EN,{
   "\"Como a cidade com os muros derrubados, assim é quem não sabe dominar-se.\"":"“Like a city whose walls are broken through is a person who lacks self-control.”",
   "Provérbios 25:28 · NVI":"Proverbs 25:28 · WEB",
   "Contra esse pecado você não luta — você foge, e corre para os braços daquele que você ama.":"You do not stand and fight this sin — you flee from it and run toward the arms of the one you love.",
@@ -3263,9 +3278,9 @@ function abrirModalMercado(ix=null){
   const ov=document.createElement("div");ov.className="pvModalOv";
   ov.innerHTML=`<div class="pvModal"><div class="cab2">${ed?"Editar item":"Adicionar ao mercado"}<span class="nota">lista da semana</span></div>
     <div class="pvModalCorpo campo" style="display:flex;flex-direction:column;gap:12px">
-      <div><label>Item</label><input id="mkNome" value="${ed?esc(ed.n):""}" placeholder="Ex.: Arroz"></div>
-      <div><label>Categoria</label><input id="mkCat" list="mkCategorias" value="${ed?esc(ed.cat||""):""}" placeholder="Ex.: Comidas">
-        <datalist id="mkCategorias">${categorias.map(c=>`<option value="${esc(c)}">`).join("")}</datalist></div>
+      <div><label>Item</label><input id="mkNome" value="${ed?esc(traduzUi(ed.n)):""}" placeholder="Ex.: Arroz"></div>
+      <div><label>Categoria</label><input id="mkCat" list="mkCategorias" value="${ed?esc(traduzUi(ed.cat||"")):""}" placeholder="Ex.: Comidas">
+        <datalist id="mkCategorias">${categorias.map(c=>`<option value="${esc(traduzUi(c))}">`).join("")}</datalist></div>
     </div>
     <div class="pvModalBts">${ed?`<button class="bt ghost" data-mkremover style="margin-right:auto;color:var(--err);border-color:rgba(248,81,73,.35)">Remover</button>`:""}<button class="bt ghost" data-mcancela>Cancelar</button><button class="bt" data-msalva>Salvar</button></div></div>`;
   const fechar=()=>ov.remove();
@@ -3811,8 +3826,8 @@ function vTreino(){
     ${itens.length?"":`<div class="vazio"><b>Lista vazia</b><span>Comece do zero com “+ item” — ou puxe a lista básica.</span>
       <div style="margin-top:12px"><button class="bt ghost" data-mercadobase="1">Usar a lista básica</button></div></div>`}
     <div class="mkGrid" style="border-top:1px solid var(--line)">
-      ${Object.entries(cats).map(([cat,ls])=>`<div class="mkCat"><h3>${esc(cat)}</h3>
-        ${ls.map(([ix,i])=>`<div class="mkItem${i.ok?" ok":""}"><label class="mkCheck"><input type="checkbox" data-mki="${ix}" ${i.ok?"checked":""}><span>${esc(i.n)}</span></label><button class="mkEditar" data-mkedit="${ix}">editar</button></div>`).join("")}
+      ${Object.entries(cats).map(([cat,ls])=>`<div class="mkCat"><h3>${esc(traduzUi(cat))}</h3>
+        ${ls.map(([ix,i])=>`<div class="mkItem${i.ok?" ok":""}"><label class="mkCheck"><input type="checkbox" data-mki="${ix}" ${i.ok?"checked":""}><span>${esc(traduzUi(i.n))}</span></label><button class="mkEditar" data-mkedit="${ix}">editar</button></div>`).join("")}
       </div>`).join("")}
     </div>
   </details>`})()}

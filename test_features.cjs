@@ -123,6 +123,13 @@ test('every priority-based dashboard lever is rendered through English translati
  assert.match(html,/alavancasDe\(\)\.map\(\(a,i\)=>`[^`]*traduzUi\(a\.t\)[^`]*traduzUi\(a\.d\)/);
  assert.match(html,/traduzUi\(atual\.t\)/);assert.match(html,/traduzUi\(atual\.d\)/);
 });
+test('every built-in grocery category and item is translated before display',()=>{
+ const html=fs.readFileSync('index.html','utf8'),translations=html.slice(html.indexOf('const UI_EN='),html.indexOf('const UI_RE='));
+ const market=html.slice(html.indexOf('const MERCADO_BASE='),html.indexOf('const BIBLIOTECA_INICIAL='));
+ const texts=[...market.matchAll(/"([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(new Set(texts).size,51);for(const text of new Set(texts))assert.ok(translations.includes(JSON.stringify(text)+':'),`missing grocery translation: ${text}`);
+ assert.match(html,/traduzUi\(cat\)/);assert.match(html,/traduzUi\(i\.n\)/);assert.match(html,/traduzUi\(ed\.n\)/);assert.match(html,/traduzUi\(ed\.cat/);
+});
 test('dynamic devotional mood and completion states are translated before rendering',()=>{
  const html=fs.readFileSync('index.html','utf8'),translations=html.slice(html.indexOf('const UI_EN='),html.indexOf('const UI_RE='));
  for(const text of ['Humor de hoje','sugestão','refúgio para um dia pesado','direção para um dia morno','gratidão para coroar o dia bom','Devocional completo','“Aquietai-vos e sabei que eu sou Deus.” — Salmo 46:10','✓ Devocional de hoje. Cinco minutos também contam.'])
