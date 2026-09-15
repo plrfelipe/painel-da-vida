@@ -3448,7 +3448,8 @@ function refApiBiblia(livroCap,trad){
   const nome=m[1].trim().toLowerCase(),n=m[2];
   const en={"1 joão":"1+john","provérbios":"proverbs","filipenses":"philippians","joão":"john",
     "mateus":"matthew","marcos":"mark","lucas":"luke","gênesis":"genesis","apocalipse":"revelation","salmos":"psalms"};
-  const pt={...en,"salmos":"salmos"};
+  en.psalms="psalms";
+  const pt={...en,"salmos":"salmos","psalms":"salmos"};
   return`${(trad==="almeida"?pt:en)[nome]||nome}+${n}`}
 function limparSel(){versosSel.clear();ancoraSel=null;
   document.querySelectorAll(".versos p.sel").forEach(p=>p.classList.remove("sel"));
