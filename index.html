@@ -230,6 +230,9 @@ tr.agoraLin td{background:var(--w03)}
 .rotTb tr:last-child td{opacity:1}
 .rotTb tr.cortLin s{color:var(--dim);text-decoration-thickness:1px}
 .rotTb tr.agoraLin .dot.on{animation:rotPulsa 2s ease-in-out infinite}
+.rotTb tr[data-rotinaarrasta]{cursor:grab}.rotTb tr[data-rotinaarrasta]:active{cursor:grabbing}
+.rotTb tr[data-rotinaarrasta].arrastando{opacity:.42}.rotTb tr[data-rotinaarrasta].alvoRotina td{background:var(--navOn)}
+.rotArrasteDica{margin:9px 2px 0;color:var(--dim);font-size:var(--fs-mini)}
 
 .prTb{width:100%;border-collapse:collapse}
 .prSec{width:auto}
@@ -1271,6 +1274,10 @@ Object.assign(UI_EN,{
   "Mapa de Reinicialização":"Reset Map","← voltar":"← back","Continuar":"Continue","pular esta":"skip this","Preparando…":"Preparing…"
 });
 Object.assign(UI_EN,{
+  "Arraste para outro horário":"Drag to another time",
+  "Arraste um bloco para outro horário. A ordem personalizada fica salva no seu painel.":"Drag a block to another time. Your custom order is saved to your dashboard."
+});
+Object.assign(UI_EN,{
   "\"Como a cidade com os muros derrubados, assim é quem não sabe dominar-se.\"":"“Like a city whose walls are broken through is a person who lacks self-control.”",
   "Provérbios 25:28 · NVI":"Proverbs 25:28 · WEB",
   "Contra esse pecado você não luta — você foge, e corre para os braços daquele que você ama.":"You do not stand and fight this sin — you flee from it and run toward the arms of the one you love.",
@@ -1398,7 +1405,14 @@ const HABITOS_PADRAO=[
 
 const METAS_PADRAO=[];
 
-const rotinaAtual=()=>Array.isArray(E?.rotina)&&E.rotina.length?E.rotina:ROTINA;
+const rotinaIdBase=t=>(String(t||"bloco").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"bloco").slice(0,32);
+function garanteRotinaIds(){
+  const R=Array.isArray(E?.rotina)&&E.rotina.length?E.rotina:ROTINA,usados=new Set();
+  R.forEach((r,i)=>{const antigo=`${i}:${r.t}`;let id=r.id||rotinaIdBase(r.t),n=2;
+    while(usados.has(id))id=rotinaIdBase(r.t)+"-"+(n++);r.id=id;usados.add(id);
+    if(E?.lembretes?.[antigo]&&!E.lembretes[id]){E.lembretes[id]=E.lembretes[antigo];delete E.lembretes[antigo]}});
+  return R}
+const rotinaAtual=()=>garanteRotinaIds();
 const ROTINA=[
   {h:"07:00",min:420, t:"Acordar",         d:"Água assim que acordar · agradecimento"},
   {h:"07:20",min:440, t:"Devocional",      d:"A Palavra antes do mundo",rend:1},
@@ -2802,10 +2816,11 @@ function rotBlocos(){
         ${marcado?`<span class="tag verde pvBlocoHora">${marcado}</span><button class="bt ghost pvBlocoBotao" data-horaedit="${rb[0]}">Corrigir</button>`
                  :`<button class="bt ghost pvBlocoBotao" data-horaedit="${rb[0]}">Outro horário</button>
                    <button class="bt pvBlocoBotao" data-horaja="${rb[0]}">${rb[1]} agora</button>`}</span>`:"";
-      return`<tr class="pvBloco ${r.h===alvoH?"agoraLin":""}" data-blocolembrete="${esc(lembreteKey(r,indice))}" tabindex="-1">
+      return`<tr class="pvBloco ${r.h===alvoH?"agoraLin":""}" data-blocolembrete="${esc(lembreteKey(r,indice))}" data-rotinaarrasta="${esc(r.id)}" draggable="true" tabindex="-1" title="Arraste para outro horário">
       <td class="tdh">${r.h===alvoH?'<span class="dot on"></span>':""}${r.h}</td>
       <td><div class="pvBlocoLinha"><div class="pvBlocoTexto">${r.destaque?"<b>":""}${esc(r.t)}${r.destaque?"</b>":""}${r.t==="Dormir"?'<span class="tag verde" style="margin-left:8px">ÂNCORA</span>':""}<span class="det">${esc(r.d)}</span></div><div class="pvBlocoAcoes">${acao}${lembreteBotao(r,indice)}</div></div></td></tr>`}).join("")})()}
   </table>
+  <p class="rotArrasteDica">Arraste um bloco para outro horário. A ordem personalizada fica salva no seu painel.</p>
   ${comHist.length?`<details class="secao sosDet" data-dethorarios="1" style="margin-top:18px" ${horariosAberto?"open":""}>
     <summary class="cab2" style="cursor:pointer;list-style:none">Histórico<span class="nota">toque para abrir · ${comHist.length} ${comHist.length===1?"dia":"dias"}</span></summary>
     <table class="rotTb" style="border:none">
@@ -2815,6 +2830,15 @@ function rotBlocos(){
         ${HORARIOS_DIA.map(x=>`<td style="font-variant-numeric:tabular-nums">${hx[x[0]]||"—"}</td>`).join("")}</tr>`}).join("")}
     </table>
   </details>`:""}`}
+
+function moverBlocoRotina(deId,paraId){
+  const R=rotinaAtual(),de=R.findIndex(r=>r.id===deId),para=R.findIndex(r=>r.id===paraId);
+  if(de<0||para<0||de===para)return null;
+  const slots=R.map(r=>({min:r.min,h:hhmm(r.min)})),[movido]=R.splice(de,1);
+  R.splice(para,0,movido);
+  R.forEach((r,i)=>{r.min=slots[i].min;r.h=slots[i].h;
+    const lembrete=E.lembretes?.[r.id];if(lembrete)lembrete.time=r.h});
+  return movido}
 
 
 function rotPromessas(){
@@ -4761,6 +4785,24 @@ document.addEventListener("drop",ev=>{
   if(origem&&moverTreino(treinoArrastando,destino)){
     fichaAberta=destino;salvar();pintar();toast(`<span class="tok">✓</span> ${esc(origem[1])} movido para ${DIA_SEMANA_N[destino]}`)}
   treinoArrastando=null});
+let rotinaArrastando=null;
+document.addEventListener("dragstart",ev=>{
+  const linha=ev.target.closest?.("[data-rotinaarrasta]");if(!linha)return;
+  rotinaArrastando=linha.dataset.rotinaarrasta;linha.classList.add("arrastando");
+  ev.dataTransfer.effectAllowed="move";ev.dataTransfer.setData("text/plain",rotinaArrastando)});
+document.addEventListener("dragend",()=>{
+  document.querySelectorAll(".rotTb tr.arrastando,.rotTb tr.alvoRotina").forEach(e=>e.classList.remove("arrastando","alvoRotina"));
+  rotinaArrastando=null});
+document.addEventListener("dragover",ev=>{
+  const linha=ev.target.closest?.("[data-rotinaarrasta]");if(!linha||!rotinaArrastando)return;
+  ev.preventDefault();ev.dataTransfer.dropEffect="move";
+  document.querySelectorAll(".rotTb tr.alvoRotina").forEach(e=>e.classList.remove("alvoRotina"));
+  if(linha.dataset.rotinaarrasta!==rotinaArrastando)linha.classList.add("alvoRotina")});
+document.addEventListener("drop",ev=>{
+  const linha=ev.target.closest?.("[data-rotinaarrasta]");if(!linha||!rotinaArrastando)return;
+  ev.preventDefault();const movido=moverBlocoRotina(rotinaArrastando,linha.dataset.rotinaarrasta);
+  rotinaArrastando=null;if(!movido)return;
+  salvar();pintar();toast(`<span class="tok">✓</span> ${esc(movido.t)} · ${tr("novo horário salvo","new time saved")}`)});
 document.addEventListener("mouseover",ev=>{
   const d=ev.target.closest?.(".gDot");if(!d)return;
   const w=d.closest("svg").parentElement;

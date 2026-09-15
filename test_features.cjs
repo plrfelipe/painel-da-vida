@@ -65,6 +65,23 @@ test('routine action buttons share dimensions and spacing',()=>{
  assert.match(css,/\.rotTb \.pvBlocoBotao,\.rotTb \.pvBlocoHora\{width:108px;height:28px/);assert.match(css,/\.pvBlocoAcoes,\.pvBlocoAcoes \.rotAcao\{display:inline-flex;gap:8px/);
  assert.match(fs.readFileSync('panel-features.js','utf8'),/bt ghost pvBlocoBotao pvLembreteChip/);
 });
+test('routine blocks can be dragged between fixed time slots and keep reminders aligned',()=>{
+ const html=fs.readFileSync('index.html','utf8');
+ const rotina=html.slice(html.indexOf('function rotBlocos()'),html.indexOf('function rotPromessas()'));
+ const drag=html.slice(html.indexOf('let rotinaArrastando=null'),html.indexOf('document.addEventListener("mouseover"'));
+ assert.match(rotina,/data-rotinaarrasta=/);assert.match(rotina,/draggable="true"/);assert.match(drag,/moverBlocoRotina/);
+ const source=rotina.slice(rotina.indexOf('function moverBlocoRotina'));
+ const E={rotina:[
+  {id:'acordar',t:'Acordar',min:420,h:'07:00'},
+  {id:'devocional',t:'Devocional',min:440,h:'07:20'},
+  {id:'treino',t:'Treino',min:510,h:'08:30'}
+ ],lembretes:{acordar:{enabled:true,time:'07:00'},devocional:{enabled:false,time:'07:20'}}};
+ const ctx={E,rotinaAtual:()=>E.rotina,hhmm:min=>`${String(Math.floor(min/60)%24).padStart(2,'0')}:${String(min%60).padStart(2,'0')}`};
+ vm.createContext(ctx);vm.runInContext(source,ctx);const movido=ctx.moverBlocoRotina('acordar','treino');
+ assert.equal(movido.id,'acordar');assert.deepEqual(E.rotina.map(r=>r.id),['devocional','treino','acordar']);
+ assert.deepEqual(E.rotina.map(r=>r.h),['07:00','07:20','08:30']);
+ assert.equal(E.lembretes.acordar.time,'08:30');assert.equal(E.lembretes.devocional.time,'07:00');
+});
 test('go to block opens the blocks tab and focuses the matching row without marking habits',()=>{
  const target={dataset:{blocolembrete:'2:Treino'},focus:()=>target.focused=true,scrollIntoView:o=>target.scroll=o,classList:{add:c=>target.highlight=c,remove:()=>{}}},saved={};let paints=0;
  const ctx={document:{addEventListener:()=>{},querySelectorAll:()=>[{dataset:{blocolembrete:'0:Acordar'}},target]},setInterval:()=>{},setTimeout:()=>{},window:{matchMedia:()=>({matches:true})},ls:{set:(k,v)=>saved[k]=v},pintar:()=>paints++,vista:'config',chipRotina:'promessas'};
