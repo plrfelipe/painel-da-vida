@@ -1298,7 +1298,10 @@ Object.assign(UI_EN,{
   "O oposto exato da anti-visão":"The exact opposite of the anti-vision",
   "Repetir nos dias":"Repeat on","Avisos com o painel aberto e o aparelho acordado.":"Alerts work while the dashboard is open and the device is awake.",
   "Editar lembrete":"Edit reminder","Teste de lembrete":"Reminder test","Teste do painel":"Dashboard test","Hora do seu bloco":"Time for your block",
-  "Ir para o bloco":"Go to block","Fechar aviso":"Close alert","Escolha um horário válido e pelo menos um dia.":"Choose a valid time and at least one day."
+  "Ir para o bloco":"Go to block","Fechar aviso":"Close alert","Escolha um horário válido e pelo menos um dia.":"Choose a valid time and at least one day.",
+  "Humor de hoje":"Today's mood","sugestão":"suggestion","gratidão para coroar o dia bom":"gratitude to crown a good day",
+  "Devocional completo":"Devotional complete","“Aquietai-vos e sabei que eu sou Deus.” — Salmo 46:10":"“Be still, and know that I am God.” — Psalm 46:10",
+  "✓ Devocional de hoje. Cinco minutos também contam.":"✓ Today's devotional. Five minutes count too."
 });
 Object.assign(UI_EN,{
   "Dormir e acordar na mesma hora todos os dias — inclusive no fim de semana. Sem cochilo longo, cafeína cortada no meio da tarde.":"Go to sleep and wake up at the same time every day — including weekends. No long naps, and stop caffeine in the afternoon.",
@@ -1869,7 +1872,7 @@ function efeitoLuz(){
     if(Math.random()<.35)p.style.background="rgba(255,255,255,.75)";
     ov.appendChild(p)}
   const t=document.createElement("span");
-  t.innerHTML=`${esc(arguments[0]||"Devocional completo")}<b>${esc(arguments[1]||"“Aquietai-vos e sabei que eu sou Deus.” — Salmo 46:10")}</b>`;
+  t.innerHTML=`${esc(traduzUi(arguments[0]||"Devocional completo"))}<b>${esc(traduzUi(arguments[1]||"“Aquietai-vos e sabei que eu sou Deus.” — Salmo 46:10"))}</b>`;
   ov.appendChild(t);
   document.body.appendChild(ov);
   setTimeout(()=>ov.remove(),5200)}
@@ -3643,7 +3646,7 @@ function vDevocional(){
   </div>
   ${(()=>{const hm=(E.dias[hIso]||{}).humor||0;if(!hm)return"";
     const sug=hm<=2?["Salmos 46","refúgio para um dia pesado"]:hm===3?["Provérbios 3","direção para um dia morno"]:["Salmos 103","gratidão para coroar o dia bom"];
-    return`<div class="humorSug">${MOOD[hm-1]} Humor de hoje: ${MOOD_NOME[hm-1].toLowerCase()} — sugestão: <b data-lercap="${sug[0]}">${sug[0]}</b> · ${sug[1]}</div>`})()}
+    return`<div class="humorSug">${MOOD[hm-1]} ${tr("Humor de hoje","Today's mood")}: ${traduzUi(MOOD_NOME[hm-1]).toLowerCase()} — ${tr("sugestão","suggestion")}: <b data-lercap="${sug[0]}">${traduzUi(sug[0])}</b> · ${traduzUi(sug[1])}</div>`})()}
   <div class="dvSplit${(capAberto||capCarregando)?" aberto":""}">
   <div class="dvHero">
     <span class="selo"><i></i>Devocional de hoje</span>
@@ -4611,7 +4614,7 @@ document.addEventListener("click",async ev=>{
     r.estagios=[true,false,false,true,false];   // música e orar contam como feito no modo rápido
     E.devocional.historico[h]=r;PanelCore.sync(E,h,true,hhmm(new Date().getHours()*60+new Date().getMinutes()));salvar();
     dvRapido=false;pintar();
-    toast("✓ Devocional de hoje. Cinco minutos também contam.");return}
+    toast(traduzUi("✓ Devocional de hoje. Cinco minutos também contam."));return}
   const dl=ev.target.closest("[data-diaLeitura]");
   if(dl){
     const d=+dl.dataset.dialeitura,pl=E.devocional.plano,hI=hojeIso();
@@ -4924,6 +4927,8 @@ aplicarTema();
 
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-idioma]");if(!b)return;
   IDIOMA=b.dataset.idioma==="en"?"en":"pt";localStorage.pvIdioma=IDIOMA;
+  document.documentElement.lang=IDIOMA==="en"?"en":"pt-BR";
+  if(IDIOMA==="en"&&audioEl&&/\/static\/mantra(?:-grana)?\.mp3$/.test(audioSrc)){audioEl.pause();audioEl.currentTime=0;atualizarPlayers()}
   if(!$("#auth-screen")?.hidden){localizarDOM(document.body);return}
   const cap=capAberto?.livroCap||capCarregando;
   if(cap)lerCapitulo(cap,tradPadrao());else pintar()});

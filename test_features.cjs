@@ -21,6 +21,12 @@ test('prayer header has no volume control or plus/minus symbol',()=>{
  const html=fs.readFileSync('index.html','utf8'),header=html.split('\n').find(line=>line.includes('data-oracaotoggle'));
  assert.ok(header);assert.match(header,/>Oração da manhã<\/button>/);assert.match(header,/aria-controls="oracaoTexto"/);assert.match(header,/pvAudioBotao\('\/static\/mantra.mp3'/);assert.doesNotMatch(header,/volumeAudioHtml|oracaoVolume|data-volumeaudio|aria-hidden/);
 });
+test('English mode force-hides morning prayer and mantra and stops their audio',()=>{
+ const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('panel-features.css','utf8');
+ assert.match(css,/:root\[lang="en"\] \.pvOracaoCard,:root\[lang="en"\] \[data-card="mantra"\]\{display:none!important\}/);
+ assert.match(html,/IDIOMA==="en"&&audioEl&&\/\\\/static\\\/mantra/);assert.match(html,/audioEl\.pause\(\);audioEl\.currentTime=0/);
+ assert.match(html,/document\.documentElement\.lang=IDIOMA==="en"\?"en":"pt-BR"/);
+});
 test('prayer title still collapses and expands text without a symbol element',async()=>{
  const handlers={},s=state(),texto={hidden:false},attrs={};let saves=0;
  const toggle={setAttribute:(k,v)=>attrs[k]=v};
@@ -107,6 +113,14 @@ test('every priority-based dashboard lever is rendered through English translati
  assert.equal(texts.length,36);for(const text of texts)assert.ok(translations.includes(JSON.stringify(text)+':'),`missing lever translation: ${text}`);
  assert.match(html,/alavancasDe\(\)\.map\(\(a,i\)=>`[^`]*traduzUi\(a\.t\)[^`]*traduzUi\(a\.d\)/);
  assert.match(html,/traduzUi\(atual\.t\)/);assert.match(html,/traduzUi\(atual\.d\)/);
+});
+test('dynamic devotional mood and completion states are translated before rendering',()=>{
+ const html=fs.readFileSync('index.html','utf8'),translations=html.slice(html.indexOf('const UI_EN='),html.indexOf('const UI_RE='));
+ for(const text of ['Humor de hoje','sugestão','refúgio para um dia pesado','direção para um dia morno','gratidão para coroar o dia bom','Devocional completo','“Aquietai-vos e sabei que eu sou Deus.” — Salmo 46:10','✓ Devocional de hoje. Cinco minutos também contam.'])
+  assert.ok(translations.includes(JSON.stringify(text)+':'),`missing devotional translation: ${text}`);
+ assert.match(html,/traduzUi\(MOOD_NOME\[hm-1\]\)/);assert.match(html,/traduzUi\(sug\[0\]\)/);assert.match(html,/traduzUi\(sug\[1\]\)/);
+ const light=html.slice(html.indexOf('function efeitoLuz()'),html.indexOf('function abrirModal('));
+ assert.equal((light.match(/traduzUi\(/g)||[]).length,2);
 });
 test('go to block opens the blocks tab and focuses the matching row without marking habits',()=>{
  const target={dataset:{blocolembrete:'2:Treino'},focus:()=>target.focused=true,scrollIntoView:o=>target.scroll=o,classList:{add:c=>target.highlight=c,remove:()=>{}}},saved={};let paints=0;
