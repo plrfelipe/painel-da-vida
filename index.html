@@ -1278,6 +1278,29 @@ Object.assign(UI_EN,{
   "Arraste um bloco para outro horário. A ordem personalizada fica salva no seu painel.":"Drag a block to another time. Your custom order is saved to your dashboard."
 });
 Object.assign(UI_EN,{
+  "Sol":"Sunlight","Café":"Coffee","Acordei":"Woke up","às":"at",
+  "A tarefa mais difícil, decidida na véspera":"The hardest task, chosen the night before",
+  "Força nos dias marcados · cardio no resto":"Strength on scheduled days · cardio on the others",
+  "A janela de sol do dia · 15–30 min":"Your daylight window · 15–30 min",
+  "Leve, com proteína":"Light, with protein","Produção e execução":"Production and execution",
+  "A partir daqui: estudo e ajustes":"From here on: study and adjustments",
+  "Fechar o dia de trabalho":"Close the workday","Definir a tarefa mais difícil de amanhã":"Choose tomorrow's hardest task",
+  "Oração e apagar":"Prayer and lights out",
+  "Acordei agora":"I woke up now","Fiz agora":"Done now","Comecei agora":"Started now","Treinei agora":"Trained now",
+  "Tomei sol agora":"Got sunlight now","Almocei agora":"Had lunch now","Jantei agora":"Had dinner now","Li agora":"Read now",
+  "Nenhuma promessa ainda":"No promises yet","Fale “painel, promessa nova: sem cafeína depois das 16h”.":"Say “dashboard, new promise: no caffeine after 4 PM.”",
+  "Segure o ponto para marcar, como nos hábitos. As automáticas marcam sozinhas — vêm do que o painel já sabe.":"Press and hold a dot to check it, just like habits. Automatic promises are checked from activity already recorded in the dashboard.",
+  "Nome curto":"Short name","Ex.: Rezar todo dia":"Example: Pray every day","A promessa por inteiro":"The full promise",
+  "Ex.: Rezar todos os dias antes de dormir":"Example: Pray every day before going to sleep","adicionar promessa":"add promise",
+  "Pronto":"Done","Escrever":"Write","Reserve 30 minutos e escreva tudo o que você não quer no seu futuro.":"Set aside 30 minutes and write down everything you do not want in your future.",
+  "Tudo o que você não quer na sua vida":"Everything you do not want in your life",
+  "Depois da anti-visão: escreva o oposto dela, item por item.":"After the anti-vision, write its exact opposite, item by item.",
+  "O oposto exato da anti-visão":"The exact opposite of the anti-vision",
+  "Repetir nos dias":"Repeat on","Avisos com o painel aberto e o aparelho acordado.":"Alerts work while the dashboard is open and the device is awake.",
+  "Editar lembrete":"Edit reminder","Teste de lembrete":"Reminder test","Teste do painel":"Dashboard test","Hora do seu bloco":"Time for your block",
+  "Ir para o bloco":"Go to block","Fechar aviso":"Close alert","Escolha um horário válido e pelo menos um dia.":"Choose a valid time and at least one day."
+});
+Object.assign(UI_EN,{
   "\"Como a cidade com os muros derrubados, assim é quem não sabe dominar-se.\"":"“Like a city whose walls are broken through is a person who lacks self-control.”",
   "Provérbios 25:28 · NVI":"Proverbs 25:28 · WEB",
   "Contra esse pecado você não luta — você foge, e corre para os braços daquele que você ama.":"You do not stand and fight this sin — you flee from it and run toward the arms of the one you love.",
@@ -2793,7 +2816,7 @@ function registrarHorario(campo,t){
     const lst=rf[h]=rf[h]||[];
     if(!lst.includes(t)){lst.push(t);lst.sort()}}
   E.dias[h]=reg;salvar();pintar();
-  toast(`<span class="tok">✓</span> ${HORARIOS_DIA.find(x=>x[0]===campo)[1]} às ${t}`)}
+  toast(`<span class="tok">✓</span> ${traduzUi(HORARIOS_DIA.find(x=>x[0]===campo)[1])} ${tr("às","at")} ${t}`)}
 
 function rotBlocos(){
   const{atual}=blocoAtual();
@@ -2815,10 +2838,10 @@ function rotBlocos(){
       const acao=rb?`<span class="rotAcao">
         ${marcado?`<span class="tag verde pvBlocoHora">${marcado}</span><button class="bt ghost pvBlocoBotao" data-horaedit="${rb[0]}">Corrigir</button>`
                  :`<button class="bt ghost pvBlocoBotao" data-horaedit="${rb[0]}">Outro horário</button>
-                   <button class="bt pvBlocoBotao" data-horaja="${rb[0]}">${rb[1]} agora</button>`}</span>`:"";
+                   <button class="bt pvBlocoBotao" data-horaja="${rb[0]}">${esc(traduzUi(rb[1]+" agora"))}</button>`}</span>`:"";
       return`<tr class="pvBloco ${r.h===alvoH?"agoraLin":""}" data-blocolembrete="${esc(lembreteKey(r,indice))}" data-rotinaarrasta="${esc(r.id)}" draggable="true" tabindex="-1" title="Arraste para outro horário">
       <td class="tdh">${r.h===alvoH?'<span class="dot on"></span>':""}${r.h}</td>
-      <td><div class="pvBlocoLinha"><div class="pvBlocoTexto">${r.destaque?"<b>":""}${esc(r.t)}${r.destaque?"</b>":""}${r.t==="Dormir"?'<span class="tag verde" style="margin-left:8px">ÂNCORA</span>':""}<span class="det">${esc(r.d)}</span></div><div class="pvBlocoAcoes">${acao}${lembreteBotao(r,indice)}</div></div></td></tr>`}).join("")})()}
+      <td><div class="pvBlocoLinha"><div class="pvBlocoTexto">${r.destaque?"<b>":""}${esc(traduzUi(r.t))}${r.destaque?"</b>":""}${r.t==="Dormir"?'<span class="tag verde" style="margin-left:8px">ÂNCORA</span>':""}<span class="det">${esc(traduzUi(r.d))}</span></div><div class="pvBlocoAcoes">${acao}${lembreteBotao(r,indice)}</div></div></td></tr>`}).join("")})()}
   </table>
   <p class="rotArrasteDica">Arraste um bloco para outro horário. A ordem personalizada fica salva no seu painel.</p>
   ${comHist.length?`<details class="secao sosDet" data-dethorarios="1" style="margin-top:18px" ${horariosAberto?"open":""}>
@@ -2850,11 +2873,12 @@ function rotPromessas(){
     if(!fut){possiveis++;if(ok)feitas++}
     return`<td class="prCel">
       <button class="hdot mini${ok?" on":""}" ${fut||p.auto?"disabled":""} data-prom="${p.id}" data-pdia="${s}"
-        title="${esc(p.full)} · ${fmtCurta(d)}${p.auto?" · marcado sozinho":""}"${p.auto&&!fut?' style="opacity:.75"':""}>${CHECK}</button></td>`};
+        title="${esc(traduzUi(p.full))} · ${fmtCurta(d)}${p.auto?tr(" · marcado sozinho"," · marked automatically"):""}"${p.auto&&!fut?' style="opacity:.75"':""}>${CHECK}</button></td>`};
   const corpo=P.map(p=>{
     const t=dias.filter(d=>d<=hj&&promFeita(p,iso(d))).length,st=promStreak(p);
+    const titulo=IDIOMA==="en"?`${traduzUi(p.full)} · ${t} of 7 this week${st>1?` · ${st} consecutive days`:""}`:`${p.full} · ${t} de 7 nesta semana${st>1?` · ${st} dias seguidos`:""}`;
     return`<tr class="prLin">
-      <td class="prNome" title="${esc(p.full)} · ${t} de 7 nesta semana${st>1?` · ${st} dias seguidos`:""}">${esc(p.n)}${p.auto?' <span class="tag mudo" style="margin-left:6px">AUTO</span>':""}</td>
+      <td class="prNome" title="${esc(titulo)}">${esc(traduzUi(p.n))}${p.auto?' <span class="tag mudo" style="margin-left:6px">AUTO</span>':""}</td>
       ${dias.map(d=>cel(p,d)).join("")}</tr>`}).join("");
   const pct=possiveis?Math.round(feitas/possiveis*100):0;
   return`

@@ -82,6 +82,24 @@ test('routine blocks can be dragged between fixed time slots and keep reminders 
  assert.deepEqual(E.rotina.map(r=>r.h),['07:00','07:20','08:30']);
  assert.equal(E.lembretes.acordar.time,'08:30');assert.equal(E.lembretes.devocional.time,'07:00');
 });
+test('every built-in routine block and routine control has an English translation',()=>{
+ const html=fs.readFileSync('index.html','utf8'),translations=html.slice(html.indexOf('const UI_EN='),html.indexOf('const UI_RE='));
+ const defaults=html.slice(html.indexOf('const ROTINA=['),html.indexOf('/* As três alavancas'));
+ const blockText=[...defaults.matchAll(/\b[td]:"([^"]+)"/g)].map(m=>m[1]);
+ const routineUi=[
+  'Sol','Café','Acordei','A tarefa mais difícil, decidida na véspera','Força nos dias marcados · cardio no resto',
+  'A janela de sol do dia · 15–30 min','Leve, com proteína','Produção e execução','A partir daqui: estudo e ajustes',
+  'Fechar o dia de trabalho','Definir a tarefa mais difícil de amanhã','Oração e apagar','Fiz agora','Comecei agora',
+  'Nenhuma promessa ainda','Segure o ponto para marcar, como nos hábitos. As automáticas marcam sozinhas — vêm do que o painel já sabe.',
+  'Nome curto','A promessa por inteiro','adicionar promessa','Pronto','Escrever',
+  'Reserve 30 minutos e escreva tudo o que você não quer no seu futuro.','Tudo o que você não quer na sua vida',
+  'Depois da anti-visão: escreva o oposto dela, item por item.','O oposto exato da anti-visão',
+  'Repetir nos dias','Avisos com o painel aberto e o aparelho acordado.','Ir para o bloco','Fechar aviso'
+ ];
+ for(const text of new Set([...blockText,...routineUi]))assert.ok(translations.includes(JSON.stringify(text)+':'),`missing English translation: ${text}`);
+ assert.match(html,/esc\(traduzUi\(r\.t\)\)/);assert.match(html,/esc\(traduzUi\(r\.d\)\)/);assert.match(html,/esc\(traduzUi\(p\.n\)\)/);
+ const features=fs.readFileSync('panel-features.js','utf8');assert.match(features,/function pvUi/);assert.match(features,/pvUi\(title\)/);
+});
 test('go to block opens the blocks tab and focuses the matching row without marking habits',()=>{
  const target={dataset:{blocolembrete:'2:Treino'},focus:()=>target.focused=true,scrollIntoView:o=>target.scroll=o,classList:{add:c=>target.highlight=c,remove:()=>{}}},saved={};let paints=0;
  const ctx={document:{addEventListener:()=>{},querySelectorAll:()=>[{dataset:{blocolembrete:'0:Acordar'}},target]},setInterval:()=>{},setTimeout:()=>{},window:{matchMedia:()=>({matches:true})},ls:{set:(k,v)=>saved[k]=v},pintar:()=>paints++,vista:'config',chipRotina:'promessas'};
