@@ -2641,7 +2641,7 @@ function vDash(){
   <div class="mrow">
     ${alavancasDe().map((a,i)=>`<div class="mcard"><span class="l2">Alavanca 0${i+1}</span><b>${esc(a.t)}</b><p>${esc(a.d)}</p></div>`).join("")}
   </div>
-  <div class="duas" style="margin-bottom:24px">
+  <div class="${IDIOMA==="en"?"":"duas"}" style="margin-bottom:24px">
   <div class="secao pvFoldCard${E.preferencias?.cardsOcultos?.autoavaliacao?' pvRecolhido':''}" data-card="autoavaliacao" style="margin-bottom:0">
     <div class="cab2 pvCardHeader" data-cardheader><button class="pvCardToggle" data-cardtoggle="autoavaliacao" aria-controls="cardAutoavaliacao" aria-expanded="${!E.preferencias?.cardsOcultos?.autoavaliacao}" title="Mostrar ou ocultar autoavaliação">Autoavaliação</button><span class="nota">radar mensal · consistência diária</span></div>
     <div id="cardAutoavaliacao" class="radarCx" data-cardcorpo ${E.preferencias?.cardsOcultos?.autoavaliacao?'hidden':''}>
@@ -2657,12 +2657,12 @@ function vDash(){
         return`<div class="hmWrap"><div class="hmGrid">${cels.join("")}</div><span class="hmLab">90 dias · hábitos por dia</span></div>`})()}
     </div>
   </div>
-  <div class="secao pvFoldCard${E.preferencias?.cardsOcultos?.mantra?' pvRecolhido':''}" data-card="mantra" style="margin-bottom:0">
+  ${IDIOMA==="en"?"":`<div class="secao pvFoldCard${E.preferencias?.cardsOcultos?.mantra?' pvRecolhido':''}" data-card="mantra" style="margin-bottom:0">
     <div class="cab2 pvCardHeader" data-cardheader><button class="pvCardToggle" data-cardtoggle="mantra" aria-controls="cardMantra" aria-expanded="${!E.preferencias?.cardsOcultos?.mantra}" title="Mostrar ou ocultar mantra">Mantra</button>${pvAudioBotao('/static/mantra-grana.mp3','mantra')}<span class="nota">todo dia, de preferência de manhã</span></div>
     <div id="cardMantra" data-cardcorpo ${E.preferencias?.cardsOcultos?.mantra?'hidden':''} style="padding:16px 18px">
       <p class="dvTexto" style="margin:0">"O dinheiro vem até mim de infinitas fontes e diversas bases, em quantidades cada vez maiores, e comigo fica para a construção da minha riqueza."</p>
     </div>
-  </div>
+  </div>`}
   </div>`}
 
 function vHab(){
@@ -3564,12 +3564,12 @@ function vDevocional(){
   <div style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap">
     <span class="tpill"><i class="${st>0?"on":""}"></i>${st} ${st===1?"dia seguido":"dias seguidos"}</span>
   </div>
-  <div class="secao pvOracaoCard" style="border-color:var(--w14)">
+  ${IDIOMA==="en"?"":`<div class="secao pvOracaoCard" style="border-color:var(--w14)">
     <div class="cab2 pvOracaoCab"><button class="pvOracaoToggle" data-oracaotoggle aria-controls="oracaoTexto" aria-expanded="${!E.preferencias?.oracaoOculta}" title="Mostrar ou ocultar oração">Oração da manhã</button>${pvAudioBotao('/static/mantra.mp3','oração')}<span class="nota">para decorar — diga ao acordar</span></div>
     <div id="oracaoTexto" ${E.preferencias?.oracaoOculta?'hidden':''} style="padding:16px 18px;max-width:640px">
       <p class="dvTexto" style="margin:0">Pai, a ti rendo graças, porque o Senhor é bom e sempre me ouve. Obrigado por mais um dia. Conecto o meu espírito no Seu Espírito; meu espírito guia a minha alma; a minha alma governa sobre todas as energias que existem abaixo do céu e governa o meu corpo; o meu corpo foi chamado para obedecer e desfrutar todo o propósito. Eu te agradeço por hoje.</p>
     </div>
-  </div>
+  </div>`}
   <div class="dvEstagios">
     ${ESTAGIOS.map(([ic,n],i)=>`<span class="dvEst ${estagios[i]?"feito":""}" data-est="${i}">${ic} ${n}${estagios[i]?" ✓":""}</span>`).join("")}
   </div>
