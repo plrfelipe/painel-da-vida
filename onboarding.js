@@ -126,10 +126,9 @@ window.ONB = (() => {
 
   { fase:'Meta', titulo:'O que você quer alcançar',
     sub:'O que precisa estar verdadeiro para você olhar para trás e falar <b>“valeu a pena”</b>.',
-    corpo(){ return `<div class="onbCampo"><label class="onbRot">${tr('Qual resultado você quer alcançar nos próximos 90 dias?','What result do you want to achieve in the next 90 days?')}</label>
-      <select data-campo="metaCategoria">${META_CATEGORIAS.map((c,i)=>`<option value="${i}" ${String(resp.metaCategoria||0)===String(i)?'selected':''}>${esc(traduzUi(c.n))}</option>`).join('')}</select>
-      <input type="text" data-campo="metaPrincipal" maxlength="40" value="${esc(resp.metaPrincipal||'')}" placeholder="${tr('Ex.: Ler 3 livros em 90 dias','Example: Read 3 books in 90 days')}">
-      <div class="onbDica">${tr('Comece com uma meta concreta. Você pode adicionar outras no painel.','Start with one concrete goal. You can add more in the dashboard.')}</div></div>` } },
+    corpo(){ return `<div class="onbCampo"><label class="onbRot">Uma meta clara para cada área</label>
+      <div class="onbMetas">${META_CATEGORIAS.map((cat,i)=>`<label class="onbMeta"><span>${esc(traduzUi(cat.n))}</span><input type="text" data-meta="${i}" maxlength="40" value="${esc((resp.metas||[])[i]||'')}" placeholder="${esc(traduzUi(cat.ph))}"></label>`).join('')}</div>
+      <div class="onbDica">Quatro direções: evolução interior, renda recorrente, patrimônio e corpo. Metas com número são acompanhadas automaticamente quando possível.</div></div>` } },
 
   { fase:'Horários', titulo:'O relógio do seu dia',
     sub:'O horário é a alavanca que sustenta o resto. <b>A rotina inteira do painel nasce daqui</b>, ajustada a você.',
