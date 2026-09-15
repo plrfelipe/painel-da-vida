@@ -3190,16 +3190,19 @@ function treinosPadrao(){
 const DIA_SEMANA_N=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 
 function gruposDoTreino(treino){
-  if(!treino||treino[3])return[];
-  const n=String(treino[1]||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  if(!treino)return[];
+  const normaliza=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const nome=normaliza(treino[1]),exercicios=(treino[2]||[]).map(x=>normaliza(x?.n||x)).join(" ");
+  if(treino[3]&&/^(cardio|esteira|treadmill|corrida|running|run)$/.test(nome.trim()))return[];
+  const n=nome+" "+exercicios;
   const grupos=[];
-  if(/peito|chest/.test(n))grupos.push("CHEST");
-  if(/tricep/.test(n))grupos.push("TRICEPS");
-  if(/costa|dorsal|back/.test(n))grupos.push("UPPER_BACK","LOWER_BACK","TRAPEZIUS");
-  if(/bicep/.test(n))grupos.push("BICEPS");
-  if(/perna|quadricep/.test(n))grupos.push("QUADRICEPS","HAMSTRING");
-  if(/glute/.test(n))grupos.push("GLUTEAL");
-  if(/ombro|deltoide/.test(n))grupos.push("FRONT_DELTOIDS","BACK_DELTOIDS");
+  if(/peito|chest|supino|crucifixo/.test(n))grupos.push("CHEST");
+  if(/tricep|mergulho/.test(n))grupos.push("TRICEPS");
+  if(/costa|dorsal|back|puxada|remada|serrote/.test(n))grupos.push("UPPER_BACK","LOWER_BACK","TRAPEZIUS");
+  if(/bicep|rosca/.test(n))grupos.push("BICEPS");
+  if(/perna|quadricep|agachamento|afundo/.test(n))grupos.push("QUADRICEPS","HAMSTRING");
+  if(/glute|stiff/.test(n))grupos.push("GLUTEAL");
+  if(/ombro|shoulder|deltoide|desenvolvimento|elevacao lateral/.test(n))grupos.push("FRONT_DELTOIDS","BACK_DELTOIDS");
   if(/inteiro|full/.test(n))grupos.push("CHEST","TRICEPS","UPPER_BACK","LOWER_BACK","BICEPS","QUADRICEPS","HAMSTRING","GLUTEAL","FRONT_DELTOIDS","BACK_DELTOIDS");
   return [...new Set(grupos)]}
 function atualizarDiasDeForca(){
@@ -3235,7 +3238,7 @@ function abrirModalTreino(d){
   mostrarExercicios();
   const salvar_=()=>{
     const nome=ov.querySelector("#trNome").value.trim(),dia=+ov.querySelector("#trDia").value;if(!nome)return;
-    const nomeAnterior=treino[1],modelo=TREINO_FORCA.find(([n])=>n.toLowerCase()===nome.toLowerCase());
+    const nomeAnterior=treino[1],nomeCmp=nome.toLowerCase(),modelo=TREINO_FORCA.find(([n])=>n.toLowerCase()===nomeCmp||traduzUi(n).toLowerCase()===nomeCmp);
     treino[1]=nome;
     if(nome.toLowerCase()==="cardio"&&nomeAnterior.toLowerCase()!=="cardio"){
       treino[2]=[{n:"Esteira ou rua · 30 min",s:"mínimo 20 min"}];treino[3]=1}

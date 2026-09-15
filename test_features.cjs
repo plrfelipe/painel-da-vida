@@ -88,6 +88,15 @@ test('routine blocks can be dragged between fixed time slots and keep reminders 
  assert.deepEqual(E.rotina.map(r=>r.h),['07:00','07:20','08:30']);
  assert.equal(E.lembretes.acordar.time,'08:30');assert.equal(E.lembretes.devocional.time,'07:00');
 });
+test('muscle figure follows renamed sessions even when an old cardio flag remains',()=>{
+ const html=fs.readFileSync('index.html','utf8'),start=html.indexOf('function gruposDoTreino('),end=html.indexOf('function atualizarDiasDeForca',start);
+ const ctx={};vm.createContext(ctx);vm.runInContext(html.slice(start,end),ctx);
+ assert.deepEqual([...ctx.gruposDoTreino([2,'Back and biceps',[],1])],['UPPER_BACK','LOWER_BACK','TRAPEZIUS','BICEPS']);
+ assert.deepEqual([...ctx.gruposDoTreino([2,'Sessão personalizada',[{n:'Puxada alta'},{n:'Rosca direta'}],0])],['UPPER_BACK','LOWER_BACK','TRAPEZIUS','BICEPS']);
+ assert.deepEqual([...ctx.gruposDoTreino([2,'Cardio',[{n:'Treadmill'}],1])],[]);
+ assert.deepEqual([...ctx.gruposDoTreino([3,'Chest and triceps',[],0])],['CHEST','TRICEPS']);
+ assert.match(html,/traduzUi\(n\)\.toLowerCase\(\)===nomeCmp/);
+});
 test('every built-in routine block and routine control has an English translation',()=>{
  const html=fs.readFileSync('index.html','utf8'),translations=html.slice(html.indexOf('const UI_EN='),html.indexOf('const UI_RE='));
  const defaults=html.slice(html.indexOf('const ROTINA=['),html.indexOf('/* As três alavancas'));
