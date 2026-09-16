@@ -952,6 +952,19 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .linkEd:hover{opacity:1;color:var(--tx)}
 .rotTb tr .rotAcao{opacity:0;pointer-events:none;transition:opacity .15s}
 .rotTb tr:hover .rotAcao{opacity:1;pointer-events:auto}
+.sonoModal.aguaCompact .pvModal,.sonoModal.cafeCompact .pvModal{width:min(360px,calc(100vw - 32px))}
+.sonoModal.cafeCompact .cafeCompactForm{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px 16px;padding:16px}
+.cafeDose{display:flex;flex-direction:column;justify-content:center;gap:5px}
+.cafeDose strong{font-size:20px;font-weight:550;line-height:1.2}.cafeDose span,.cafeLimite{font-size:10px;color:var(--dim)}
+.cafeLimite{grid-column:1/-1}.cafeCompact .sonoFormAcoes{justify-content:flex-end;gap:8px}
+.cafeCompact .sonoLista{max-height:120px}.cafeCompact .sonoLinha{padding:9px 16px}
+.sonoModal.aguaCompact .aguaCompactForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding:16px}
+.aguaCompact .sonoFormAcoes{justify-content:flex-end;gap:8px}
+.sonoRapidoValor{display:flex;align-items:baseline;gap:4px;font-size:20px;line-height:24px;letter-spacing:-.02em;margin-top:10px}
+.sonoRapidoValor small{margin-left:0;font-size:11px;line-height:1}
+.cafeCompact .cafeDose{justify-content:flex-end;min-height:60px;gap:6px;padding-bottom:3px}
+.cafeCompact .cafeDose strong{font-size:16px;line-height:20px;font-weight:550}
+.cafeCompact .cafeDose span{font-size:9px;line-height:12px}
 </style><link rel="stylesheet" href="/static/account.css"><link rel="stylesheet" href="/static/onboarding.css"><link rel="stylesheet" href="/static/editar.css"></head><body class="auth-locked auth-checking">
 <section id="onb" hidden aria-label="Questionário de reinicialização"></section>
 <section id="auth-screen" aria-label="Acesso ao painel">
@@ -2838,11 +2851,13 @@ function sonoRapidosHTML(classeExtra=""){
   const so=E.saude.sono,meta=so.meta,h=hojeIso();
   const cafeHoje=Array.isArray(so.cafeina[h])?so.cafeina[h]:[];
   const cafeMg=cafeHoje.reduce((a,c)=>a+(+c.mg||0),0);
+  const cafeUlt=cafeHoje.length?[...cafeHoje].sort((a,b)=>a.hora.localeCompare(b.hora)).at(-1):null;
   const cafeMax=+meta.cafeinaMaxMg||200,cafePct=Math.min(100,cafeMg/cafeMax*100);
   const aguaHoje=+so.agua[h]||0,aguaMeta=+meta.agua||2000,aguaPct=Math.min(100,aguaHoje/aguaMeta*100);
   const seg=new Date(hoje().getTime()-((hoje().getDay()+6)%7)*DIA_MS);
   const qualSemana=[...Array(7)].map((_,i)=>{const dia=iso(new Date(seg.getTime()+i*DIA_MS));return{dia,nota:sonoQualidadeAuto((so.noites||{})[dia],meta)}});
   const qualHoje=sonoQualidadeAuto((so.noites||{})[h],meta);
+  const luzHoje=+(E.saude.luzDia||{})[h]||0;
   return`<div class="sonoRapidos ${classeExtra}">
     <div class="sonoRapido" data-sono-cafe-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Cafeína</div><div class="sonoRapidoValor">${cafeMg}<small>mg</small></div>
       <div class="sonoRapidoSub">${cafeHoje.length?`${cafeHoje.length} ${cafeHoje.length===1?"xícara":"xícaras"} · ${+meta.cafeinaDoseMl||200} ml cada`:`limite ${cafeMax} mg`} · até ${meta.cafeina}</div><button class="sonoMais" data-sono-cafe-mais="1" aria-label="Adicionar uma xícara de café">+ 1 xícara</button>
@@ -2850,8 +2865,7 @@ function sonoRapidosHTML(classeExtra=""){
     <div class="sonoRapido" data-sono-agua-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Água</div><div class="sonoRapidoValor">${aguaHoje>=1000?String(+(aguaHoje/1000).toFixed(2)).replace(".",","):aguaHoje}<small>${aguaHoje>=1000?"L":"ml"}</small></div>
       <div class="sonoRapidoSub">${Math.round(aguaPct)}% da meta de ${aguaMeta/1000} L</div><button class="sonoMais" data-sono-agua-mais="1" aria-label="Adicionar ${+meta.aguaDoseMl||200} ml">+ ${+meta.aguaDoseMl||200} ml</button>
       <div class="sonoNivel"><span>${Math.round(aguaPct)}%</span><i style="height:${aguaPct}%"></i></div></div>
-    ${classeExtra.includes("dashSonoRapidos")?`<div class="sonoRapido" title="Nota automática: 50% duração, 25% horário de dormir e 25% janela de despertar"><div class="sonoRapidoTopo">Qualidade do sono</div><div class="sonoRapidoValor">${qualHoje==null?"—":qualHoje}<small>${qualHoje==null?"":"%"}</small></div>
-      <div class="sonoRapidoSub">${sonoQualidadeNivel(qualHoje)} · cálculo automático</div><div class="sonoQualGraf">${qualSemana.map(x=>`<i class="${x.nota!=null?"com":""} ${x.dia===h?"hoje":""}" style="height:${x.nota==null?5:Math.max(8,x.nota)}%"></i>`).join("")}</div></div>`:""}
+    ${classeExtra.includes("dashSonoRapidos")?`<div class="sonoRapido" data-luz-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Luz do dia</div><div class="sonoRapidoValor">${luzHoje}<small>min</small></div><div class="sonoRapidoSub">Tempo registrado hoje</div><button class="sonoMais" data-luz-mais="1" aria-label="Adicionar 5 minutos de luz do dia">+ 5 min</button></div>`:""}
   </div>`}
 
 function vDash(){
@@ -4415,13 +4429,20 @@ function abrirModalSonoConfig(){const m=E.saude.sono.meta;
   abrirModalSono("Ajustar ciclo circadiano",`<div class="sonoForm"><label>Dormir<input id="sonoMetaDormir" type="time" value="${m.dormir}"></label><label>Acordar<input id="sonoMetaAcordar" type="time" value="${m.acordar}"></label>
     <label>Janela para acordar<input id="sonoMetaJanela" type="number" min="10" max="90" step="5" value="${+m.janela||30}"></label><label>Limite da cafeína<input id="sonoMetaCafe" type="time" value="${m.cafeina}"></label>
     <div class="sonoFormAcoes"><button class="bt" data-sono-meta-salvar="1">Guardar horários</button><span class="nota">A janela termina no horário escolhido para acordar.</span></div></div>`)}
+Object.assign(UI_EN,{"Adicionar café":"Add coffee","Ajustar água":"Adjust water","Total hoje · ml":"Today’s total · ml","Meta diária · ml":"Daily goal · ml","Luz do dia":"Daylight","Tempo registrado hoje":"Time logged today","Total hoje · minutos":"Today’s total · minutes","estimativa · ½ colher de sopa":"estimate · ½ tablespoon","Adicionar 5 minutos de luz do dia":"Add 5 minutes of daylight"});
 function abrirModalSonoCafe(){const so=E.saude.sono,h=hojeIso(),lista=Array.isArray(so.cafeina[h])?so.cafeina[h]:[];
-  abrirModalSono("Informar cafeína",`<div class="sonoForm"><label>Horário<input id="sonoCafeHora" type="time" value="${agoraHHMM()}"></label><label>Volume em ml<input id="sonoCafeMl" type="number" min="1" max="1000" value="${+so.meta.cafeinaDoseMl||200}"></label><label>Cafeína estimada em mg<input id="sonoCafeMg" type="number" min="1" max="1000" value="${+so.meta.cafeinaDoseMg||80}"></label>
-    <div class="sonoFormAcoes"><button class="bt" data-sono-cafe-salvar="1">Adicionar xícara</button><span class="nota">Limite: ${+so.meta.cafeinaMaxMg||200} mg · até ${so.meta.cafeina}</span></div></div>
-    ${lista.length?`<div class="sonoLista">${lista.map((c,i)=>`<div class="sonoLinha"><time>${c.hora}</time><b>${c.mg} mg</b><span>${+c.ml||+so.meta.cafeinaDoseMl||200} ml</span><button data-sono-cafe-apagar="${h}|${i}">×</button></div>`).join("")}</div>`:""}`)}
+  abrirModalSono("Adicionar café",`<div class="sonoForm cafeCompactForm"><label>Horário<input id="sonoCafeHora" type="time" value="${agoraHHMM()}"></label><div class="cafeDose"><strong>40 mg</strong><span>estimativa · ½ colher de sopa</span></div>
+    <div class="cafeLimite">Limite: ${+so.meta.cafeinaMaxMg||200} mg · até ${so.meta.cafeina}</div>
+    <div class="sonoFormAcoes"><button class="bt ghost" data-mcancela>Cancelar</button><button class="bt" data-sono-cafe-salvar="1">Adicionar xícara</button></div></div>
+    ${lista.length?`<div class="sonoLista">${lista.map((c,i)=>`<div class="sonoLinha"><time>${c.hora}</time><b>${c.mg} mg</b><button aria-label="Excluir dose das ${c.hora}" data-sono-cafe-apagar="${h}|${i}">×</button></div>`).join("")}</div>`:""}`);
+  const ov=document.querySelector(".sonoModal");ov.classList.add("cafeCompact");ov.querySelector(".pvModalBts").remove()}
+function abrirModalLuz(){
+  abrirModalSono("Luz do dia",`<div class="sonoForm aguaCompactForm"><label class="sonoFormLargo">Total hoje · minutos<input id="luzMin" type="number" min="0" max="1440" value="${+(E.saude.luzDia||{})[hojeIso()]||0}"></label><div class="sonoFormAcoes"><button class="bt ghost" data-mcancela>Cancelar</button><button class="bt" data-luz-salvar="1">Salvar</button></div></div>`);
+  const ov=document.querySelector(".sonoModal");ov.classList.add("aguaCompact");ov.querySelector(".pvModalBts").remove()}
 function abrirModalSonoAgua(){const so=E.saude.sono,h=hojeIso(),ml=+so.agua[h]||0;
-  abrirModalSono("Ajustar água de hoje",`<div class="sonoForm"><label class="sonoFormLargo">Total em ml<input id="sonoAguaMl" type="number" min="0" max="10000" step="50" value="${ml}"></label>
-    <div class="sonoFormAcoes"><button class="bt" data-sono-agua-salvar="1">Guardar total</button><span class="nota">Meta atual: ${+so.meta.agua||2000} ml</span></div></div>`)}
+  abrirModalSono("Ajustar água",`<div class="sonoForm aguaCompactForm"><label>Total hoje · ml<input id="sonoAguaMl" type="number" min="0" max="10000" step="50" value="${ml}"></label><label>Meta diária · ml<input id="sonoAguaMeta" type="number" min="1" max="10000" step="50" value="${+so.meta.agua||2000}"></label>
+    <div class="sonoFormAcoes"><button class="bt ghost" data-mcancela>Cancelar</button><button class="bt" data-sono-agua-salvar="1">Salvar</button></div></div>`);
+  const ov=document.querySelector(".sonoModal");ov.classList.add("aguaCompact");ov.querySelector(".pvModalBts").remove()}
 
 function vSono(){
   const so=E.saude.sono,meta=so.meta,noites=sonoNoites(),ult=noites.find(n=>sonoDurMin(n)!=null)||null;
@@ -4501,6 +4522,16 @@ document.addEventListener("click",ev=>{
     abrirModalSonoNoite();return}
   if(ev.target.closest("[data-sono-config]")){
     abrirModalSonoConfig();return}
+  if(ev.target.closest("[data-sono-cafe-mais]")){
+    const h=hojeIso(),so=E.saude.sono;so.cafeina[h]=Array.isArray(so.cafeina[h])?so.cafeina[h]:[];
+    so.cafeina[h].push({hora:agoraHHMM(),mg:40});so.cafeina[h].sort((a,b)=>a.hora.localeCompare(b.hora));salvar();pintar();toast('<span class="tok">✓</span> Café · +40 mg');return}
+  if(ev.target.closest("[data-luz-mais]")){
+    const h=hojeIso();E.saude.luzDia=E.saude.luzDia||{};E.saude.luzDia[h]=Math.min(1440,(+E.saude.luzDia[h]||0)+5);salvar();pintar();return}
+  if(ev.target.closest("[data-luz-editar]")){abrirModalLuz();return}
+  if(ev.target.closest("[data-luz-salvar]")){
+    const tx=$("#luzMin")?.value??"",min=Number(tx);
+    if(!tx.trim()||!Number.isFinite(min)||min<0||min>1440){toast('Informe os minutos de hoje.');return}
+    E.saude.luzDia=E.saude.luzDia||{};E.saude.luzDia[hojeIso()]=Math.round(min);document.querySelector(".pvModalOv")?.remove();salvar();pintar();return}
   if(ev.target.closest("[data-sono-cafe-editar]")){abrirModalSonoCafe();return}
   if(ev.target.closest("[data-sono-agua-mais]")){
     const h=hojeIso();E.saude.sono.agua[h]=(+E.saude.sono.agua[h]||0)+250;salvar();pintar();toast('<span class="tok">✓</span> Água · +250 ml');return}
@@ -4521,8 +4552,8 @@ document.addEventListener("click",ev=>{
     if(!dormir||!acordar||!cafeina){toast('<span class="terr">Revise os horários.</span>');return}
     E.saude.sono.meta={...E.saude.sono.meta,dormir,acordar,cafeina,janela};document.querySelector(".pvModalOv")?.remove();salvar();pintar();toast('<span class="tok">✓</span> Ciclo circadiano atualizado');return}
   if(ev.target.closest("[data-sono-cafe-salvar]")){
-    const hora=normHora($("#sonoCafeHora")?.value||""),mg=Math.round(+($("#sonoCafeMg")?.value||0));
-    if(!hora||mg<1){toast('<span class="terr">Informe o horário e os mg.</span>');return}
+    const hora=normHora($("#sonoCafeHora")?.value||""),mg=40;
+    if(!hora||mg<1){toast('<span class="terr">Informe um horário válido.</span>');return}
     const dia=hojeIso(),lista=E.saude.sono.cafeina[dia]=Array.isArray(E.saude.sono.cafeina[dia])?E.saude.sono.cafeina[dia]:[];
     lista.push({hora,mg});lista.sort((a,b)=>a.hora.localeCompare(b.hora));document.querySelector(".pvModalOv")?.remove();salvar();pintar();
     toast(`<span class="tok">✓</span> Cafeína · ${mg} mg às ${hora}`);return}
@@ -4530,8 +4561,12 @@ document.addEventListener("click",ev=>{
   if(scd){const[dia,ix]=scd.dataset.sonoCafeApagar.split("|"),lista=E.saude.sono.cafeina[dia]||[];lista.splice(+ix,1);
     if(!lista.length)delete E.saude.sono.cafeina[dia];document.querySelector(".pvModalOv")?.remove();salvar();pintar();toast('<span class="terr">✕</span> Dose apagada');return}
   if(ev.target.closest("[data-sono-agua-salvar]")){
-    const ml=Math.max(0,Math.min(10000,Math.round(+($("#sonoAguaMl")?.value||0))));E.saude.sono.agua[hojeIso()]=ml;
-    document.querySelector(".pvModalOv")?.remove();salvar();pintar();toast(`<span class="tok">✓</span> Água · ${ml} ml hoje`);return}
+    const totalTx=$("#sonoAguaMl")?.value??"",metaTx=$("#sonoAguaMeta")?.value??"";
+    const ml=Number(totalTx),meta=Number(metaTx);
+    if(!totalTx.trim()||!metaTx.trim()||!Number.isFinite(ml)||!Number.isFinite(meta)||ml<0||ml>10000||meta<1||meta>10000){toast('<span class="terr">Revise o total e a meta diária.</span>');return}
+    E.saude.sono.agua[hojeIso()]=Math.round(ml);E.saude.sono.meta.agua=Math.round(meta);
+    document.querySelector(".pvModalOv")?.remove();salvar();pintar();toast(`<span class="tok">✓</span> Água · ${Math.round(ml)} ml hoje · meta ${Math.round(meta)} ml`);return}
+
 });
 function tickSono(){
   if(vista!=="sono"||!E.saude.sono.rastreio?.inicio)return;
