@@ -719,7 +719,9 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .sonoResumoGrid .sonoMetrica{display:flex;flex-direction:column;justify-content:center;border-right:0}
 .sonoResumoGrid .sonoMetrica:not(:last-child){border-right:1px solid var(--line)}
 .sonoSemana{display:flex;align-items:flex-end;gap:10px;height:116px;padding:14px 18px 10px}
-.sonoDia{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px}
+.sonoDia{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;border-radius:7px}
+.sonoDia:not(:disabled):hover .sonoBarra,.sonoDia:focus-visible .sonoBarra{box-shadow:0 0 0 1px var(--ok)}
+.sonoDia:focus-visible{outline:2px solid var(--ok);outline-offset:3px}.sonoDia:disabled{cursor:default;opacity:.45}
 .sonoBarra{height:76px;width:100%;max-width:27px;border-radius:5px;background:var(--w06);position:relative;overflow:hidden}
 .sonoBarra i{position:absolute;left:0;right:0;bottom:0;background:var(--ok);border-radius:5px 5px 0 0;opacity:.85}
 .sonoDia b{font-size:9px;font-weight:500;color:var(--dim);text-transform:uppercase}.sonoDia.hj b{color:var(--ok)}
@@ -4442,9 +4444,9 @@ function abrirModalSono(titulo,conteudo){
   ov.innerHTML=`<div class="pvModal"><div class="cab2">${esc(titulo)}</div>${conteudo}<div class="pvModalBts"><button class="bt ghost" data-mcancela>Cancelar</button></div></div>`;
   const fechar=()=>ov.remove();ov.addEventListener("click",e=>{if(e.target===ov||e.target.closest("[data-mcancela]"))fechar()});
   ov.addEventListener("keydown",e=>{if(e.key==="Escape")fechar()});document.body.appendChild(ov);ov.querySelector("input,select")?.focus()}
-function abrirModalSonoNoite(){
-  const ult=sonoNoites()[0]||null,dia=ult?ult.dia:hojeIso(),qualidade=ult&&ult.qualidade||"";
-  abrirModalSono(ult?"Ajustar sono":"Registrar sono",`<div class="sonoForm sonoCompactForm"><input id="sonoData" type="hidden" value="${dia}"><input id="sonoOrigem" type="hidden" value="${ult&&ult.origem||"manual"}">
+function abrirModalSonoNoite(diaAlvo=""){
+  const recente=sonoNoites()[0]||null,dia=diaAlvo||recente?.dia||hojeIso(),ult=(E.saude.sono.noites||{})[dia]||null,qualidade=ult&&ult.qualidade||"";
+  abrirModalSono(`${ult?"Ajustar":"Registrar"} sono · ${fmtCurta(deIso(dia))}`,`<div class="sonoForm sonoCompactForm"><input id="sonoData" type="hidden" value="${dia}"><input id="sonoOrigem" type="hidden" value="${ult&&ult.origem||"manual"}">
     <label>Dormiu<input id="sonoDormiu" type="time" value="${ult&&ult.dormiu||""}"></label>
     <label>Acordou<input id="sonoAcordou" type="time" value="${ult&&ult.acordou||""}"></label>
     <div class="sonoHumor"><span>Humor ao acordar</span><div class="sonoHumorOpcoes">
@@ -4523,8 +4525,8 @@ function vSono(){
       <div class="sonoMetrica"><span>Humor ao acordar</span><b>${sonoQualTx(ult.qualidade)}</b><i>percepção pessoal</i></div></div></div>`:""}
 
   <div class="duas" style="margin-bottom:28px;align-items:stretch">
-    <div class="secao" style="margin-bottom:0"><div class="cab2">Relatório da semana<span class="nota">${comDur.length} de 7 noites · fecha domingo</span></div>
-      <div class="sonoSemana">${semana.map((x,i)=>`<div class="sonoDia ${x.dia===hojeIso()?"hj":""}"><div class="sonoBarra"><i style="height:${x.dur!=null?Math.min(100,x.dur/600*100):0}%"></i></div><b>${nomes[i]}</b></div>`).join("")}</div>
+    <div class="secao" style="margin-bottom:0"><div class="cab2">Relatório da semana<span class="nota">${comDur.length} de 7 noites · toque em um dia para editar</span></div>
+      <div class="sonoSemana">${semana.map((x,i)=>`<button type="button" class="sonoDia ${x.dia===hojeIso()?"hj":""}" data-sono-dia="${x.dia}" ${x.dia>hojeIso()?"disabled":""} title="${x.n?`Editar sono · ${x.n.dormiu||"—"}–${x.n.acordou||"—"}`:"Registrar sono"}" aria-label="${x.n?`Editar sono de ${nomes[i]}: dormiu ${x.n.dormiu||"não informado"}, acordou ${x.n.acordou||"não informado"}`:`Registrar sono de ${nomes[i]}`}"><div class="sonoBarra"><i style="height:${x.dur!=null?Math.min(100,x.dur/600*100):0}%"></i></div><b>${nomes[i]}</b></button>`).join("")}</div>
     </div>
     <div class="secao sonoResumoCard"><div class="cab2">Resumo da semana<span class="nota">seus quatro marcadores</span></div>
       <div class="sonoResumoGrid"><div class="sonoMetrica"><span>Média</span><b>${sonoDurTx(mediaDur)}</b><i>${comDur.length?"sono por noite":"sem registros"}</i></div>
@@ -4547,6 +4549,8 @@ document.addEventListener("click",ev=>{
     const anterior=so.noites[dia]||{};
     so.noites[dia]={...anterior,deitou:horaIni,dormiu:horaIni,acordou:horaFim,qualidade:anterior.qualidade||"",origem:"painel",inicio:so.rastreio.inicio,fim:ag.toISOString()};
     so.rastreio=null;salvar();pintar();toast(`<span class="tok">✓</span> Noite registrada · ${horaIni} → ${horaFim}`);return}
+  const sonoDiaEditar=ev.target.closest("[data-sono-dia]");
+  if(sonoDiaEditar){abrirModalSonoNoite(sonoDiaEditar.dataset.sonoDia);return}
   if(ev.target.closest("[data-sono-foco]")){
     abrirModalSonoNoite();return}
   if(ev.target.closest("[data-sono-config]")){
