@@ -2881,13 +2881,13 @@ function sonoRapidosHTML(classeExtra=""){
   const luzHoje=+(E.saude.luzDia||{})[h]||0,luzMeta=30,luzPct=Math.min(100,luzHoje/luzMeta*100);
   return`<div class="sonoRapidos ${classeExtra}">
     <div class="sonoRapido" data-sono-cafe-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Cafeína</div><div class="sonoRapidoValor">${cafeMg}<small>mg</small></div>
-      <button class="sonoMais" data-sono-cafe-mais="1" aria-label="Adicionar uma xícara de café">+ 1 xícara</button>
+      <button class="sonoMais" data-sono-cafe-mais="1" aria-label="${tr("Adicionar uma xícara de café","Add one cup of coffee")}">${tr("+ 1 xícara","+ 1 cup")}</button>
       <div class="sonoNivel"><span>${Math.round(cafePct)}%</span><i style="height:${cafePct}%"></i></div></div>
     <div class="sonoRapido" data-sono-agua-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Água</div><div class="sonoRapidoValor">${aguaHoje>=1000?String(+(aguaHoje/1000).toFixed(2)).replace(".",","):aguaHoje}<small>${aguaHoje>=1000?"L":"ml"}</small></div>
-      <button class="sonoMais" data-sono-agua-mais="1" aria-label="Adicionar ${+meta.aguaDoseMl||200} ml">+ ${+meta.aguaDoseMl||200} ml</button>
+      <button class="sonoMais" data-sono-agua-mais="1" aria-label="${tr("Adicionar","Add")} ${+meta.aguaDoseMl||200} ml">+ ${+meta.aguaDoseMl||200} ml</button>
       <div class="sonoNivel"><span>${Math.round(aguaPct)}%</span><i style="height:${aguaPct}%"></i></div></div>
-    ${classeExtra.includes("dashSonoRapidos")?`<div class="sonoRapido" data-luz-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Luz do dia</div><div class="sonoRapidoValor">${luzHoje}<small>min</small></div><button class="sonoMais" data-luz-mais="1" aria-label="Adicionar 5 minutos de luz do dia">+ 5 min</button><div class="sonoNivel"><span>${Math.round(luzPct)}%</span><i style="height:${luzPct}%"></i></div></div>
-    <div class="sonoRapido" data-sono-foco="1" role="button" tabindex="0" aria-label="Ajustar qualidade do sono"><div class="sonoRapidoTopo">Qualidade do sono</div><div class="sonoRapidoValor">${qualHoje==null?"—":qualHoje}<small>${qualHoje==null?"":"%"}</small></div><button class="sonoMais" data-sono-foco="1">${noiteAtual?tr("Ajustar","Adjust"):tr("Registrar","Record")}</button><div class="sonoNivel"><span>${qualHoje==null?"—":qualHoje+"%"}</span><i style="height:${qualHoje||0}%"></i></div></div>`:""}
+    ${classeExtra.includes("dashSonoRapidos")?`<div class="sonoRapido" data-luz-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Luz do dia</div><div class="sonoRapidoValor">${luzHoje}<small>min</small></div><button class="sonoMais" data-luz-mais="1" aria-label="${tr("Adicionar 5 minutos de luz do dia","Add 5 minutes of daylight")}">+ 5 min</button><div class="sonoNivel"><span>${Math.round(luzPct)}%</span><i style="height:${luzPct}%"></i></div></div>
+    <div class="sonoRapido" data-sono-foco="1" role="button" tabindex="0" aria-label="${tr("Ajustar qualidade do sono","Edit sleep quality")}"><div class="sonoRapidoTopo">Qualidade do sono</div><div class="sonoRapidoValor">${qualHoje==null?"—":qualHoje}<small>${qualHoje==null?"":"%"}</small></div><button class="sonoMais" data-sono-foco="1">${noiteAtual?tr("Ajustar","Adjust"):tr("Registrar","Record")}</button><div class="sonoNivel"><span>${qualHoje==null?"—":qualHoje+"%"}</span><i style="height:${qualHoje||0}%"></i></div></div>`:""}
   </div>`}
 function atualizarSonoRapidos(){
   document.querySelectorAll(".sonoRapidos").forEach(el=>{
@@ -2966,7 +2966,7 @@ function vHab(){
   const hj=hoje();
   const seg=new Date(hj.getTime()-((hj.getDay()+6)%7)*DIA_MS);
   const semana=[];for(let i=0;i<7;i++)semana.push(new Date(seg.getTime()+i*DIA_MS));
-  const nomes=["seg","ter","qua","qui","sex","sáb","dom"];
+  const nomes=IDIOMA==="en"?["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]:["seg","ter","qua","qui","sex","sáb","dom"];
   const hIso=hojeIso(),h=hIso;
   const amanha=iso(new Date(hoje().getTime()+DIA_MS));
   const falhas=falhas2dias();
@@ -4446,13 +4446,13 @@ function abrirModalSono(titulo,conteudo){
   ov.addEventListener("keydown",e=>{if(e.key==="Escape")fechar()});document.body.appendChild(ov);ov.querySelector("input,select")?.focus()}
 function abrirModalSonoNoite(diaAlvo=""){
   const recente=sonoNoites()[0]||null,dia=diaAlvo||recente?.dia||hojeIso(),ult=(E.saude.sono.noites||{})[dia]||null,qualidade=ult&&ult.qualidade||"";
-  abrirModalSono(`${ult?"Ajustar":"Registrar"} sono · ${fmtCurta(deIso(dia))}`,`<div class="sonoForm sonoCompactForm"><input id="sonoData" type="hidden" value="${dia}"><input id="sonoOrigem" type="hidden" value="${ult&&ult.origem||"manual"}">
-    <label>Dormiu<input id="sonoDormiu" type="time" value="${ult&&ult.dormiu||""}"></label>
-    <label>Acordou<input id="sonoAcordou" type="time" value="${ult&&ult.acordou||""}"></label>
-    <div class="sonoHumor"><span>Humor ao acordar</span><div class="sonoHumorOpcoes">
-      <label class="sonoHumorOpcao"><input type="radio" name="sonoQualidade" value="cansado" ${qualidade==="cansado"?"checked":""}><span><b>😴</b>Cansado</span></label>
-      <label class="sonoHumorOpcao"><input type="radio" name="sonoQualidade" value="normal" ${qualidade==="normal"?"checked":""}><span><b>😐</b>Normal</span></label>
-      <label class="sonoHumorOpcao"><input type="radio" name="sonoQualidade" value="bem" ${qualidade==="bem"?"checked":""}><span><b>😊</b>Bem</span></label>
+  abrirModalSono(`${ult?tr("Ajustar sono","Edit sleep"):tr("Registrar sono","Record sleep")} · ${fmtCurta(deIso(dia))}`,`<div class="sonoForm sonoCompactForm"><input id="sonoData" type="hidden" value="${dia}"><input id="sonoOrigem" type="hidden" value="${ult&&ult.origem||"manual"}">
+    <label>${tr("Dormiu","Fell asleep")}<input id="sonoDormiu" type="time" value="${ult&&ult.dormiu||""}"></label>
+    <label>${tr("Acordou","Woke up")}<input id="sonoAcordou" type="time" value="${ult&&ult.acordou||""}"></label>
+    <div class="sonoHumor"><span>${tr("Humor ao acordar","Mood on waking")}</span><div class="sonoHumorOpcoes">
+      <label class="sonoHumorOpcao"><input type="radio" name="sonoQualidade" value="cansado" ${qualidade==="cansado"?"checked":""}><span><b>😴</b>${tr("Cansado","Tired")}</span></label>
+      <label class="sonoHumorOpcao"><input type="radio" name="sonoQualidade" value="normal" ${qualidade==="normal"?"checked":""}><span><b>😐</b>${tr("Normal","Okay")}</span></label>
+      <label class="sonoHumorOpcao"><input type="radio" name="sonoQualidade" value="bem" ${qualidade==="bem"?"checked":""}><span><b>😊</b>${tr("Bem","Good")}</span></label>
     </div></div>
     <div class="sonoFormAcoes"><button class="bt ghost" data-mcancela>Cancelar</button><button class="bt" data-sono-salvar="1">Guardar noite</button></div></div>`);
   const ov=document.querySelector(".sonoModal");ov.classList.add("sonoCompact");ov.querySelector(".pvModalBts").remove()}
@@ -4461,11 +4461,12 @@ function abrirModalSonoConfig(){const m=E.saude.sono.meta;
     <label>Janela para acordar<input id="sonoMetaJanela" type="number" min="10" max="90" step="5" value="${+m.janela||30}"></label><label>Limite da cafeína<input id="sonoMetaCafe" type="time" value="${m.cafeina}"></label>
     <div class="sonoFormAcoes"><button class="bt" data-sono-meta-salvar="1">Guardar horários</button><span class="nota">A janela termina no horário escolhido para acordar.</span></div></div>`)}
 Object.assign(UI_EN,{"Adicionar café":"Add coffee","Ajustar água":"Adjust water","Total hoje · ml":"Today’s total · ml","Meta diária · ml":"Daily goal · ml","Luz do dia":"Daylight","Tempo registrado hoje":"Time logged today","Total hoje · minutos":"Today’s total · minutes","estimativa · ½ colher de sopa":"estimate · ½ tablespoon","Adicionar 5 minutos de luz do dia":"Add 5 minutes of daylight"});
+Object.assign(UI_EN,{"Adicionar café":"Add coffee","Ajustar água":"Adjust water","Total hoje · ml":"Today’s total · ml","Luz do dia":"Daylight","Total hoje · minutos":"Today’s total · minutes","estimativa · ½ colher de sopa":"estimate · ½ tablespoon","Adicionar 5 minutos de luz do dia":"Add 5 minutes of daylight","Adicionar uma xícara de café":"Add one cup of coffee","Ajustar qualidade do sono":"Edit sleep quality","Humor ao acordar":"Mood on waking","Ajustar sono":"Edit sleep","Registrar sono":"Record sleep"});
 function abrirModalSonoCafe(){const so=E.saude.sono,h=hojeIso(),lista=Array.isArray(so.cafeina[h])?so.cafeina[h]:[];
   abrirModalSono("Adicionar café",`<div class="sonoForm cafeCompactForm"><label>Horário<input id="sonoCafeHora" type="time" value="${agoraHHMM()}"></label><div class="cafeDose"><strong>40 mg</strong><span>estimativa · ½ colher de sopa</span></div>
-    <div class="cafeLimite">Limite: ${+so.meta.cafeinaMaxMg||200} mg · até ${so.meta.cafeina}</div>
+    <div class="cafeLimite">${tr("Limite","Limit")}: ${+so.meta.cafeinaMaxMg||200} mg · ${tr("até","until")} ${so.meta.cafeina}</div>
     <div class="sonoFormAcoes"><button class="bt ghost" data-mcancela>Cancelar</button><button class="bt" data-sono-cafe-salvar="1">Adicionar xícara</button></div></div>
-    ${lista.length?`<div class="sonoLista">${lista.map((c,i)=>`<div class="sonoLinha"><time>${c.hora}</time><b>${c.mg} mg</b><button aria-label="Excluir dose das ${c.hora}" data-sono-cafe-apagar="${h}|${i}">×</button></div>`).join("")}</div>`:""}`);
+    ${lista.length?`<div class="sonoLista">${lista.map((c,i)=>`<div class="sonoLinha"><time>${c.hora}</time><b>${c.mg} mg</b><button aria-label="${tr("Excluir dose das","Delete dose at")} ${c.hora}" data-sono-cafe-apagar="${h}|${i}">×</button></div>`).join("")}</div>`:""}`);
   const ov=document.querySelector(".sonoModal");ov.classList.add("cafeCompact");ov.querySelector(".pvModalBts").remove()}
 function abrirModalLuz(){
   abrirModalSono("Luz do dia",`<div class="sonoForm aguaCompactForm"><label class="sonoFormLargo">Total hoje · minutos<input id="luzMin" type="number" min="0" max="1440" value="${+(E.saude.luzDia||{})[hojeIso()]||0}"></label><div class="sonoFormAcoes"><button class="bt ghost" data-mcancela>Cancelar</button><button class="bt" data-luz-salvar="1">Salvar</button></div></div>`);
@@ -4481,7 +4482,7 @@ function vSono(){
   const rast=so.rastreio&&so.rastreio.inicio?so.rastreio:null,rastDt=rast?new Date(rast.inicio):null;
   const rastMin=rast&&Number.isFinite(rastDt.getTime())?Math.max(0,Math.floor((Date.now()-rastDt.getTime())/60000)):0;
   const seg=new Date(hoje().getTime()-((hoje().getDay()+6)%7)*DIA_MS);
-  const nomes=["seg","ter","qua","qui","sex","sáb","dom"];
+  const nomes=IDIOMA==="en"?["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]:["seg","ter","qua","qui","sex","sáb","dom"];
   const semana=[...Array(7)].map((_,i)=>{const dia=iso(new Date(seg.getTime()+i*DIA_MS));
     const n=(so.noites||{})[dia];return{dia,n,dur:sonoDurMin(n)}});
   const comDur=semana.filter(x=>x.dur!=null),mediaDur=comDur.length?Math.round(comDur.reduce((a,b)=>a+b.dur,0)/comDur.length):null;
@@ -4491,11 +4492,11 @@ function vSono(){
   const janelaIni=sonoHoraAdd(meta.acordar,-Math.max(10,+meta.janela||30));
   const ag=new Date(),agMin=ag.getHours()*60+ag.getMinutes();
   const ciclo=[["Acordar",meta.acordar,"janela "+janelaIni+"–"+meta.acordar],
-    ["Luz do dia",sonoHoraAdd(meta.acordar,30),"30 min depois"],["Cortar cafeína",meta.cafeina,"limite pessoal"],
-    ["Desacelerar",sonoHoraAdd(meta.dormir,-45),"luz baixa"],["Dormir",meta.dormir,"hora planejada"]];
+    ["Luz do dia",sonoHoraAdd(meta.acordar,30),tr("30 min depois","30 min later")],["Cortar cafeína",meta.cafeina,tr("limite pessoal","personal cutoff")],
+    ["Desacelerar",sonoHoraAdd(meta.dormir,-45),tr("luz baixa","dim light")],["Dormir",meta.dormir,tr("hora planejada","planned time")]];
   let prox=ciclo.findIndex(x=>hm2min(x[1])>agMin);if(prox<0)prox=ciclo.length;
   const jornada=ult?
-    [["Dormiu",ult.dormiu||"—","início da última noite",true],["Acordou",ult.acordou||"—","fim da última noite",true],
+    [["Dormiu",ult.dormiu||"—",tr("início da última noite","start of last night"),true],["Acordou",ult.acordou||"—",tr("fim da última noite","end of last night"),true],
       ...ciclo.slice(1).map(([t,h,d])=>[t,h,d,hm2min(h)<=agMin])]:
     ciclo.map(([t,h,d],i)=>[t,h,d,i<prox]);
   const jornadaAt=jornada.findIndex(x=>!x[3]);
@@ -4520,16 +4521,16 @@ function vSono(){
 
   ${ult?`<div class="secao"><div class="cab2">Última noite<span class="nota">${esc(sonoOrigemTx(ult.origem))}${dur!=null?" · "+sonoDurTx(dur):""}</span></div>
     <div class="sonoGrid" style="border-top:0"><div class="sonoMetrica"><span>Na cama</span><b>${ult.deitou||"—"}</b><i>início do registro</i></div>
-      <div class="sonoMetrica"><span>Adormeceu</span><b>${ult.dormiu||"—"}</b><i>${lat!=null?lat+" min para dormir":"sem latência"}</i></div>
-      <div class="sonoMetrica"><span>Acordou</span><b>${ult.acordou||"—"}</b><i>${ult.acordou&&hm2min(ult.acordou)>=hm2min(janelaIni)&&hm2min(ult.acordou)<=hm2min(meta.acordar)?"dentro da janela":"compare com a janela"}</i></div>
+      <div class="sonoMetrica"><span>Adormeceu</span><b>${ult.dormiu||"—"}</b><i>${lat!=null?`${lat} ${tr("min para dormir","min to fall asleep")}`:tr("sem latência","no latency")}</i></div>
+      <div class="sonoMetrica"><span>Acordou</span><b>${ult.acordou||"—"}</b><i>${ult.acordou&&hm2min(ult.acordou)>=hm2min(janelaIni)&&hm2min(ult.acordou)<=hm2min(meta.acordar)?tr("dentro da janela","within the window"):tr("compare com a janela","compare with the window")}</i></div>
       <div class="sonoMetrica"><span>Humor ao acordar</span><b>${sonoQualTx(ult.qualidade)}</b><i>percepção pessoal</i></div></div></div>`:""}
 
   <div class="duas" style="margin-bottom:28px;align-items:stretch">
-    <div class="secao" style="margin-bottom:0"><div class="cab2">Relatório da semana<span class="nota">${comDur.length} de 7 noites · toque em um dia para editar</span></div>
-      <div class="sonoSemana">${semana.map((x,i)=>`<button type="button" class="sonoDia ${x.dia===hojeIso()?"hj":""}" data-sono-dia="${x.dia}" ${x.dia>hojeIso()?"disabled":""} title="${x.n?`Editar sono · ${x.n.dormiu||"—"}–${x.n.acordou||"—"}`:"Registrar sono"}" aria-label="${x.n?`Editar sono de ${nomes[i]}: dormiu ${x.n.dormiu||"não informado"}, acordou ${x.n.acordou||"não informado"}`:`Registrar sono de ${nomes[i]}`}"><div class="sonoBarra"><i style="height:${x.dur!=null?Math.min(100,x.dur/600*100):0}%"></i></div><b>${nomes[i]}</b></button>`).join("")}</div>
+    <div class="secao" style="margin-bottom:0"><div class="cab2">${tr("Relatório da semana","Weekly report")}<span class="nota">${IDIOMA==="en"?`${comDur.length} of 7 nights · tap a day to edit`:`${comDur.length} de 7 noites · toque em um dia para editar`}</span></div>
+      <div class="sonoSemana">${semana.map((x,i)=>`<button type="button" class="sonoDia ${x.dia===hojeIso()?"hj":""}" data-sono-dia="${x.dia}" ${x.dia>hojeIso()?"disabled":""} title="${x.n?`${tr("Editar sono","Edit sleep")} · ${x.n.dormiu||"—"}–${x.n.acordou||"—"}`:tr("Registrar sono","Record sleep")}" aria-label="${x.n?(IDIOMA==="en"?`Edit ${nomes[i]} sleep: fell asleep ${x.n.dormiu||"not provided"}, woke up ${x.n.acordou||"not provided"}`:`Editar sono de ${nomes[i]}: dormiu ${x.n.dormiu||"não informado"}, acordou ${x.n.acordou||"não informado"}`):(IDIOMA==="en"?`Record ${nomes[i]} sleep`:`Registrar sono de ${nomes[i]}`)}"><div class="sonoBarra"><i style="height:${x.dur!=null?Math.min(100,x.dur/600*100):0}%"></i></div><b>${nomes[i]}</b></button>`).join("")}</div>
     </div>
     <div class="secao sonoResumoCard"><div class="cab2">Resumo da semana<span class="nota">seus quatro marcadores</span></div>
-      <div class="sonoResumoGrid"><div class="sonoMetrica"><span>Média</span><b>${sonoDurTx(mediaDur)}</b><i>${comDur.length?"sono por noite":"sem registros"}</i></div>
+      <div class="sonoResumoGrid"><div class="sonoMetrica"><span>Média</span><b>${sonoDurTx(mediaDur)}</b><i>${comDur.length?tr("sono por noite","sleep per night"):tr("sem registros","no records")}</i></div>
         <div class="sonoMetrica"><span>Regularidade</span><b>${comDur.length>1?"±"+reg+" min":"—"}</b><i>${regTx}</i></div>
         <div class="sonoMetrica"><span>Média ao dormir</span><b>${sonoMediaHora(comDur.map(x=>x.n.dormiu),true)||"—"}</b><i>esta semana</i></div>
         <div class="sonoMetrica"><span>Média ao acordar</span><b>${sonoMediaHora(comDur.map(x=>x.n.acordou))||"—"}</b><i>esta semana</i></div></div>
@@ -4557,25 +4558,25 @@ document.addEventListener("click",ev=>{
     abrirModalSonoConfig();return}
   if(ev.target.closest("[data-sono-cafe-mais]")){
     const h=hojeIso(),so=E.saude.sono;so.cafeina[h]=Array.isArray(so.cafeina[h])?so.cafeina[h]:[];
-    so.cafeina[h].push({hora:agoraHHMM(),mg:40});so.cafeina[h].sort((a,b)=>a.hora.localeCompare(b.hora));salvar();atualizarSonoRapidos();toast('<span class="tok">✓</span> Café · +40 mg');return}
+    so.cafeina[h].push({hora:agoraHHMM(),mg:40});so.cafeina[h].sort((a,b)=>a.hora.localeCompare(b.hora));salvar();atualizarSonoRapidos();toast(`<span class="tok">✓</span> ${tr("Café","Coffee")} · +40 mg`);return}
   if(ev.target.closest("[data-luz-mais]")){
     const h=hojeIso();E.saude.luzDia=E.saude.luzDia||{};E.saude.luzDia[h]=Math.min(1440,(+E.saude.luzDia[h]||0)+5);salvar();atualizarSonoRapidos();return}
   if(ev.target.closest("[data-luz-editar]")){abrirModalLuz();return}
   if(ev.target.closest("[data-luz-salvar]")){
     const tx=$("#luzMin")?.value??"",min=Number(tx);
-    if(!tx.trim()||!Number.isFinite(min)||min<0||min>1440){toast('Informe os minutos de hoje.');return}
+    if(!tx.trim()||!Number.isFinite(min)||min<0||min>1440){toast(tr("Informe os minutos de hoje.","Enter today’s minutes."));return}
     E.saude.luzDia=E.saude.luzDia||{};E.saude.luzDia[hojeIso()]=Math.round(min);document.querySelector(".pvModalOv")?.remove();salvar();atualizarSonoRapidos();return}
   if(ev.target.closest("[data-sono-cafe-editar]")){abrirModalSonoCafe();return}
   if(ev.target.closest("[data-sono-agua-mais]")){
-    const h=hojeIso();E.saude.sono.agua[h]=(+E.saude.sono.agua[h]||0)+250;salvar();atualizarSonoRapidos();toast('<span class="tok">✓</span> Água · +250 ml');return}
+    const h=hojeIso();E.saude.sono.agua[h]=(+E.saude.sono.agua[h]||0)+250;salvar();atualizarSonoRapidos();toast(`<span class="tok">✓</span> ${tr("Água","Water")} · +250 ml`);return}
   if(ev.target.closest("[data-sono-agua-editar]")){abrirModalSonoAgua();return}
   if(ev.target.closest("[data-sono-salvar]")){
     const dia=$("#sonoData")?.value,dormiu=normHora($("#sonoDormiu")?.value||""),acordou=normHora($("#sonoAcordou")?.value||"");
-    if(!dia||!dormiu||!acordou){toast('<span class="terr">Faltam dados.</span> Informe quando dormiu e quando acordou.');return}
-    if(dia>hojeIso()){toast('<span class="terr">A data ainda não chegou.</span> Use o dia em que você acordou.');return}
+    if(!dia||!dormiu||!acordou){toast(`<span class="terr">${tr("Faltam dados.","Missing information.")}</span> ${tr("Informe quando dormiu e quando acordou.","Enter when you fell asleep and woke up.")}`);return}
+    if(dia>hojeIso()){toast(`<span class="terr">${tr("A data ainda não chegou.","This date hasn't arrived yet.")}</span> ${tr("Use o dia em que você acordou.","Use the day you woke up.")}`);return}
     const anterior=E.saude.sono.noites[dia]||{},qualidade=document.querySelector('[name="sonoQualidade"]:checked')?.value||"";
     const n={...anterior,deitou:anterior.deitou||dormiu,dormiu,acordou,qualidade,origem:$("#sonoOrigem")?.value||anterior.origem||"manual"};
-    E.saude.sono.noites[dia]=n;document.querySelector(".pvModalOv")?.remove();salvar();pintar();toast(`<span class="tok">✓</span> Noite de ${fmtCurta(deIso(dia))} guardada`);return}
+    E.saude.sono.noites[dia]=n;document.querySelector(".pvModalOv")?.remove();salvar();pintar();toast(`<span class="tok">✓</span> ${IDIOMA==="en"?`Sleep for ${fmtCurta(deIso(dia))} saved`:`Noite de ${fmtCurta(deIso(dia))} guardada`}`);return}
   const sad=ev.target.closest("[data-sono-apagar]");
   if(sad){const dia=sad.dataset.sonoApagar;if(confirm(`Apagar o registro de sono de ${fmtCurta(deIso(dia))}?`)){
       delete E.saude.sono.noites[dia];document.querySelector(".pvModalOv")?.remove();salvar();pintar();toast('<span class="terr">✕</span> Registro de sono apagado')}return}
@@ -4586,18 +4587,18 @@ document.addEventListener("click",ev=>{
     E.saude.sono.meta={...E.saude.sono.meta,dormir,acordar,cafeina,janela};document.querySelector(".pvModalOv")?.remove();salvar();pintar();toast('<span class="tok">✓</span> Ciclo circadiano atualizado');return}
   if(ev.target.closest("[data-sono-cafe-salvar]")){
     const hora=normHora($("#sonoCafeHora")?.value||""),mg=40;
-    if(!hora||mg<1){toast('<span class="terr">Informe um horário válido.</span>');return}
+    if(!hora||mg<1){toast(`<span class="terr">${tr("Informe um horário válido.","Enter a valid time.")}</span>`);return}
     const dia=hojeIso(),lista=E.saude.sono.cafeina[dia]=Array.isArray(E.saude.sono.cafeina[dia])?E.saude.sono.cafeina[dia]:[];
     lista.push({hora,mg});lista.sort((a,b)=>a.hora.localeCompare(b.hora));document.querySelector(".pvModalOv")?.remove();salvar();atualizarSonoRapidos();
-    toast(`<span class="tok">✓</span> Cafeína · ${mg} mg às ${hora}`);return}
+    toast(`<span class="tok">✓</span> ${tr("Cafeína","Caffeine")} · ${mg} mg ${tr("às","at")} ${hora}`);return}
   const scd=ev.target.closest("[data-sono-cafe-apagar]");
   if(scd){const[dia,ix]=scd.dataset.sonoCafeApagar.split("|"),lista=E.saude.sono.cafeina[dia]||[];lista.splice(+ix,1);
-    if(!lista.length)delete E.saude.sono.cafeina[dia];document.querySelector(".pvModalOv")?.remove();salvar();atualizarSonoRapidos();toast('<span class="terr">✕</span> Dose apagada');return}
+    if(!lista.length)delete E.saude.sono.cafeina[dia];document.querySelector(".pvModalOv")?.remove();salvar();atualizarSonoRapidos();toast(`<span class="terr">✕</span> ${tr("Dose apagada","Dose deleted")}`);return}
   if(ev.target.closest("[data-sono-agua-salvar]")){
     const totalTx=$("#sonoAguaMl")?.value??"",ml=Number(totalTx);
-    if(!totalTx.trim()||!Number.isFinite(ml)||ml<0||ml>10000){toast('<span class="terr">Revise o total de água.</span>');return}
+    if(!totalTx.trim()||!Number.isFinite(ml)||ml<0||ml>10000){toast(`<span class="terr">${tr("Revise o total de água.","Check the water total.")}</span>`);return}
     E.saude.sono.agua[hojeIso()]=Math.round(ml);E.saude.sono.meta.agua=2000;
-    document.querySelector(".pvModalOv")?.remove();salvar();atualizarSonoRapidos();toast(`<span class="tok">✓</span> Água · ${Math.round(ml)} ml hoje`);return}
+    document.querySelector(".pvModalOv")?.remove();salvar();atualizarSonoRapidos();toast(`<span class="tok">✓</span> ${tr("Água","Water")} · ${Math.round(ml)} ml ${tr("hoje","today")}`);return}
 
 });
 function tickSono(){
