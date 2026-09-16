@@ -982,6 +982,18 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .cafeCompact .cafeDose{justify-content:flex-end;min-height:60px;gap:6px;padding-bottom:3px}
 .cafeCompact .cafeDose strong{font-size:16px;line-height:20px;font-weight:550}
 .cafeCompact .cafeDose span{font-size:9px;line-height:12px}
+nav a svg{width:20px;height:20px;flex:0 0 20px;transform-origin:center;transition:transform .18s ease}
+nav a{transition:background-color .18s ease,color .18s ease}
+nav a:hover svg{transform:translateY(-1px) scale(1.06)}
+nav a:active svg{transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){nav a,nav a svg{transition:none}nav a:hover svg,nav a:active svg{transform:none}}
+.notasBusca{width:min(100%,420px);margin:20px 0;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+.notasGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.notaRapida{padding:18px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);display:flex;flex-direction:column;gap:18px;min-width:0}
+.notaRapida[hidden]{display:none}.notaTexto{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:0;flex:1}.notaRodape{display:flex;gap:10px;align-items:center;justify-content:space-between}.notaRodape span{font-size:11px;color:var(--dim)}
+.notaDialog{padding:0;color:var(--tx);max-height:90dvh;overflow:auto;width:min(440px,calc(100vw - 32px))}.notaDialog::backdrop{background:#0008;backdrop-filter:blur(2px)}
+.notaCampos{padding:16px;display:grid;gap:14px}.notaCampos label{display:grid;gap:7px;font-size:12px}.notaCampos textarea,.notaCampos input{width:100%;box-sizing:border-box;resize:vertical;padding:10px;font:inherit;color:var(--tx);background:var(--buscaBg);border:1px solid var(--line);border-radius:8px}.notaCampos .nota{line-height:1.5;margin:0}.notaErro{color:var(--err);margin:0}.notaDialog .pvModalBts{padding:0 16px 16px;flex-wrap:wrap}
+
 </style><link rel="stylesheet" href="/static/account.css"><link rel="stylesheet" href="/static/onboarding.css"><link rel="stylesheet" href="/static/editar.css"></head><body class="auth-locked auth-checking">
 <section id="onb" hidden aria-label="Questionário de reinicialização"></section>
 <section id="auth-screen" aria-label="Acesso ao painel">
@@ -1591,7 +1603,7 @@ function localizarDOM(root=document.body){
   document.title=tr("Painel da Vida","Life Dashboard");
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   let n;while(n=w.nextNode()){
-    if(n.parentElement&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentElement.tagName))continue;
+    if(n.parentElement&&(n.parentElement.closest('[translate="no"]')||/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentElement.tagName)))continue;
     if(!TEXTO_PT.has(n))TEXTO_PT.set(n,n.nodeValue);
     const base=TEXTO_PT.get(n),trim=base.trim();
     if(!trim)continue;
@@ -1798,6 +1810,7 @@ const ls={
   set(k,v){try{sessionStorage["pv-web:"+k]=v}catch(e){}},
   del(k){try{delete sessionStorage["pv-web:"+k]}catch(e){}}};
 function normalizar(e){e=e&&typeof e==="object"?e:{};
+  e.notasRapidas=e.notasRapidas&&typeof e.notasRapidas==="object"&&!Array.isArray(e.notasRapidas)?e.notasRapidas:{};
   e.dias=e.dias||{};e.marcos=e.marcos||{};e.tarefas=e.tarefas||{};
   e.semana1=Array.isArray(e.semana1)?e.semana1:[];
   e.estudo=e.estudo||{};e.estudo.pg=e.estudo.pg||{};
@@ -4660,7 +4673,43 @@ function checarFesta(){
   if(confeteDoCard&&novas[0].k.startsWith("perfeito:")){confeteDoCard=false;toast(novas[0].t);return}
   festa(novas[0].t)}
 
-const V={dash:vDash,hab:vHab,devo:vDevocional,nofap:vNofap,treino:vTreino,saude:vSaude,sono:vSono,rotina:vRotina,marcos:vMarcos,estudo:vEstudo,financas:vFinancas,config:vConfiguracoes,privacidade:vPrivacidade};
+Object.assign(UI_EN,{"Notas":"Notes"});
+ICO.notas='<svg class="ico" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v13l-5 5H5Z M14 21v-5h5 M8 8h8 M8 12h6"/></svg>';
+NAV.splice(NAV.findIndex(n=>n[0]==="rotina")+1,0,["notas","Notas","Notes"]);
+/* Quick thoughts, with optional one-time reminders. */
+function notasLista(){return Object.values(E.notasRapidas||{}).filter(n=>n&&!n.excluida).sort((a,b)=>b.atualizada-a.atualizada)}
+function notaData(t){return new Date(t).toLocaleString(IDIOMA==='en'?'en-US':'pt-BR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}
+function vNotas(){return `<div class="cabecalho"><h1>${tr('Notas','Notes')}</h1><button class="bt" data-nota-nova>${tr('+ Nova nota','+ New note')}</button></div><p class="sub">${tr('Ideias, pensamentos e coisas para lembrar.','Ideas, thoughts and things to remember.')}</p><input class="notasBusca" type="search" data-nota-busca placeholder="${tr('Buscar nas notas','Search notes')}" aria-label="${tr('Buscar nas notas','Search notes')}"><div class="notasGrid">${notasLista().map(n=>`<article class="notaRapida" data-nota-card="${esc(n.id)}"><p class="notaTexto" translate="no">${esc(n.texto)}</p><div class="notaRodape"><span>${n.lembrete?`${n.avisada===n.lembrete?tr('Avisado','Notified'):tr('Lembrete','Reminder')} · ${notaData(n.lembrete)}`:notaData(n.atualizada)}</span><button class="bt ghost" data-nota-editar="${esc(n.id)}">${tr('Editar','Edit')}</button></div></article>`).join('')}</div><p class="nota" data-nota-vazio ${notasLista().length?'hidden':''}>${tr('Guarde seu primeiro pensamento em uma nova nota.','Save your first thought in a new note.')}</p>`}
+function editarNota(id){
+ const n=E.notasRapidas?.[id],d=document.createElement('dialog');d.className='pvModal notaDialog';
+ const local=n?.lembrete?new Date(n.lembrete-new Date(n.lembrete).getTimezoneOffset()*60000).toISOString().slice(0,16):'';
+ d.innerHTML=`<form><div class="cab2">${n?tr('Editar nota','Edit note'):tr('Nova nota','New note')}</div><div class="notaCampos"><label>${tr('Pensamento','Thought')}<textarea name="texto" required maxlength="10000" rows="5" placeholder="${tr('O que você quer guardar?','What would you like to remember?')}">${esc(n?.texto||'')}</textarea></label><label>${tr('Me lembrar em · opcional','Remind me on · optional')}<input name="lembrete" type="datetime-local" value="${local}"></label><p class="nota">${tr('Avisos com o painel aberto e o aparelho acordado. Se passar do horário, avisamos ao reabrir.','Alerts work while the dashboard is open and your device is awake. Overdue reminders appear when you return.')}</p><p class="notaErro" role="alert"></p></div><div class="pvModalBts">${n?`<button type="button" class="bt ghost" data-nota-excluir>${tr('Excluir','Delete')}</button>`:''}<button type="button" class="bt ghost" data-nota-cancelar>${tr('Cancelar','Cancel')}</button><button class="bt" type="submit">${tr('Salvar','Save')}</button></div></form>`;
+ document.body.append(d);d.addEventListener('close',()=>d.remove());d.querySelector('[data-nota-cancelar]').onclick=()=>d.close();
+ d.querySelector('[data-nota-excluir]')?.addEventListener('click',()=>{if(!confirm(tr('Excluir esta nota e seu lembrete?','Delete this note and its reminder?')))return;E.notasRapidas[id]={...n,excluida:true,atualizada:Date.now()};salvar();d.close();pintar()});
+ d.querySelector('form').onsubmit=ev=>{ev.preventDefault();const f=new FormData(ev.target),texto=String(f.get('texto')).trim(),raw=String(f.get('lembrete')||''),lembrete=raw?new Date(raw).getTime():null;
+ if(!texto||raw&&(!Number.isFinite(lembrete)||lembrete<=Date.now()&&lembrete!==n?.lembrete)){d.querySelector('.notaErro').textContent=tr('Escreva uma nota e escolha um horário futuro para o lembrete.','Write a note and choose a future reminder time.');return}
+ const key=id||crypto.randomUUID();E.notasRapidas=E.notasRapidas||{};E.notasRapidas[key]={...n,id:key,texto,lembrete,avisada:lembrete===n?.lembrete?n.avisada:null,atualizada:Date.now()};salvar();prepararSom();d.close();pintar();
+ if(lembrete&&'Notification'in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});
+ };d.showModal();d.querySelector('textarea').focus();
+}
+function abrirNotaAvisada(id){vista='notas';ls.set('pvVista',vista);pintar();editarNota(id)}
+function verificarNotas(){
+ if(typeof E==='undefined'||!E||document.body.classList.contains('auth-locked'))return;
+ for(const n of notasLista()){
+ if(!n.lembrete||n.lembrete>Date.now()||n.avisada===n.lembrete)continue;
+ n.avisada=n.lembrete;salvar();somAviso();
+ let box=document.getElementById('pvReminderAlerts');if(!box){box=document.createElement('div');box.id='pvReminderAlerts';box.setAttribute('aria-live','polite');document.body.append(box)}
+ const card=document.createElement('div');card.className='pvAlert';card.innerHTML=`<div class="pvAvisoCab"><b>${tr('Lembrete de nota','Note reminder')}</b><button class="pvAvisoFechar" aria-label="${tr('Fechar','Close')}" data-fechar>×</button></div><p translate="no">${esc(n.texto.slice(0,180))}</p><div class="pvAvisoAcoes"><button class="bt ghost" data-abrir>${tr('Abrir nota','Open note')}</button><button class="bt ghost" data-adiar>${tr('Adiar 10 min','Snooze 10 min')}</button></div>`;box.append(card);
+ card.querySelector('[data-fechar]').onclick=()=>card.remove();card.querySelector('[data-abrir]').onclick=()=>{abrirNotaAvisada(n.id);card.remove()};card.querySelector('[data-adiar]').onclick=()=>{const current=E.notasRapidas[n.id];if(current&&!current.excluida){current.lembrete=Date.now()+600000;current.avisada=null;current.atualizada=Date.now();salvar();if(vista==='notas')pintar()}card.remove()};
+ if('Notification'in window&&Notification.permission==='granted')try{const aviso=new Notification(tr('Lembrete de nota','Note reminder'),{body:n.texto.slice(0,180),tag:'pv-nota-'+n.id});aviso.onclick=()=>{window.focus();abrirNotaAvisada(n.id);aviso.close()}}catch{}
+ }
+}
+document.addEventListener('click',ev=>{if(ev.target.closest('[data-nota-nova]'))editarNota();const edit=ev.target.closest('[data-nota-editar]');if(edit)editarNota(edit.dataset.notaEditar)});
+document.addEventListener('input',ev=>{if(!ev.target.matches('[data-nota-busca]'))return;const q=ev.target.value.toLocaleLowerCase();let count=0;document.querySelectorAll('[data-nota-card]').forEach(c=>{c.hidden=!c.querySelector('.notaTexto').textContent.toLocaleLowerCase().includes(q);if(!c.hidden)count++});const empty=document.querySelector('[data-nota-vazio]');empty.hidden=!!count;empty.textContent=tr('Nenhuma nota encontrada.','No notes found.')});
+setInterval(verificarNotas,10000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)verificarNotas()});
+
+const V={notas:vNotas,dash:vDash,hab:vHab,devo:vDevocional,nofap:vNofap,treino:vTreino,saude:vSaude,sono:vSono,rotina:vRotina,marcos:vMarcos,estudo:vEstudo,financas:vFinancas,config:vConfiguracoes,privacidade:vPrivacidade};
 let vista=ls.get("pvVista")||"dash";
 let habEditAberto=false,promEditAberto=false,metaEditAberto=false;
 if(!(vista in V)){vista="dash";ls.del("pvVista")}
