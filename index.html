@@ -1813,7 +1813,7 @@ function normalizar(e){e=e&&typeof e==="object"?e:{};
   e.financas.cambio=e.financas.cambio||{IDR:3416.76,USD:5.16};
   const sa=e.saude&&typeof e.saude==="object"?e.saude:{};
   const soN=sa.sono&&typeof sa.sono==="object"?sa.sono:{};
-  e.saude={refeicoes:sa.refeicoes||{},exames:Array.isArray(sa.exames)?sa.exames:[],sono:{
+  e.saude={luzDia:sa.luzDia&&typeof sa.luzDia==="object"?sa.luzDia:{},refeicoes:sa.refeicoes||{},exames:Array.isArray(sa.exames)?sa.exames:[],sono:{
     meta:{dormir:"22:00",acordar:"08:00",janela:30,cafeina:"16:00",cafeinaMaxMg:200,cafeinaDoseMg:80,cafeinaDoseMl:200,agua:2000,aguaDoseMl:200,...(soN.meta||{})},
     noites:soN.noites&&typeof soN.noites==="object"?soN.noites:{},
     cafeina:soN.cafeina&&typeof soN.cafeina==="object"?soN.cafeina:{},
