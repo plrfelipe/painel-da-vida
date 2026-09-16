@@ -4675,7 +4675,7 @@ function checarFesta(){
 
 Object.assign(UI_EN,{"Notas":"Notes"});
 ICO.notas='<svg class="ico" viewBox="0 0 24 24" style="fill:none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v13l-5 5H5Z M14 21v-5h5 M8 8h8 M8 12h6"/></svg>';
-NAV.splice(NAV.findIndex(n=>n[0]==="rotina")+1,0,["notas","Notas","Notes"]);
+NAV.push(["notas","Notas","Notes"]);
 /* Quick thoughts, with optional one-time reminders. */
 function notasLista(){return Object.values(E.notasRapidas||{}).filter(n=>n&&!n.excluida).sort((a,b)=>b.atualizada-a.atualizada)}
 function notaData(t){return new Date(t).toLocaleString(IDIOMA==='en'?'en-US':'pt-BR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}
