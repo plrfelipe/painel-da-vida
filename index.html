@@ -748,13 +748,14 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .sonoAmanhaHora{font-size:30px;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--tx)}
 .sonoCabTitulo{display:flex;flex-direction:column;gap:2px;line-height:1.25}.sonoCabTitulo small{font-size:var(--fs-mini);font-weight:400;color:var(--dim)}
 .sonoRapidos{display:grid;grid-template-columns:repeat(2,162px);gap:12px;margin:24px 0 32px;justify-content:start}
-.sonoRapidos.dashSonoRapidos{grid-template-columns:repeat(3,162px);margin:0}
+.sonoRapidos.dashSonoRapidos{grid-template-columns:repeat(4,138px);margin:0}
+.dashSonoRapidos .sonoRapido{width:138px}
 .sonoRapido{border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);width:162px;aspect-ratio:1;padding:14px;
   position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:var(--tx)}
 .sonoRapido:hover{border-color:var(--w25)}.sonoRapidoTopo{font-size:11px;color:var(--dim);font-weight:550;display:flex;align-items:center;gap:6px}
 .sonoRapidoValor{font-size:25px;font-weight:590;letter-spacing:-.035em;margin-top:12px;font-variant-numeric:tabular-nums;line-height:1}
 .sonoRapidoValor small{font-size:11px;color:var(--dim);font-weight:500;letter-spacing:0;margin-left:2px}
-.sonoRapidoSub{font-size:8px;color:var(--dim);line-height:1.35;margin-top:7px;max-width:72%}.sonoMais{position:absolute;left:13px;bottom:11px;height:27px;padding:0 9px;
+.sonoRapidoSub{font-size:8px;color:var(--dim);line-height:1.35;margin-top:7px;max-width:72%}.sonoQualDetalhe{max-width:100%;line-height:1.55}.sonoMais{position:absolute;left:13px;bottom:11px;height:27px;padding:0 9px;
   border:1px solid rgba(63,185,80,.4);border-radius:99px;background:rgba(63,185,80,.1);color:var(--ok);font:600 9px/1 "Plus Jakarta Sans",helvetica,sans-serif;cursor:pointer;white-space:nowrap}
 .sonoNivel{position:absolute;right:13px;bottom:0;width:34px;height:101px;background:var(--w06);border-radius:7px 7px 0 0;overflow:hidden}
 .sonoNivel i{position:absolute;left:0;right:0;bottom:0;background:var(--ok);opacity:.8;min-height:3px}
@@ -766,8 +767,9 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 @media(max-width:820px){.sonoGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sonoMetrica:nth-child(2){border-right:none}.sonoMetrica:nth-child(-n+2){border-bottom:1px solid var(--line)}.sonoForm{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.sonoRapidos{grid-template-columns:repeat(2,162px);gap:10px}.sonoRapido{width:162px}}
 @media(max-width:640px){.sonoResumoGrid{grid-template-columns:repeat(2,minmax(0,1fr));height:auto}.sonoResumoGrid .sonoMetrica:nth-child(2){border-right:0}.sonoResumoGrid .sonoMetrica:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-@media(max-width:560px){.sonoRapidos.dashSonoRapidos{grid-template-columns:repeat(2,162px)}}
-@media(max-width:390px){.sonoRapidos{grid-template-columns:repeat(2,minmax(0,1fr))}.sonoRapido{width:100%}}
+@media(max-width:1000px){.duas.duasDash{grid-template-columns:1fr}.sonoRapidos.dashSonoRapidos{grid-template-columns:repeat(4,138px)}}
+@media(max-width:620px){.sonoRapidos.dashSonoRapidos{grid-template-columns:repeat(2,138px)}}
+@media(max-width:390px){.sonoRapidos{grid-template-columns:repeat(2,minmax(0,1fr))}.sonoRapido,.dashSonoRapidos .sonoRapido{width:100%}}
 @media(max-width:540px){.sonoGrid{grid-template-columns:1fr}.sonoMetrica{border-right:none;border-bottom:1px solid var(--line)}.sonoMetrica:last-child{border-bottom:none}.sonoForm{grid-template-columns:1fr}.sonoForm .sonoFormLargo{grid-column:auto}.sonoSemana{gap:5px}.sonoAmanha{align-items:flex-start;flex-direction:column;gap:14px}.sonoAmanhaHora{font-size:26px}.sonoRapidoValor{font-size:27px}.sonoRapidoSub{max-width:64%;font-size:9px}}
 .pvModalOv{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:120;display:flex;
   align-items:center;justify-content:center;backdrop-filter:blur(2px)}
@@ -2859,7 +2861,8 @@ function sonoRapidosHTML(classeExtra=""){
   const aguaHoje=+so.agua[h]||0,aguaMeta=+meta.agua||2000,aguaPct=Math.min(100,aguaHoje/aguaMeta*100);
   const seg=new Date(hoje().getTime()-((hoje().getDay()+6)%7)*DIA_MS);
   const qualSemana=[...Array(7)].map((_,i)=>{const dia=iso(new Date(seg.getTime()+i*DIA_MS));return{dia,nota:sonoQualidadeAuto((so.noites||{})[dia],meta)}});
-  const qualHoje=sonoQualidadeAuto((so.noites||{})[h],meta);
+  const noiteAtual=(so.noites||{})[h]||sonoNoites()[0]||null;
+  const qualHoje=sonoQualidadeAuto(noiteAtual,meta);
   const luzHoje=+(E.saude.luzDia||{})[h]||0;
   return`<div class="sonoRapidos ${classeExtra}">
     <div class="sonoRapido" data-sono-cafe-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Cafeína</div><div class="sonoRapidoValor">${cafeMg}<small>mg</small></div>
@@ -2868,7 +2871,8 @@ function sonoRapidosHTML(classeExtra=""){
     <div class="sonoRapido" data-sono-agua-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Água</div><div class="sonoRapidoValor">${aguaHoje>=1000?String(+(aguaHoje/1000).toFixed(2)).replace(".",","):aguaHoje}<small>${aguaHoje>=1000?"L":"ml"}</small></div>
       <div class="sonoRapidoSub">${Math.round(aguaPct)}% da meta de ${aguaMeta/1000} L</div><button class="sonoMais" data-sono-agua-mais="1" aria-label="Adicionar ${+meta.aguaDoseMl||200} ml">+ ${+meta.aguaDoseMl||200} ml</button>
       <div class="sonoNivel"><span>${Math.round(aguaPct)}%</span><i style="height:${aguaPct}%"></i></div></div>
-    ${classeExtra.includes("dashSonoRapidos")?`<div class="sonoRapido" data-luz-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Luz do dia</div><div class="sonoRapidoValor">${luzHoje}<small>min</small></div><div class="sonoRapidoSub">Tempo registrado hoje</div><button class="sonoMais" data-luz-mais="1" aria-label="Adicionar 5 minutos de luz do dia">+ 5 min</button></div>`:""}
+    ${classeExtra.includes("dashSonoRapidos")?`<div class="sonoRapido" data-luz-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Luz do dia</div><div class="sonoRapidoValor">${luzHoje}<small>min</small></div><div class="sonoRapidoSub">Tempo registrado hoje</div><button class="sonoMais" data-luz-mais="1" aria-label="Adicionar 5 minutos de luz do dia">+ 5 min</button></div>
+    <div class="sonoRapido" data-sono-foco="1" role="button" tabindex="0" aria-label="Ajustar qualidade do sono"><div class="sonoRapidoTopo">Qualidade do sono</div><div class="sonoRapidoValor">${qualHoje==null?"—":qualHoje}<small>${qualHoje==null?"":"%"}</small></div><div class="sonoRapidoSub sonoQualDetalhe">${noiteAtual?`${tr("Dormiu","Fell asleep")} ${noiteAtual.dormiu||"—"}<br>${tr("Acordou","Woke up")} ${noiteAtual.acordou||"—"}<br>${tr("Humor","Mood")}: ${sonoQualTx(noiteAtual.qualidade)}`:tr("Clique para registrar sua última noite","Click to record your last night")}</div></div>`:""}
   </div>`}
 function atualizarSonoRapidos(){
   document.querySelectorAll(".sonoRapidos").forEach(el=>{
@@ -4416,7 +4420,7 @@ function sonoDesvio(valores,noturna=false){
   const v=valores.filter(Boolean).map(h=>{let m=hm2min(h);if(noturna&&m<720)m+=1440;return m});
   if(v.length<2)return null;const md=v.reduce((a,b)=>a+b,0)/v.length;
   return Math.round(Math.sqrt(v.reduce((a,b)=>a+(b-md)**2,0)/v.length))}
-const sonoQualTx=q=>({cansado:"Cansado",normal:"Normal",bem:"Bem"}[q]||"Não informou");
+const sonoQualTx=q=>({cansado:tr("Cansado","Tired"),normal:tr("Normal","Normal"),bem:tr("Bem","Good")}[q]||tr("Não informou","Not provided"));
 const sonoOrigemTx=o=>o==="sleepcycle"?"Sleep Cycle / iPhone":o==="mac"?"Mac":"Manual";
 
 function abrirModalSono(titulo,conteudo){
@@ -4430,7 +4434,7 @@ function abrirModalSonoNoite(){
   abrirModalSono(ult?"Ajustar noite":"Registrar uma noite",`<div class="sonoForm"><label>Data em que acordou<input id="sonoData" type="date" value="${ult?ult.dia:hojeIso()}"></label>
     <label>Deitou<input id="sonoDeitou" type="time" value="${ult&&ult.deitou||""}"></label><label>Dormiu<input id="sonoDormiu" type="time" value="${ult&&ult.dormiu||""}"></label>
     <label>Acordou<input id="sonoAcordou" type="time" value="${ult&&ult.acordou||""}"></label>
-    <label>Como acordou<select id="sonoQualidade"><option value="">Não informar</option><option value="cansado" ${ult&&ult.qualidade==="cansado"?"selected":""}>Cansado</option><option value="normal" ${ult&&ult.qualidade==="normal"?"selected":""}>Normal</option><option value="bem" ${ult&&ult.qualidade==="bem"?"selected":""}>Bem</option></select></label>
+    <label>Humor ao acordar<select id="sonoQualidade"><option value="">Não informar</option><option value="cansado" ${ult&&ult.qualidade==="cansado"?"selected":""}>Cansado</option><option value="normal" ${ult&&ult.qualidade==="normal"?"selected":""}>Normal</option><option value="bem" ${ult&&ult.qualidade==="bem"?"selected":""}>Bem</option></select></label>
     <label>Origem<select id="sonoOrigem"><option value="manual" ${!ult||ult.origem!=="sleepcycle"?"selected":""}>Manual</option><option value="sleepcycle" ${ult&&ult.origem==="sleepcycle"?"selected":""}>Sleep Cycle / iPhone</option></select></label>
     <div class="sonoFormAcoes"><button class="bt" data-sono-salvar="1">Guardar noite</button>${ult?`<button class="bt ghost" data-sono-apagar="${ult.dia}">Apagar registro</button>`:""}<span class="nota">Ajuste os horários reais desta noite.</span></div></div>`)}
 function abrirModalSonoConfig(){const m=E.saude.sono.meta;
@@ -4499,7 +4503,7 @@ function vSono(){
     <div class="sonoGrid" style="border-top:0"><div class="sonoMetrica"><span>Na cama</span><b>${ult.deitou||"—"}</b><i>início do registro</i></div>
       <div class="sonoMetrica"><span>Adormeceu</span><b>${ult.dormiu||"—"}</b><i>${lat!=null?lat+" min para dormir":"sem latência"}</i></div>
       <div class="sonoMetrica"><span>Acordou</span><b>${ult.acordou||"—"}</b><i>${ult.acordou&&hm2min(ult.acordou)>=hm2min(janelaIni)&&hm2min(ult.acordou)<=hm2min(meta.acordar)?"dentro da janela":"compare com a janela"}</i></div>
-      <div class="sonoMetrica"><span>Como acordou</span><b>${sonoQualTx(ult.qualidade)}</b><i>percepção pessoal</i></div></div></div>`:""}
+      <div class="sonoMetrica"><span>Humor ao acordar</span><b>${sonoQualTx(ult.qualidade)}</b><i>percepção pessoal</i></div></div></div>`:""}
 
   <div class="duas" style="margin-bottom:28px;align-items:stretch">
     <div class="secao" style="margin-bottom:0"><div class="cab2">Relatório da semana<span class="nota">${comDur.length} de 7 noites · fecha domingo</span></div>
