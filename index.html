@@ -962,6 +962,19 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .cafeCompact .sonoLista{max-height:120px}.cafeCompact .sonoLinha{padding:9px 16px}
 .sonoModal.aguaCompact .aguaCompactForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;padding:16px}
 .aguaCompact .sonoFormAcoes{justify-content:flex-end;gap:8px}
+.sonoModal.sonoCompact .pvModal{width:min(380px,calc(100vw - 32px))}
+.sonoCompact .sonoCompactForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px;padding:16px}
+.sonoCompact .sonoHumor{grid-column:1/-1;display:flex;flex-direction:column;gap:8px}
+.sonoCompact .sonoHumor>span{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.sonoHumorOpcoes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sonoHumorOpcao{position:relative;margin:0!important;cursor:pointer}
+.sonoHumorOpcao input{position:absolute;opacity:0;pointer-events:none}
+.sonoHumorOpcao span{height:44px;border:1px solid var(--line);border-radius:var(--r-item);background:var(--buscaBg);display:flex;align-items:center;justify-content:center;gap:6px;color:var(--dim);font-size:11px;text-transform:none;letter-spacing:0;transition:border-color .15s,background .15s,color .15s}
+.sonoHumorOpcao b{font-size:18px;line-height:1;font-weight:400}
+.sonoHumorOpcao input:checked+span{border-color:var(--ok);background:rgba(63,185,80,.1);color:var(--tx)}
+.sonoHumorOpcao input:focus-visible+span{outline:2px solid var(--ok);outline-offset:2px}
+.sonoCompact .sonoFormAcoes{grid-column:1/-1;justify-content:flex-end;gap:8px;margin-top:1px}
+@media(max-width:420px){.sonoCompact .sonoCompactForm{grid-template-columns:1fr}.sonoCompact .sonoHumor,.sonoCompact .sonoFormAcoes{grid-column:1}}
 .sonoRapidoValor{display:flex;align-items:baseline;gap:4px;font-size:20px;line-height:24px;letter-spacing:-.02em;margin-top:10px}
 .sonoRapidoValor small{margin-left:0;font-size:11px;line-height:1}
 .cafeCompact .cafeDose{justify-content:flex-end;min-height:60px;gap:6px;padding-bottom:3px}
@@ -2863,7 +2876,7 @@ function sonoRapidosHTML(classeExtra=""){
   const qualSemana=[...Array(7)].map((_,i)=>{const dia=iso(new Date(seg.getTime()+i*DIA_MS));return{dia,nota:sonoQualidadeAuto((so.noites||{})[dia],meta)}});
   const noiteAtual=(so.noites||{})[h]||sonoNoites()[0]||null;
   const qualHoje=sonoQualidadeAuto(noiteAtual,meta);
-  const luzHoje=+(E.saude.luzDia||{})[h]||0;
+  const luzHoje=+(E.saude.luzDia||{})[h]||0,luzMeta=30,luzPct=Math.min(100,luzHoje/luzMeta*100);
   return`<div class="sonoRapidos ${classeExtra}">
     <div class="sonoRapido" data-sono-cafe-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Cafeína</div><div class="sonoRapidoValor">${cafeMg}<small>mg</small></div>
       <button class="sonoMais" data-sono-cafe-mais="1" aria-label="Adicionar uma xícara de café">+ 1 xícara</button>
@@ -2871,8 +2884,8 @@ function sonoRapidosHTML(classeExtra=""){
     <div class="sonoRapido" data-sono-agua-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Água</div><div class="sonoRapidoValor">${aguaHoje>=1000?String(+(aguaHoje/1000).toFixed(2)).replace(".",","):aguaHoje}<small>${aguaHoje>=1000?"L":"ml"}</small></div>
       <button class="sonoMais" data-sono-agua-mais="1" aria-label="Adicionar ${+meta.aguaDoseMl||200} ml">+ ${+meta.aguaDoseMl||200} ml</button>
       <div class="sonoNivel"><span>${Math.round(aguaPct)}%</span><i style="height:${aguaPct}%"></i></div></div>
-    ${classeExtra.includes("dashSonoRapidos")?`<div class="sonoRapido" data-luz-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Luz do dia</div><div class="sonoRapidoValor">${luzHoje}<small>min</small></div><button class="sonoMais" data-luz-mais="1" aria-label="Adicionar 5 minutos de luz do dia">+ 5 min</button></div>
-    <div class="sonoRapido" data-sono-foco="1" role="button" tabindex="0" aria-label="Ajustar qualidade do sono"><div class="sonoRapidoTopo">Qualidade do sono</div><div class="sonoRapidoValor">${qualHoje==null?"—":qualHoje}<small>${qualHoje==null?"":"%"}</small></div><button class="sonoMais" data-sono-foco="1">${noiteAtual?tr("Ajustar","Adjust"):tr("Registrar","Record")}</button></div>`:""}
+    ${classeExtra.includes("dashSonoRapidos")?`<div class="sonoRapido" data-luz-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Luz do dia</div><div class="sonoRapidoValor">${luzHoje}<small>min</small></div><button class="sonoMais" data-luz-mais="1" aria-label="Adicionar 5 minutos de luz do dia">+ 5 min</button><div class="sonoNivel"><span>${Math.round(luzPct)}%</span><i style="height:${luzPct}%"></i></div></div>
+    <div class="sonoRapido" data-sono-foco="1" role="button" tabindex="0" aria-label="Ajustar qualidade do sono"><div class="sonoRapidoTopo">Qualidade do sono</div><div class="sonoRapidoValor">${qualHoje==null?"—":qualHoje}<small>${qualHoje==null?"":"%"}</small></div><button class="sonoMais" data-sono-foco="1">${noiteAtual?tr("Ajustar","Adjust"):tr("Registrar","Record")}</button><div class="sonoNivel"><span>${qualHoje==null?"—":qualHoje+"%"}</span><i style="height:${qualHoje||0}%"></i></div></div>`:""}
   </div>`}
 function atualizarSonoRapidos(){
   document.querySelectorAll(".sonoRapidos").forEach(el=>{
@@ -4430,13 +4443,17 @@ function abrirModalSono(titulo,conteudo){
   const fechar=()=>ov.remove();ov.addEventListener("click",e=>{if(e.target===ov||e.target.closest("[data-mcancela]"))fechar()});
   ov.addEventListener("keydown",e=>{if(e.key==="Escape")fechar()});document.body.appendChild(ov);ov.querySelector("input,select")?.focus()}
 function abrirModalSonoNoite(){
-  const ult=sonoNoites()[0]||null;
-  abrirModalSono(ult?"Ajustar noite":"Registrar uma noite",`<div class="sonoForm"><label>Data em que acordou<input id="sonoData" type="date" value="${ult?ult.dia:hojeIso()}"></label>
-    <label>Deitou<input id="sonoDeitou" type="time" value="${ult&&ult.deitou||""}"></label><label>Dormiu<input id="sonoDormiu" type="time" value="${ult&&ult.dormiu||""}"></label>
+  const ult=sonoNoites()[0]||null,dia=ult?ult.dia:hojeIso(),qualidade=ult&&ult.qualidade||"";
+  abrirModalSono(ult?"Ajustar sono":"Registrar sono",`<div class="sonoForm sonoCompactForm"><input id="sonoData" type="hidden" value="${dia}"><input id="sonoOrigem" type="hidden" value="${ult&&ult.origem||"manual"}">
+    <label>Dormiu<input id="sonoDormiu" type="time" value="${ult&&ult.dormiu||""}"></label>
     <label>Acordou<input id="sonoAcordou" type="time" value="${ult&&ult.acordou||""}"></label>
-    <label>Humor ao acordar<select id="sonoQualidade"><option value="">Não informar</option><option value="cansado" ${ult&&ult.qualidade==="cansado"?"selected":""}>Cansado</option><option value="normal" ${ult&&ult.qualidade==="normal"?"selected":""}>Normal</option><option value="bem" ${ult&&ult.qualidade==="bem"?"selected":""}>Bem</option></select></label>
-    <label>Origem<select id="sonoOrigem"><option value="manual" ${!ult||ult.origem!=="sleepcycle"?"selected":""}>Manual</option><option value="sleepcycle" ${ult&&ult.origem==="sleepcycle"?"selected":""}>Sleep Cycle / iPhone</option></select></label>
-    <div class="sonoFormAcoes"><button class="bt" data-sono-salvar="1">Guardar noite</button>${ult?`<button class="bt ghost" data-sono-apagar="${ult.dia}">Apagar registro</button>`:""}<span class="nota">Ajuste os horários reais desta noite.</span></div></div>`)}
+    <div class="sonoHumor"><span>Humor ao acordar</span><div class="sonoHumorOpcoes">
+      <label class="sonoHumorOpcao"><input type="radio" name="sonoQualidade" value="cansado" ${qualidade==="cansado"?"checked":""}><span><b>😴</b>Cansado</span></label>
+      <label class="sonoHumorOpcao"><input type="radio" name="sonoQualidade" value="normal" ${qualidade==="normal"?"checked":""}><span><b>😐</b>Normal</span></label>
+      <label class="sonoHumorOpcao"><input type="radio" name="sonoQualidade" value="bem" ${qualidade==="bem"?"checked":""}><span><b>😊</b>Bem</span></label>
+    </div></div>
+    <div class="sonoFormAcoes"><button class="bt ghost" data-mcancela>Cancelar</button><button class="bt" data-sono-salvar="1">Guardar noite</button></div></div>`);
+  const ov=document.querySelector(".sonoModal");ov.classList.add("sonoCompact");ov.querySelector(".pvModalBts").remove()}
 function abrirModalSonoConfig(){const m=E.saude.sono.meta;
   abrirModalSono("Ajustar ciclo circadiano",`<div class="sonoForm"><label>Dormir<input id="sonoMetaDormir" type="time" value="${m.dormir}"></label><label>Acordar<input id="sonoMetaAcordar" type="time" value="${m.acordar}"></label>
     <label>Janela para acordar<input id="sonoMetaJanela" type="number" min="10" max="90" step="5" value="${+m.janela||30}"></label><label>Limite da cafeína<input id="sonoMetaCafe" type="time" value="${m.cafeina}"></label>
@@ -4549,11 +4566,11 @@ document.addEventListener("click",ev=>{
     const h=hojeIso();E.saude.sono.agua[h]=(+E.saude.sono.agua[h]||0)+250;salvar();atualizarSonoRapidos();toast('<span class="tok">✓</span> Água · +250 ml');return}
   if(ev.target.closest("[data-sono-agua-editar]")){abrirModalSonoAgua();return}
   if(ev.target.closest("[data-sono-salvar]")){
-    const dia=$("#sonoData")?.value,deitou=normHora($("#sonoDeitou")?.value||""),
-      dormiu=normHora($("#sonoDormiu")?.value||""),acordou=normHora($("#sonoAcordou")?.value||"");
+    const dia=$("#sonoData")?.value,dormiu=normHora($("#sonoDormiu")?.value||""),acordou=normHora($("#sonoAcordou")?.value||"");
     if(!dia||!dormiu||!acordou){toast('<span class="terr">Faltam dados.</span> Informe quando dormiu e quando acordou.');return}
     if(dia>hojeIso()){toast('<span class="terr">A data ainda não chegou.</span> Use o dia em que você acordou.');return}
-    const n={deitou:deitou||dormiu,dormiu,acordou,qualidade:$("#sonoQualidade")?.value||"",origem:$("#sonoOrigem")?.value||"manual"};
+    const anterior=E.saude.sono.noites[dia]||{},qualidade=document.querySelector('[name="sonoQualidade"]:checked')?.value||"";
+    const n={...anterior,deitou:anterior.deitou||dormiu,dormiu,acordou,qualidade,origem:$("#sonoOrigem")?.value||anterior.origem||"manual"};
     E.saude.sono.noites[dia]=n;document.querySelector(".pvModalOv")?.remove();salvar();pintar();toast(`<span class="tok">✓</span> Noite de ${fmtCurta(deIso(dia))} guardada`);return}
   const sad=ev.target.closest("[data-sono-apagar]");
   if(sad){const dia=sad.dataset.sonoApagar;if(confirm(`Apagar o registro de sono de ${fmtCurta(deIso(dia))}?`)){
