@@ -2667,14 +2667,16 @@ function saudacoesPossiveis(){
   if(dsem===0&&h>=12)add("Domingo, {n}.");
   return L}
 
+const HERO_CACHE={frase:{},citacao:{}};
 function fraseDoDia(){
+  if(HERO_CACHE.frase[IDIOMA])return HERO_CACHE.frase[IDIOMA];
   const L=saudacoesPossiveis();
   if(!L.length)return tr("Bem-vindo.","Welcome.");
   const ultima=ls.get("pvSaudacao");
   const pool=L.length>1?L.filter(f=>f!==ultima):L;
   const f=pool[Math.floor(Math.random()*pool.length)];
   ls.set("pvSaudacao",f);
-  return f}
+  HERO_CACHE.frase[IDIOMA]=f;return f}
 
 function fraseHero(){
   const f=fraseDoDia(),m=f.match(/^(.+?[.!?…])\s+(.+)$/);
@@ -2757,7 +2759,8 @@ const CITACOES_EN=[
  ["There is too much that should not be on your schedule.","The 4-Hour Workweek · Timothy Ferriss"],
  ["What you measure in dollars, you stop measuring in desperation.","Income in Dollars · Erik B. Cardoso"],
  ["Courage is doing the right thing without knowing how it will work out.","Charlie Kirk"]];
-const citacao=()=>{const lista=IDIOMA==="en"?CITACOES_EN:CITACOES;return lista[Math.floor(Math.random()*lista.length)]};
+const citacao=()=>{const idioma=IDIOMA,lista=idioma==="en"?CITACOES_EN:CITACOES;
+  return HERO_CACHE.citacao[idioma]||(HERO_CACHE.citacao[idioma]=lista[Math.floor(Math.random()*lista.length)])};
 
 let constelAnimou=false,constelOnAntes=null,constelCompletaAntes=false;
 function constelacaoSVG(){
