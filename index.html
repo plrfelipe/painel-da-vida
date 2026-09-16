@@ -755,7 +755,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .sonoRapido:hover{border-color:var(--w25)}.sonoRapidoTopo{font-size:11px;color:var(--dim);font-weight:550;display:flex;align-items:center;gap:6px}
 .sonoRapidoValor{font-size:25px;font-weight:590;letter-spacing:-.035em;margin-top:12px;font-variant-numeric:tabular-nums;line-height:1}
 .sonoRapidoValor small{font-size:11px;color:var(--dim);font-weight:500;letter-spacing:0;margin-left:2px}
-.sonoRapidoSub{font-size:8px;color:var(--dim);line-height:1.35;margin-top:7px;max-width:72%}.sonoQualDetalhe{max-width:100%;line-height:1.55}.sonoMais{position:absolute;left:13px;bottom:11px;height:27px;padding:0 9px;
+.sonoRapidoSub{font-size:8px;color:var(--dim);line-height:1.35;margin-top:7px;max-width:72%}.sonoMais{position:absolute;left:13px;bottom:11px;height:27px;padding:0 9px;
   border:1px solid rgba(63,185,80,.4);border-radius:99px;background:rgba(63,185,80,.1);color:var(--ok);font:600 9px/1 "Plus Jakarta Sans",helvetica,sans-serif;cursor:pointer;white-space:nowrap}
 .sonoNivel{position:absolute;right:13px;bottom:0;width:34px;height:101px;background:var(--w06);border-radius:7px 7px 0 0;overflow:hidden}
 .sonoNivel i{position:absolute;left:0;right:0;bottom:0;background:var(--ok);opacity:.8;min-height:3px}
@@ -2866,13 +2866,13 @@ function sonoRapidosHTML(classeExtra=""){
   const luzHoje=+(E.saude.luzDia||{})[h]||0;
   return`<div class="sonoRapidos ${classeExtra}">
     <div class="sonoRapido" data-sono-cafe-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Cafeína</div><div class="sonoRapidoValor">${cafeMg}<small>mg</small></div>
-      <div class="sonoRapidoSub">${cafeHoje.length?`${cafeHoje.length} ${cafeHoje.length===1?"xícara":"xícaras"} · ${+meta.cafeinaDoseMl||200} ml cada`:`limite ${cafeMax} mg`} · até ${meta.cafeina}</div><button class="sonoMais" data-sono-cafe-mais="1" aria-label="Adicionar uma xícara de café">+ 1 xícara</button>
+      <button class="sonoMais" data-sono-cafe-mais="1" aria-label="Adicionar uma xícara de café">+ 1 xícara</button>
       <div class="sonoNivel"><span>${Math.round(cafePct)}%</span><i style="height:${cafePct}%"></i></div></div>
     <div class="sonoRapido" data-sono-agua-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Água</div><div class="sonoRapidoValor">${aguaHoje>=1000?String(+(aguaHoje/1000).toFixed(2)).replace(".",","):aguaHoje}<small>${aguaHoje>=1000?"L":"ml"}</small></div>
-      <div class="sonoRapidoSub">${Math.round(aguaPct)}% da meta de ${aguaMeta/1000} L</div><button class="sonoMais" data-sono-agua-mais="1" aria-label="Adicionar ${+meta.aguaDoseMl||200} ml">+ ${+meta.aguaDoseMl||200} ml</button>
+      <button class="sonoMais" data-sono-agua-mais="1" aria-label="Adicionar ${+meta.aguaDoseMl||200} ml">+ ${+meta.aguaDoseMl||200} ml</button>
       <div class="sonoNivel"><span>${Math.round(aguaPct)}%</span><i style="height:${aguaPct}%"></i></div></div>
-    ${classeExtra.includes("dashSonoRapidos")?`<div class="sonoRapido" data-luz-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Luz do dia</div><div class="sonoRapidoValor">${luzHoje}<small>min</small></div><div class="sonoRapidoSub">Tempo registrado hoje</div><button class="sonoMais" data-luz-mais="1" aria-label="Adicionar 5 minutos de luz do dia">+ 5 min</button></div>
-    <div class="sonoRapido" data-sono-foco="1" role="button" tabindex="0" aria-label="Ajustar qualidade do sono"><div class="sonoRapidoTopo">Qualidade do sono</div><div class="sonoRapidoValor">${qualHoje==null?"—":qualHoje}<small>${qualHoje==null?"":"%"}</small></div><div class="sonoRapidoSub sonoQualDetalhe">${noiteAtual?`${tr("Dormiu","Fell asleep")} ${noiteAtual.dormiu||"—"}<br>${tr("Acordou","Woke up")} ${noiteAtual.acordou||"—"}<br>${tr("Humor","Mood")}: ${sonoQualTx(noiteAtual.qualidade)}`:tr("Clique para registrar sua última noite","Click to record your last night")}</div></div>`:""}
+    ${classeExtra.includes("dashSonoRapidos")?`<div class="sonoRapido" data-luz-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Luz do dia</div><div class="sonoRapidoValor">${luzHoje}<small>min</small></div><button class="sonoMais" data-luz-mais="1" aria-label="Adicionar 5 minutos de luz do dia">+ 5 min</button></div>
+    <div class="sonoRapido" data-sono-foco="1" role="button" tabindex="0" aria-label="Ajustar qualidade do sono"><div class="sonoRapidoTopo">Qualidade do sono</div><div class="sonoRapidoValor">${qualHoje==null?"—":qualHoje}<small>${qualHoje==null?"":"%"}</small></div><button class="sonoMais" data-sono-foco="1">${noiteAtual?tr("Ajustar","Adjust"):tr("Registrar","Record")}</button></div>`:""}
   </div>`}
 function atualizarSonoRapidos(){
   document.querySelectorAll(".sonoRapidos").forEach(el=>{
