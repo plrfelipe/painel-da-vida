@@ -1007,7 +1007,19 @@ nav a:active svg{transform:scale(.94)}
 <button class="bt" id="auth-submit" type="submit">Entrar</button></form>
 <p id="auth-message" role="status" aria-live="polite">Conectando…</p>
 <div class="auth-links"><button id="auth-register">Criar uma conta</button><button id="auth-reset">Esqueci minha senha</button><button id="auth-back" hidden>Voltar para entrar</button></div>
-</div></section>
+</div>
+<div id="otp-modal" class="otp-ov" hidden>
+<form class="otp-card" id="otp-form" role="dialog" aria-modal="true" aria-labelledby="otp-title" aria-describedby="otp-desc" novalidate>
+<button type="button" class="otp-x" id="otp-close" aria-label="Fechar">&times;</button>
+<div class="otp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 7.2 8.2 6 8.2-6"/></svg><i></i></div>
+<h2 id="otp-title">Confira seu e-mail</h2>
+<p id="otp-desc">Enviamos um código de 6 dígitos para <b id="otp-email"></b>. Digite abaixo para continuar.</p>
+<input id="otp-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" placeholder="••••••" aria-label="Código de 6 dígitos">
+<button class="bt" id="otp-verify" type="submit">Confirmar</button>
+<p id="otp-message" role="status" aria-live="polite"></p>
+<p class="otp-rodape">Não chegou? <button type="button" id="otp-resend">Reenviar código</button> · confira o spam também</p>
+</form></div>
+</section>
 <div id="sync-message" role="status" hidden></div>
 <aside>
   <div class="topo">
@@ -2109,6 +2121,7 @@ function confeteNoCard(s){
    ordem e a lista sobe, deixando a mais recente no alto com o ponto verde.
    Ao publicar algo novo, acrescente no fim e apague a primeira. */
 const NOVIDADES=[
+ {d:"17 set",t:"Cadastro confirmado por código",p:"Ao criar a conta chega um código de 6 dígitos no seu e-mail — é só digitar e o painel abre, sem precisar clicar em link. Depois vem um e-mail de boas-vindas."},
  {d:"05 set",t:"Biblioteca com os seus PDFs",p:"Seis livros para começar, capa por link e o arquivo do livro guardado privado na sua conta."},
  {d:"05 set",t:"Hábitos, promessas e metas editáveis",p:"O questionário deixou de ser a última palavra: dá para acrescentar, renomear e apagar quando quiser."},
  {d:"06 set",t:"Foto de perfil",p:"Envie a sua foto em Configurações → Conta. Ela aparece na lateral e no menu, e fica visível só para você."},

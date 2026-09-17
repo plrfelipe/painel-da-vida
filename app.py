@@ -97,6 +97,39 @@ def save_state(token,state,revision):
     if not isinstance(state,dict): raise APIError(400,'Estado inválido.')
     return supa('/rest/v1/rpc/save_panel_state',token,'POST',{'p_state':state,'p_revision':revision})
 
+RESEND_URL='https://api.resend.com/emails'
+REMETENTE='Painel da Vida <painel@contas.odarkflow.online>'
+JANELA_BOAS_VINDAS=15*60   # só conta confirmada há poucos minutos recebe: o endpoint não vira disparador de e-mail
+_boas_vindas_enviadas=set()
+
+def boas_vindas_html(nome):
+    import html as _html
+    saudacao=f'Boas-vindas, {_html.escape(nome)}' if nome else 'Boas-vindas ao Painel da Vida'
+    modelo=(ROOT/'email-boas-vindas.html').read_text(encoding='utf-8')
+    return modelo.replace('{{SAUDACAO}}',saudacao)
+
+def enviar_boas_vindas(user,agora=None):
+    """Manda uma vez, para o próprio e-mail da conta, logo após a confirmação."""
+    chave=os.environ.get('RESEND_API_KEY','')
+    if not chave: return False
+    uid=user.get('id');email=user.get('email') or ''
+    confirmado=user.get('email_confirmed_at') or ''
+    if not email or not confirmado or uid in _boas_vindas_enviadas: return False
+    try: quando=datetime.datetime.fromisoformat(confirmado.replace('Z','+00:00'))
+    except ValueError: return False
+    agora=agora or datetime.datetime.now(datetime.timezone.utc)
+    if not 0<=(agora-quando).total_seconds()<=JANELA_BOAS_VINDAS: return False
+    nome=str((user.get('user_metadata') or {}).get('name') or '').strip()[:60]
+    corpo={'from':REMETENTE,'to':[email],'subject':'Seu painel está pronto','html':boas_vindas_html(nome)}
+    req=request.Request(RESEND_URL,method='POST',data=json.dumps(corpo).encode(),
+                        headers={'Authorization':'Bearer '+chave,'Content-Type':'application/json'})
+    try:
+        with request.urlopen(req,timeout=15): pass
+    except (error.HTTPError,error.URLError,TimeoutError):
+        return False
+    _boas_vindas_enviadas.add(uid)
+    return True
+
 def route(env):
     path=env.get('PATH_INFO','/');method=env.get('REQUEST_METHOD','GET')
     if method=='GET' and path=='/healthz': return 200,{'ok':True}
@@ -130,9 +163,12 @@ def route(env):
         if not arquivo.is_file(): raise APIError(404,'Nao encontrado.')
         return 200,arquivo.read_bytes(),mimetypes.guess_type(str(arquivo))[0] or 'application/octet-stream'
     livro=re.fullmatch(r'/api/livros/([a-z0-9-]{1,40})\.pdf',path)
-    if path not in ('/api/estado','/api/falar','/api/biblia','/abrir') and not livro:
+    if path not in ('/api/estado','/api/falar','/api/biblia','/abrir','/api/boas-vindas') and not livro:
         raise APIError(404,'Não encontrado.')
     token,user=identity(env)
+    if path=='/api/boas-vindas':
+        if method!='POST': raise APIError(405,'Método não permitido.')
+        return 200,{'enviado':enviar_boas_vindas(user)}
     if livro:
         if method!='GET': raise APIError(405,'Método não permitido.')
         livro_id=livro.group(1)

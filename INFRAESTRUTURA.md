@@ -35,6 +35,21 @@ região Tokyo. Ligado ao Supabase por SMTP: `smtp.resend.com:465`,
 remetente `painel@contas.odarkflow.online`, nome "Painel da Vida".
 Confirmação de cadastro e recuperação de senha **funcionando** (entregas confirmadas em 04/09).
 
+**Cadastro por código (17/09)** — a confirmação deixou de ser link e virou código de 6 dígitos.
+- *E-mail do código*: `supabase-email-confirmacao.html` usa `{{ .Token }}`. Vai colado no Supabase
+  em Authentication → Emails → **Confirm signup** (assunto: "Seu código do Painel da Vida").
+  Em Authentication → Sign In / Providers → Email, **Email OTP Length = 6** e **Email OTP
+  Expiration = 3600** (o texto do e-mail diz "expira em 1 hora" — mudou um, muda o outro).
+- *Modal*: `#otp-modal` no `index.html`, lógica em `account.js` (`abrirOtp`, `confirmarOtp`,
+  `reenviarOtp`). Abre após o cadastro e também quando alguém tenta entrar com e-mail não
+  confirmado (manda código novo). Valida com `verifyOtp({type:'email'})`, reenvia com
+  `resend({type:'signup'})`, espera de 60 s entre reenvios (o intervalo do SMTP é 60 s).
+- *Boas-vindas*: o Supabase não manda. `POST /api/boas-vindas` (com sessão) envia
+  `email-boas-vindas.html` pela **API do Resend**, com a variável `RESEND_API_KEY` no Render.
+  Só manda para o próprio e-mail da conta, só se a confirmação foi há ≤ 15 min, e uma vez por
+  processo — o endpoint não serve de disparador de e-mail. Sem a variável, responde
+  `{"enviado":false}` e o cadastro segue normal.
+
 **Cloudflare** — DNS de `odarkflow.online`. `painel` → CNAME para o Render (DNS only),
 certificado emitido. DKIM e SPF do Resend em `contas`.
 

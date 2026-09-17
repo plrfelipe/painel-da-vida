@@ -82,5 +82,37 @@ class AppTests(unittest.TestCase):
   with patch('app.supa',side_effect=provider):
    status,j=self.call('/api/falar','POST',{'frase':'marque treino ontem','date':'2026-09-04','revision':2},'a')
    self.assertEqual(status,200);self.assertEqual(j['revision'],3)
+ def test_welcome_requires_identity(self):
+  self.assertEqual(self.call('/api/boas-vindas','POST')[0],401)
+ def test_welcome_goes_once_to_own_email_right_after_confirmation(self):
+  import datetime,os
+  app._boas_vindas_enviadas.clear()
+  agora=datetime.datetime.now(datetime.timezone.utc)
+  user={'id':A,'email':'eu@exemplo.com','email_confirmed_at':(agora-datetime.timedelta(minutes=2)).isoformat(),
+        'user_metadata':{'name':'Ana <b>'}}
+  enviados=[]
+  class Resp:
+   def __enter__(s):return s
+   def __exit__(s,*a):return False
+  def fake_urlopen(req,timeout=0):
+   enviados.append(json.loads(req.data));return Resp()
+  with patch.dict(os.environ,{'RESEND_API_KEY':'re_teste'}),patch('app.supa',return_value=user),patch('app.request.urlopen',side_effect=fake_urlopen):
+   self.assertEqual(self.call('/api/boas-vindas','POST',token='a'),(200,{'enviado':True}))
+   self.assertEqual(self.call('/api/boas-vindas','POST',token='a'),(200,{'enviado':False}))   # nunca repete
+  self.assertEqual(len(enviados),1)
+  self.assertEqual(enviados[0]['to'],['eu@exemplo.com'])
+  self.assertIn('Boas-vindas, Ana &lt;b&gt;',enviados[0]['html'])                           # nome escapado
+  self.assertNotIn('{{SAUDACAO}}',enviados[0]['html'])
+ def test_welcome_not_sent_for_old_accounts_or_without_key(self):
+  import datetime,os
+  app._boas_vindas_enviadas.clear()
+  antigo={'id':B,'email':'x@exemplo.com','email_confirmed_at':'2026-01-01T00:00:00+00:00'}
+  with patch.dict(os.environ,{'RESEND_API_KEY':'re_teste'}),patch('app.request.urlopen') as envio:
+   self.assertFalse(app.enviar_boas_vindas(antigo))
+   envio.assert_not_called()
+  recente=dict(antigo,email_confirmed_at=datetime.datetime.now(datetime.timezone.utc).isoformat())
+  with patch.dict(os.environ,{'RESEND_API_KEY':''}),patch('app.request.urlopen') as envio:
+   self.assertFalse(app.enviar_boas_vindas(recente))
+   envio.assert_not_called()
 
 if __name__=='__main__':unittest.main()

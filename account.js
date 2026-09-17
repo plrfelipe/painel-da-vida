@@ -27,6 +27,7 @@ window.PV = (() => {
   if(code==='over_email_send_rate_limit'||code==='over_request_rate_limit')return 'Muitas tentativas. Aguarde alguns minutos e tente novamente.';
   if(code==='user_already_exists')return 'Tente entrar ou recuperar sua senha.';
   if(code==='weak_password')return 'Escolha uma senha mais forte, com pelo menos oito caracteres.';
+  if(code==='otp_expired'||code==='otp_disabled')return 'Código incorreto ou expirado. Confira ou peça um novo.';
   return error?.status===503?'A publicação ainda está sendo configurada.':'Não foi possível concluir. Tente novamente em instantes.';
  }
  async function unlock(session){
@@ -42,6 +43,45 @@ window.PV = (() => {
    document.body.classList.remove('auth-locked','auth-checking');el('auth-screen').hidden=true;feedback('');
   }catch(error){feedback(error.message||friendly(error),true)}
   finally{opening=false}
+ }
+ // ── verificação por código de 6 dígitos ──────────────────────
+ // O modelo "Confirm signup" do Supabase manda {{ .Token }}; aqui a pessoa digita e entra.
+ const otp={email:'',timer:null};
+ function otpMsg(text,tipo=''){const m=el('otp-message');m.textContent=text;m.className=tipo}
+ function otpEspera(segundos=60){
+  const bt=el('otp-resend');clearInterval(otp.timer);let s=segundos;
+  const tick=()=>{if(s<=0){clearInterval(otp.timer);bt.disabled=false;bt.textContent='Reenviar código';return}
+   bt.disabled=true;bt.textContent=`Reenviar em ${s}s`;s--};
+  tick();otp.timer=setInterval(tick,1000);
+ }
+ function abrirOtp(email,jaEnviado=true){
+  otp.email=email;el('otp-email').textContent=email.replace('@','​@');   // quebra de linha no @, não no meio do nomeel('otp-code').value='';otpMsg('');
+  el('otp-modal').hidden=false;el('otp-verify').disabled=false;
+  if(jaEnviado)otpEspera();else{el('otp-resend').disabled=false;el('otp-resend').textContent='Reenviar código'}
+  setTimeout(()=>el('otp-code').focus(),50);
+ }
+ function fecharOtp(){el('otp-modal').hidden=true;clearInterval(otp.timer);el('auth-submit').focus()}
+ async function reenviarOtp(){
+  if(!client||!otp.email)return;
+  otpEspera();otpMsg('Enviando um novo código…');
+  const {error}=await client.auth.resend({type:'signup',email:otp.email});
+  if(error){otpMsg(friendly(error),'error');if(error.code!=='over_email_send_rate_limit'){clearInterval(otp.timer);el('otp-resend').disabled=false;el('otp-resend').textContent='Reenviar código'}return}
+  otpMsg('Novo código enviado.','ok');
+ }
+ async function confirmarOtp(event){
+  event?.preventDefault();
+  const token=el('otp-code').value.replace(/\D/g,'');
+  if(token.length!==6){otpMsg('Digite os 6 dígitos do código.','error');el('otp-code').focus();return}
+  if(el('otp-verify').disabled)return;
+  el('otp-verify').disabled=true;otpMsg('Confirmando…');
+  try{
+   const {data,error}=await client.auth.verifyOtp({email:otp.email,token,type:'email'});
+   if(error)throw error;
+   el('otp-modal').hidden=true;clearInterval(otp.timer);
+   await unlock(data.session);
+   // boas-vindas saem do servidor, uma vez; falha aqui nunca atrapalha a entrada
+   pv.api('/api/boas-vindas',{method:'POST'}).catch(()=>{});
+  }catch(error){otpMsg(friendly(error),'error');el('otp-verify').disabled=false;el('otp-code').select()}
  }
  pv.message=text=>{
   const box=el('sync-message');box.hidden=!text;box.textContent=text;
@@ -138,6 +178,11 @@ window.PV = (() => {
   el('auth-register').onclick=()=>showMode('signup');el('auth-reset').onclick=()=>showMode('reset');el('auth-back').onclick=()=>showMode('login');
   const btExp=el('account-export'); if(btExp)btExp.onclick=exportData;   // sai da barra; a exportação vive na mensagem de erro
   el('auth-submit').disabled=true;
+  el('otp-form').onsubmit=confirmarOtp;el('otp-close').onclick=fecharOtp;el('otp-resend').onclick=reenviarOtp;
+  el('otp-code').oninput=()=>{const v=el('otp-code').value.replace(/\D/g,'').slice(0,6);el('otp-code').value=v;
+   if(v.length===6)confirmarOtp()};
+  el('otp-modal').onclick=event=>{if(event.target===el('otp-modal'))fecharOtp()};
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!el('otp-modal').hidden)fecharOtp()});
   try{
    const response=await fetch('/api/config',{cache:'no-store'});const config=await response.json();
    if(!response.ok){document.body.classList.remove('auth-checking');feedback(config.erro||'Publicação em preparação.',true);return}
@@ -159,11 +204,18 @@ window.PV = (() => {
     const email=el('auth-email').value.trim(),password=el('auth-password').value;
     try{
      if(mode==='login'){
-      const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;await unlock(data.session);
+      const {data,error}=await client.auth.signInWithPassword({email,password});
+      if(error?.code==='email_not_confirmed'){
+       // conta criada mas nunca confirmada: manda um código novo e abre a verificação
+       feedback('');const r=await client.auth.resend({type:'signup',email});abrirOtp(email,!r.error);
+       if(r.error)otpMsg(friendly(r.error),'error');return;
+      }
+      if(error)throw error;await unlock(data.session);
      }else if(mode==='signup'){
       const {data,error}=await client.auth.signUp({email,password,options:{data:{name:el('auth-name').value.trim()},emailRedirectTo:location.origin+'/'}});
       if(error)throw error;
-      if(data.session)await unlock(data.session);else feedback('Confira seu e-mail para confirmar o cadastro.');
+      if(data.session){await unlock(data.session);pv.api('/api/boas-vindas',{method:'POST'}).catch(()=>{})}
+      else{feedback('');abrirOtp(email)}
      }else if(mode==='reset'){
       const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+'/account/update-password'});if(error)throw error;
       feedback('Se houver uma conta para esse e-mail, você receberá um link.');

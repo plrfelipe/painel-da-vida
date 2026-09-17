@@ -21,4 +21,32 @@
 #sync-message{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);max-width:640px;width:calc(100% - 40px);background:var(--card);color:var(--tx);border:1px solid var(--run);border-radius:12px;padding:16px;z-index:9999;font-size:13px;box-sizing:border-box}
 #sync-message button{margin-left:12px;cursor:pointer}button:disabled{opacity:.5;cursor:wait}
 
-@media(max-width:520px){#auth-screen{place-items:start center;padding-top:84px}#auth-screen .auth-idioma{top:16px;right:20px}}
+/* verificação por código: abre depois do cadastro (ou de um login com e-mail não confirmado) */
+.otp-ov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.55)}
+.otp-ov[hidden]{display:none}
+.otp-card{position:relative;width:min(100%,400px);padding:30px 28px 22px;background:var(--bg);border:1px solid var(--line);
+  border-radius:var(--r-card);color:var(--tx);text-align:left}
+.otp-x{position:absolute;top:14px;right:14px;width:32px;height:32px;border:0;border-radius:50%;background:var(--w06);
+  color:var(--dim);font-size:20px;line-height:1;cursor:pointer}
+.otp-x:hover{color:var(--tx);background:var(--w1)}
+.otp-ico{position:relative;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;margin-bottom:20px}
+.otp-ico svg{width:22px;height:22px;fill:none;stroke:var(--tx);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.otp-ico i{position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.otp-card h2{font-size:21px;line-height:1.3;font-weight:650;letter-spacing:-.3px;margin:0 0 8px}
+.otp-card p{font-size:13px;line-height:1.6;color:var(--dim);margin:0}
+.otp-card b{color:var(--tx);font-weight:600;overflow-wrap:break-word}
+#otp-code{display:block;width:100%;height:58px;margin:22px 0 0;box-sizing:border-box;border:1px solid var(--w18);border-radius:11px;
+  background:var(--w03);color:var(--tx);text-align:center;font:600 26px/1 ui-monospace,"SF Mono",Menlo,monospace;
+  letter-spacing:.5em;padding:0 0 0 .5em;font-variant-numeric:tabular-nums}
+#otp-code::placeholder{color:var(--w3);letter-spacing:.5em}
+#otp-code:hover{border-color:var(--w3)}#otp-code:focus{outline:none;border-color:var(--w45)}
+.otp-card .bt{width:100%;justify-content:center;margin-top:12px;min-height:48px;border-radius:11px;background:var(--btBg);color:var(--btTx);font-weight:600}
+.otp-card .bt:hover{background:var(--btHover)}
+#otp-message{margin-top:12px}#otp-message:empty{display:none}
+#otp-message.error{color:var(--err)}#otp-message.ok{color:var(--ok)}
+.otp-rodape{margin-top:14px!important;text-align:center;font-size:12px!important}
+#otp-resend{border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--tx);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#otp-resend:disabled{color:var(--dim);text-decoration:none;cursor:default;opacity:1}
+
+@media(max-width:520px){#auth-screen{place-items:start center;padding-top:84px}#auth-screen .auth-idioma{top:16px;right:20px}
+  .otp-ov{place-items:end center;padding:0}.otp-card{width:100%;border-radius:18px 18px 0 0;border-bottom:0;padding:28px 22px calc(22px + env(safe-area-inset-bottom))}}
