@@ -1024,7 +1024,7 @@ nav a:active svg{transform:scale(.94)}
 .notasGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
 .notaRapida{padding:18px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);display:flex;flex-direction:column;gap:18px;min-width:0}
 .notaRapida[hidden]{display:none}.notaTexto{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:0;flex:1}.notaRodape{display:flex;gap:10px;align-items:center;justify-content:space-between}.notaRodape span{font-size:11px;color:var(--dim)}
-.notaDialog{padding:0;color:var(--tx);max-height:90dvh;overflow:auto;width:min(440px,calc(100vw - 32px))}.notaDialog::backdrop{background:#0008;backdrop-filter:blur(2px)}
+.notaDialog{position:fixed;inset:0;margin:auto;padding:0;color:var(--tx);max-height:90dvh;overflow:auto;width:min(440px,calc(100vw - 32px))}.notaDialog::backdrop{background:#0008;backdrop-filter:blur(2px)}
 .notaCampos{padding:16px var(--gut);display:grid;gap:14px}.notaCampos label{display:grid;gap:7px;font-size:12px}.notaCampos textarea,.notaCampos input{width:100%;box-sizing:border-box;resize:vertical;padding:10px;font:inherit;color:var(--tx);background:var(--buscaBg);border:1px solid var(--line);border-radius:8px}.notaCampos .nota{line-height:1.5;margin:0}.notaErro{color:var(--err);margin:0}.notaDialog .pvModalBts{padding:0 var(--gut) var(--gut);flex-wrap:wrap}
 
 </style><link rel="stylesheet" href="/static/account.css"><link rel="stylesheet" href="/static/onboarding.css"><link rel="stylesheet" href="/static/editar.css"></head><body class="auth-locked auth-checking">
@@ -4911,7 +4911,11 @@ document.addEventListener("click",async ev=>{
       vista="config";ls.set("pvVista",vista);pintar();scrollTo({top:0,behavior:"smooth"})
     }else if(acaoConta.dataset.accountAction==="privacidade"){
       vista="privacidade";ls.set("pvVista",vista);pintar();scrollTo({top:0,behavior:"smooth"})
-    }else if(acaoConta.dataset.accountAction==="novidades"){abrirModalInfo(tr("Novidades do painel","What's new"),novidadesHTML());marcarNovidadesLidas()}
+    }else if(acaoConta.dataset.accountAction==="novidades"){
+      let _nv;try{_nv=novidadesHTML()}catch(e){console.error("novidades:",e);_nv=`<p>${esc(String(e))}</p>`}
+      abrirModalInfo(tr("Novidades do painel","What's new"),_nv);
+      try{marcarNovidadesLidas()}catch(e){console.error("novidadesLidas:",e)}
+    }
     else if(acaoConta.dataset.accountAction==="ajuda")abrirModalInfo(tr("Ajuda","Help"),ajudaHTML());
     return}
   if(!menuConta.hidden&&!ev.target.closest("#account-menu")){menuConta.hidden=true;gatilhoConta.setAttribute("aria-expanded","false")}
@@ -5098,8 +5102,8 @@ document.addEventListener("click",async ev=>{
   if(ev.target.closest("[data-selcompartilhar]")){compartilharSel();return}
   const vp=ev.target.closest(".versos p[data-verso]");
   if(vp&&capAberto){toggleSel(vp);return}
-  const tr=ev.target.closest("[data-trad]");
-  if(tr&&capAberto){lerCapitulo(capAberto.livroCap||capAberto.ref,tr.dataset.trad);return}
+  const tradBt=ev.target.closest("[data-trad]");
+  if(tradBt&&capAberto){lerCapitulo(capAberto.livroCap||capAberto.ref,tradBt.dataset.trad);return}
   if(ev.target.closest("[data-fechacap]")){versosSel.clear();capAberto=null;pintar();return}
   const tf=ev.target.closest("[data-trilhafeito]");
   if(tf){const ti=+tf.dataset.trilhafeito;
