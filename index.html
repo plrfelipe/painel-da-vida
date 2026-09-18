@@ -138,6 +138,16 @@ body.min .contaMenu:not([hidden]){display:flex;left:64px}
 .ajudaMail{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 13px;border:1px solid var(--line);border-radius:var(--r-pill);color:var(--tx);font-size:var(--fs-corpo);font-weight:600;text-decoration:none}
 .ajudaMail:hover{border-color:var(--w22)}
 .ajudaMail i{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
+.pvModalCorpo:has(>.docInfo){padding:0}
+.docInfo{padding:20px 22px 18px}
+.docIntro{font-size:var(--fs-corpo);line-height:1.72;color:var(--tx);margin:0}
+.docIntro strong{font-weight:650}
+.docBlocos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.docBloco{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--w03)}
+.docBloco b{display:block;font-size:var(--fs-apoio);font-weight:650;color:var(--tx);margin-bottom:3px}
+.docBloco span{display:block;font-size:var(--fs-mini);line-height:1.5;color:var(--dim)}
+.docFecho{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:var(--fs-apoio);line-height:1.6;color:var(--dim)}
+@media(max-width:520px){.docBlocos{grid-template-columns:1fr}.docInfo{padding:18px}}
 .av.comFoto,.configAvatar.comFoto{background-position:center;background-size:cover;background-repeat:no-repeat;color:transparent}.configFotoInfo{display:flex;align-items:center;gap:12px}.configFotoInfo .configAvatar{width:46px;height:46px;border-radius:50%;background-color:var(--w1);display:flex;align-items:center;justify-content:center;flex:none;font-size:var(--fs-h3);font-weight:600}.configFotoAcoes{display:flex;flex:none!important;gap:7px;justify-content:flex-end}.configFotoAcoes .bt{white-space:nowrap}@media(max-width:640px){.configFotoLinha{align-items:flex-start;flex-direction:column}.configFotoAcoes{justify-content:flex-start;width:100%}}
 
 main{margin-left:var(--w);transition:margin-left .18s ease;flex:1;min-width:0;padding:30px 33px;max-width:1200px}
@@ -1073,7 +1083,7 @@ nav a:active svg{transform:scale(.94)}
     <button class="contaAcao" data-account-action="configuracoes"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M11.568 3.5a1 1 0 0 0-.863.494l-.811 1.381A3.001 3.001 0 0 1 7.33 6.856l-1.596.013a1 1 0 0 0-.858.501l-.439.761a1 1 0 0 0-.004.992l.792 1.4a3 3 0 0 1 0 2.954l-.792 1.4a1 1 0 0 0 .004.992l.439.76a1 1 0 0 0 .858.502l1.596.013a3 3 0 0 1 2.564 1.48l.811 1.382a1 1 0 0 0 .863.494h.87a1 1 0 0 0 .862-.494l.812-1.381a3.001 3.001 0 0 1 2.563-1.481l1.596-.013a1 1 0 0 0 .86-.501l.438-.761a1 1 0 0 0 .004-.992l-.793-1.4a3 3 0 0 1 0-2.954l.793-1.4a1 1 0 0 0-.004-.992l-.439-.76a1 1 0 0 0-.858-.502l-1.597-.013a3 3 0 0 1-2.563-1.48L13.3 3.993a1 1 0 0 0-.862-.494h-.87ZM8.98 2.981A3.001 3.001 0 0 1 11.568 1.5h.87c1.064 0 2.049.564 2.588 1.481l.811 1.382a1 1 0 0 0 .855.494l1.596.013a3 3 0 0 1 2.575 1.502l.44.76a3 3 0 0 1 .011 2.975l-.792 1.4a1 1 0 0 0 0 .985l.792 1.401a3 3 0 0 1-.012 2.974l-.439.761a3.001 3.001 0 0 1-2.575 1.503l-1.597.012a1 1 0 0 0-.854.494l-.811 1.382a3.001 3.001 0 0 1-2.588 1.481h-.87a3.001 3.001 0 0 1-2.588-1.481l-.811-1.382a1 1 0 0 0-.855-.494l-1.596-.012a3.001 3.001 0 0 1-2.576-1.503l-.438-.76a3 3 0 0 1-.013-2.975l.793-1.4a1 1 0 0 0 0-.985l-.793-1.4a3 3 0 0 1 .013-2.975l.438-.761A3.001 3.001 0 0 1 5.718 4.87l1.596-.013a1 1 0 0 0 .855-.494l.81-1.382Z" clip-rule="evenodd"/><path fill-rule="evenodd" d="M12.003 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3ZM8.502 12a3.5 3.5 0 1 1 7 .001 3.5 3.5 0 0 1-7-.001Z" clip-rule="evenodd"/></svg><span>Configurações</span></button>
 <button class="contaAcao" data-account-action="novidades"><svg viewBox="0 0 24 24"><path d="m11.9 2 2.2 6.9L21 11l-6.9 2.2-2.2 6.8-2.1-6.8L3 11l6.8-2.1L11.9 2Zm7.2 0 .7 2.2L22 5l-2.2.7-.7 2.3-.8-2.3L16 5l2.3-.8.8-2.2Z"/></svg><span class="pvNovidadesRotulo">Novidades do painel<span class="pvNovidadesMarca" title="Novidades não lidas" aria-hidden="true" hidden><i></i></span></span></button>
     <hr>
-    <button class="contaAcao"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2V5Zm9-2h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5V3Z"/></svg><span>Documentação</span></button>
+    <button class="contaAcao" data-account-action="documentacao"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2V5Zm9-2h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5V3Z"/></svg><span>Documentação</span></button>
     <button class="contaAcao" data-account-action="privacidade"><svg viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.5c0 5.2-3.4 8.4-8 10-4.6-1.6-8-4.8-8-10V6l8-3.5Zm0 2.2L6 7.3v4.2c0 3.9 2.3 6.5 6 7.9 3.7-1.4 6-4 6-7.9V7.3l-6-2.6Zm-1 5.1h2v5h-2v-5Zm0-2.7h2v1.7h-2V7.1Z"/></svg><span>Privacidade</span></button>
     <button class="contaAcao" data-account-action="ajuda"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10S2 17.523 2 12Zm10-3a1.5 1.5 0 0 0-1.5 1.5 1 1 0 1 1-2 0A3.5 3.5 0 1 1 13 13.663V14a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1 1.5 1.5 0 1 0 0-3Zm0 9a1.25 1.25 0 1 1 0-2.5A1.25 1.25 0 0 1 12 18Z" clip-rule="evenodd"/></svg><span>Ajuda</span></button>
     <hr class="ultimo">
@@ -2206,6 +2216,17 @@ function novidadesHTML(){
 function ajudaHTML(){
  return`<p>${tr("Ficou com dúvida em alguma parte do painel, achou um erro ou quer pedir algo específico? Escreva contando o que você tentou fazer e em que tela — assim a resposta vai direto ao ponto.","Stuck somewhere in the panel, found a bug, or want to ask for something specific? Write telling us what you were trying to do and on which screen — that way the answer goes straight to the point.")}</p>
   <a class="ajudaMail" href="mailto:${EMAIL_CONTATO}"><i></i>${EMAIL_CONTATO}</a>`}
+function documentacaoHTML(){
+ return`<div class="docInfo">
+   <p class="docIntro"><strong>${tr("O Painel da Vida é um sistema pessoal para transformar intenção em direção.","Life Dashboard is a personal system for turning intention into direction.")}</strong> ${tr("Ele reúne, em um só lugar, o que você quer construir e o que precisa fazer hoje para chegar lá.","It brings together, in one place, what you want to build and what you need to do today to get there.")}</p>
+   <div class="docBlocos">
+    <div class="docBloco"><b>${tr("Direção","Direction")}</b><span>${tr("Visão, anti-visão e prioridades para saber para onde sua vida está indo.","Vision, anti-vision and priorities so you know where your life is heading.")}</span></div>
+    <div class="docBloco"><b>${tr("Execução","Execution")}</b><span>${tr("Rotina, tarefas, hábitos e promessas que transformam planos em dias concretos.","Routine, tasks, habits and promises that turn plans into concrete days.")}</span></div>
+    <div class="docBloco"><b>${tr("Áreas da vida","Life areas")}</b><span>${tr("Saúde, corpo, finanças, estudos, espiritualidade e metas acompanhadas no mesmo sistema.","Health, body, finances, studies, spirituality and goals tracked in the same system.")}</span></div>
+    <div class="docBloco"><b>${tr("Progresso","Progress")}</b><span>${tr("Registros e revisões mostram o que está avançando e o que precisa de ajuste.","Records and reviews show what is moving forward and what needs adjustment.")}</span></div>
+   </div>
+   <p class="docFecho">${tr("A ideia não é controlar cada minuto. É reduzir o ruído, enxergar o essencial e manter suas ações alinhadas com a vida que você decidiu construir.","The idea is not to control every minute. It is to reduce noise, see what matters and keep your actions aligned with the life you chose to build.")}</p>
+  </div>`}
 
 
 const fmtRG=v=>"R$"+v.toLocaleString("pt-BR",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
@@ -4916,6 +4937,7 @@ document.addEventListener("click",async ev=>{
       abrirModalInfo(tr("Novidades do painel","What's new"),_nv);
       try{marcarNovidadesLidas()}catch(e){console.error("novidadesLidas:",e)}
     }
+    else if(acaoConta.dataset.accountAction==="documentacao")abrirModalInfo(tr("O que é o Painel da Vida?","What is Life Dashboard?"),documentacaoHTML());
     else if(acaoConta.dataset.accountAction==="ajuda")abrirModalInfo(tr("Ajuda","Help"),ajudaHTML());
     return}
   if(!menuConta.hidden&&!ev.target.closest("#account-menu")){menuConta.hidden=true;gatilhoConta.setAttribute("aria-expanded","false")}
