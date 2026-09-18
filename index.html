@@ -14,9 +14,9 @@
       --tx:#dcdcdc;--dim:#8e8e8e;--acc:#fff;--ok:#3fb950;--err:#f85149;--run:#d29922;
   --fs-h1:27px;--fs-hero:24px;--fs-h2:18px;--fs-h3:16px;--fs-nav:14px;--fs-corpo:13px;
   --fs-apoio:12px;--fs-mini:10px;--fs-num:18px;
-  --pad-card:16px 18px;--pad-item:10px 14px;
+  --pad-card:16px var(--gut);--pad-item:10px 14px;
   --r-card:12px;--r-item:8px;--r-nav:10px;--r-tag:4px;--r-pill:99px;
-  --gap:12px;--gap-sec:18px;
+  --gap:12px;--gap-sec:18px;--gut:24px;--gap-cards:16px;--gap-empilhado:24px;--gap-bloco:40px;
       --tinta:255,255,255;--btBg:#fff;--btTx:#0d0d0d;--btHover:#e8e8e8;--navHover:#262626;--navOn:#303030;
       --buscaBg:#212121;--kbdBg:#303030;--buscaTx:#afafaf;--sombra:none;
       --w03:rgba(255,255,255,.03);--w04:rgba(255,255,255,.04);--w05:rgba(255,255,255,.05);--w06:rgba(255,255,255,.06);
@@ -142,7 +142,7 @@ body.min .contaMenu:not([hidden]){display:flex;left:64px}
 
 main{margin-left:var(--w);transition:margin-left .18s ease;flex:1;min-width:0;padding:30px 33px;max-width:1200px}
 h1{font-size:var(--fs-h1);font-weight:590;letter-spacing:.01em;color:var(--tx);margin-bottom:21px}
-.sub{color:var(--dim);font-size:var(--fs-corpo);margin-bottom:30px}
+.sub{color:var(--dim);font-size:var(--fs-corpo);margin-bottom:24px}
 .cabecalho{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px}
 .cabecalho h1{margin-bottom:0}
 .tbar{display:flex;gap:10px;flex:0 1 auto;min-width:0;align-items:center;justify-content:flex-end;flex-wrap:wrap}
@@ -161,7 +161,7 @@ h1{font-size:var(--fs-h1);font-weight:590;letter-spacing:.01em;color:var(--tx);m
 .tpill i.pulsa{animation:pulsaVerde 1.6s ease-in-out infinite}
 @keyframes pulsaVerde{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(63,185,80,.45)}50%{opacity:.75;box-shadow:0 0 0 4px rgba(63,185,80,0)}}
 
-.hero{border:1px solid var(--w14);border-radius:var(--r-card);padding:30px 34px;position:relative;
+.hero{border:1px solid var(--w14);border-radius:var(--r-card);padding:30px 34px 30px var(--gut);position:relative;
   display:flex;flex-direction:column;min-height:268px;min-width:0;margin-bottom:24px;justify-content:center}
 .heroTitulo{font-size:var(--fs-hero);font-weight:600;color:var(--tx);letter-spacing:-.01em;
   line-height:1.22;margin:16px 0 8px;text-wrap:balance}
@@ -177,15 +177,15 @@ h1{font-size:var(--fs-h1);font-weight:590;letter-spacing:.01em;color:var(--tx);m
 .hstat b small{font-size:var(--fs-corpo);color:var(--dim);font-weight:500}
 .hstat .s{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:5px}
 
-.secao{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);margin-bottom:18px;overflow:hidden}
-.secao .cab2,.pvModal .cab2{padding:10px 14px;font-size:var(--fs-corpo);font-weight:600;display:flex;align-items:center;gap:9px;
+.secao{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);margin-bottom:var(--gap-empilhado);overflow:hidden}
+.secao .cab2,.pvModal .cab2{padding:10px var(--gut);font-size:var(--fs-corpo);font-weight:600;display:flex;align-items:center;gap:9px;
   border-bottom:1px solid var(--line)}
 .secao .cab2 .badge2{font-size:var(--fs-mini);color:var(--dim);border:1px solid var(--line);border-radius:var(--r-pill);padding:2px 9px;font-weight:400}
 .secao .cab2 .nota,.pvModal .cab2 .nota{margin-left:auto;font-size:var(--fs-apoio);color:var(--dim);font-weight:400;font-variant-numeric:tabular-nums}
-.secTit{display:flex;align-items:baseline;gap:10px;font-size:var(--fs-h3);font-weight:600;margin:0 0 11px}
-.secTit:not(:first-of-type){margin-top:var(--gap-sec)}
+.secTit{display:flex;align-items:baseline;gap:10px;font-size:var(--fs-h3);font-weight:600;margin:0 0 12px}
+.secTit:not(:first-of-type){margin-top:var(--gap-bloco)}
 .secTit span{font-size:var(--fs-apoio);font-weight:400;color:var(--dim)}
-.mrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:18px}
+.mrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--gap-cards);margin-bottom:var(--gap-empilhado)}
 .mcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:12px 14px 11px;min-height:80px;position:relative;
   display:flex;flex-direction:column;transition:border-color .12s;background:var(--card)}
 .mcard:hover{border-color:var(--w22)}
@@ -194,7 +194,7 @@ h1{font-size:var(--fs-h1);font-weight:590;letter-spacing:.01em;color:var(--tx);m
 .mcard p{font-size:var(--fs-apoio);color:var(--dim);margin-top:6px;line-height:1.45}
 .mcard .mnum{font-size:var(--fs-num);font-weight:650;font-variant-numeric:tabular-nums;margin-top:6px}
 .mcard .mbar{margin-top:auto;padding-top:12px}
-.scard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 18px}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:16px var(--gut)}
 .scard b{font-size:var(--fs-corpo);font-weight:600;display:block;margin-bottom:5px}
 .scard p{font-size:var(--fs-apoio);color:var(--dim)}
 .tag{font-size:var(--fs-mini);font-weight:600;line-height:16px;height:18px;display:inline-flex;align-items:center;
@@ -289,7 +289,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .hdot.on svg{stroke:#0d0d0d}
 .hdot:disabled{opacity:.3;cursor:default;pointer-events:none}
 
-.aval{display:flex;flex-direction:column;gap:12px;padding:16px 18px}
+.aval{display:flex;flex-direction:column;gap:12px;padding:16px var(--gut)}
 .avalLin{display:grid;grid-template-columns:130px 1fr 34px;gap:14px;align-items:center;font-size:var(--fs-corpo)}
 .avalLin .n{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
 .avalLin.baixa .n{color:var(--run)}
@@ -310,7 +310,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .campo input:focus,.campo textarea:focus{border-color:var(--w3)}
 :root.claro .campo input,:root.claro .campo textarea{border-color:rgba(0,0,0,.13)}
 
-.marco{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);margin-bottom:14px;overflow:hidden}
+.marco{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);margin-bottom:var(--gap-empilhado);overflow:hidden}
 .marco.corrente{border-color:var(--w14)}
 .marco .mcab{padding:14px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
 .marco .mcab b{font-size:var(--fs-corpo);font-weight:600}
@@ -337,7 +337,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 @media(max-width:720px){.plGrade{grid-template-columns:repeat(2,minmax(0,1fr))}.plCard:nth-child(3n){border-right:1px solid var(--line)}.plCard:nth-child(2n){border-right:none}}
 @media(max-width:440px){.plGrade{grid-template-columns:1fr}.plCard,.plCard:nth-child(2n),.plCard:nth-child(3n){border-right:none}}
 
-.frente{border:1px solid var(--line);border-radius:var(--r-card);margin-bottom:14px;overflow:hidden;background:var(--card)}
+.frente{border:1px solid var(--line);border-radius:var(--r-card);margin-bottom:var(--gap-empilhado);overflow:hidden;background:var(--card)}
 .frente.ativa{border-color:var(--w14)}
 .frente .fcab{padding:14px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
 .frente .fcab .fn{font-size:var(--fs-mini);color:var(--dim);border:1px solid var(--line);border-radius:var(--r-pill);
@@ -358,8 +358,8 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .vazio{display:flex;flex-direction:column;align-items:center;gap:6px;padding:44px 20px;color:var(--dim);text-align:center}
 .vazio b{font-size:var(--fs-corpo);font-weight:500;color:var(--tx)}
 .vazio span{font-size:var(--fs-apoio)}
-.fnVazio{box-sizing:border-box;min-height:50px;padding:10px 18px;justify-content:center;flex:1}
-.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-sec)}
+.fnVazio{box-sizing:border-box;min-height:50px;padding:10px var(--gut);justify-content:center;flex:1}
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-cards)}
 
 .heroConstel{position:absolute;right:34px;top:50%;width:252px;height:230px;transform:translateY(-50%);margin-top:14px;pointer-events:none;overflow:visible}
 .heroConstel .csPop{transform-box:fill-box;transform-origin:center;animation:csPop .5s cubic-bezier(.16,1,.3,1) both}
@@ -491,7 +491,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .bCard:has(.bPg){border-color:var(--w22)}
 .bVazio{grid-column:1/-1}
 
-.habCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:10px;margin-bottom:24px}
+.habCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:var(--gap-cards);margin-bottom:var(--gap-empilhado)}
 .habCard{border:1px solid var(--line);border-radius:var(--r-card);padding:12px 12px 14px;background:var(--card);
   display:flex;flex-direction:column;gap:8px;transition:border-color .12s}
 .habCard.hj{border-color:rgba(63,185,80,.55);background:var(--w03);box-shadow:0 0 0 1px rgba(63,185,80,.28)}
@@ -518,7 +518,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .hcPct .barra{flex:1;height:3px}
 .hcPct span{color:var(--dim)}
 
-.nfHero{background:var(--card);border:1px solid var(--w14);border-radius:var(--r-card);padding:22px 24px;margin-bottom:24px;
+.nfHero{background:var(--card);border:1px solid var(--w14);border-radius:var(--r-card);padding:22px var(--gut);margin-bottom:var(--gap-empilhado);
   display:flex;align-items:center;gap:36px;flex-wrap:wrap;position:relative}
 .nfNum{display:flex;flex-direction:column;flex:none}
 .nfNum b{font-size:58px;font-weight:650;letter-spacing:-.04em;line-height:.92;font-variant-numeric:tabular-nums;color:var(--tx)}
@@ -553,7 +553,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .jornAtual b{font-size:var(--fs-h3);font-weight:600;color:var(--ok)}
 .jornAtual span{font-size:var(--fs-apoio);color:var(--dim);flex:1;min-width:200px}
 .jornAtual em{font-style:normal;font-size:var(--fs-apoio);color:var(--tx);font-variant-numeric:tabular-nums;white-space:nowrap}
-.fases{display:flex;gap:6px;padding:16px 18px;flex-wrap:wrap}
+.fases{display:flex;gap:6px;padding:16px var(--gut);flex-wrap:wrap}
 .faseCard{flex:1;min-width:96px;border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center;background:var(--w03)}
 .faseCard b{display:block;font-size:11.5px;font-weight:600}
 .faseCard span{font-size:9.5px;color:var(--dim);font-variant-numeric:tabular-nums}
@@ -586,7 +586,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
   font:13px "Plus Jakarta Sans",helvetica,sans-serif;padding:4px 0;margin-top:4px;outline:none}
 .dvAplicar input:focus{border-bottom-color:var(--w35)}
 .trilhaRefs{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:4px 18px 18px}
-.dvEstudo{margin-bottom:14px}
+.dvEstudo{margin-bottom:var(--gap-empilhado)}
 .dvEstudo summary{cursor:pointer;list-style:none;font-size:var(--fs-apoio);color:var(--dim);
   padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .dvEstudo summary::-webkit-details-marker{display:none}
@@ -600,13 +600,13 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .dvPergunta input{width:100%;background:none;border:none;border-bottom:1px solid var(--w14);color:var(--tx);
   font:13px "Plus Jakarta Sans",helvetica,sans-serif;padding:6px 0 4px;margin-top:8px;outline:none}
 .dvPergunta input:focus{border-bottom-color:var(--w35)}
-.nfMarcos{display:flex;gap:8px;flex-wrap:wrap;padding:16px 18px}
+.nfMarcos{display:flex;gap:8px;flex-wrap:wrap;padding:16px var(--gut)}
 .nfMarco{border:1px solid var(--line);border-radius:var(--r-pill);padding:5px 13px;font-size:var(--fs-apoio);
   color:var(--dim);display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
 .nfMarco.feito{color:var(--tx);border-color:rgba(63,185,80,.4)}
 .nfMarco.feito i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
 .nfMarco.agora{border-color:var(--w35);color:var(--tx)}
-.nfCitacao{border:1px solid var(--line);border-radius:var(--r-card);padding:20px 24px;margin-bottom:24px;max-width:720px;background:var(--card)}
+.nfCitacao{border:1px solid var(--line);border-radius:var(--r-card);padding:20px var(--gut);margin-bottom:var(--gap-empilhado);max-width:720px;background:var(--card)}
 .nfCitacao p{font-size:var(--fs-corpo);line-height:1.6;font-style:italic;color:var(--tx)}
 .nfCitacao p+p{margin-top:8px}
 .nfCitacao .fonte{display:block;font-style:normal;font-size:var(--fs-mini);letter-spacing:.09em;text-transform:uppercase;
@@ -624,7 +624,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .nfBts{display:flex;gap:8px;padding:14px 18px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
 .nfBts .dica{font-size:var(--fs-apoio);color:var(--dim);margin-left:auto}
 
-.dvHero{border:1px solid var(--w14);border-radius:var(--r-card);padding:26px 30px;margin-bottom:24px;background:var(--card)}
+.dvHero{border:1px solid var(--w14);border-radius:var(--r-card);padding:26px var(--gut);margin-bottom:var(--gap-empilhado);background:var(--card)}
 .dvHero .selo{font-size:var(--fs-mini);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
   border:1px solid var(--line);border-radius:var(--r-pill);padding:3px 10px;display:inline-flex;
   align-items:center;gap:6px;width:fit-content;margin-bottom:14px}
@@ -660,7 +660,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .dvHist time{font-size:var(--fs-apoio);color:var(--dim);flex:none;width:62px;font-variant-numeric:tabular-nums}
 .dvHist span{color:var(--dim);font-size:var(--fs-apoio);display:block;margin-top:2px}
 
-.trHoje{border:1px solid var(--w14);border-radius:var(--r-card);padding:26px 30px;margin-bottom:24px;
+.trHoje{border:1px solid var(--w14);border-radius:var(--r-card);padding:26px var(--gut);margin-bottom:var(--gap-empilhado);
   display:flex;gap:28px;align-items:center;flex-wrap:wrap;background:var(--card)}
 .trTexto{flex:1;min-width:230px}
 .trGrupo{font-size:var(--fs-hero);font-weight:600;margin:14px 0 4px}
@@ -686,7 +686,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .trEx{width:100%;padding-left:92px;padding-top:8px;padding-bottom:4px;display:flex;gap:7px;flex-wrap:wrap}
 .trEx .chip{cursor:default;color:var(--tx)}
 .trEx .trSeries{color:var(--ok);border-color:rgba(63,185,80,.4)}
-.trEsteira{padding:10px 18px;border-top:1px solid var(--line);font-size:var(--fs-apoio);color:var(--tx);background:var(--w03)}
+.trEsteira{padding:10px var(--gut);border-top:1px solid var(--line);font-size:var(--fs-apoio);color:var(--tx);background:var(--w03)}
 .trEsteira b{color:var(--ok)}
 .v4corpo{padding:18px 22px;display:flex;align-items:center;gap:24px;flex:1}
 .anelEst{width:104px;height:104px;flex:none}
@@ -750,7 +750,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .sonoAmanhaHora{font-size:30px;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--tx)}
 .sonoCabTitulo{display:flex;flex-direction:column;gap:2px;line-height:1.25}.sonoCabTitulo small{font-size:var(--fs-mini);font-weight:400;color:var(--dim)}
 .sonoRapidos{display:grid;grid-template-columns:repeat(2,162px);gap:12px;margin:24px 0 32px;justify-content:start}
-.sonoRapidos.dashSonoRapidos{grid-template-columns:repeat(4,138px);margin:0}
+.sonoRapidos.dashSonoRapidos{grid-template-columns:repeat(4,138px);margin:0;gap:var(--gap-cards)}
 .dashSonoRapidos .sonoRapido{width:138px}
 .sonoRapido{border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);width:162px;aspect-ratio:1;padding:14px;
   position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:var(--tx)}
@@ -778,13 +778,13 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .pvModal{background:var(--card);border:1px solid var(--w14);border-radius:12px;
   width:min(440px,92vw);overflow:hidden;animation:pvModalIn .16s ease}
 @keyframes pvModalIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.pvModalCorpo{padding:16px 18px}
+.pvModalCorpo{padding:16px var(--gut)}
 .pvModalBts{display:flex;justify-content:flex-end;gap:8px;padding:0 18px 16px}
 .pvModal select{width:100%;background:var(--buscaBg);border:1px solid var(--w25);border-radius:var(--r-item);
   color:var(--tx);font:13px "Plus Jakarta Sans",helvetica,sans-serif;padding:8px 10px;outline:none}
 .pvModal label{font-size:var(--fs-apoio);color:var(--dim);display:block;margin-bottom:4px}
 
-.pgCorpo{display:flex;align-items:center;gap:18px;padding:16px 18px 10px}
+.pgCorpo{display:flex;align-items:center;gap:18px;padding:16px var(--gut) 10px}
 .pgCorpo .l{display:block;font-size:var(--fs-mini);letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
 .pgCorpo b{font-size:30px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
 .pgCorpo small{font-size:13px;color:var(--dim);font-weight:500}
@@ -802,7 +802,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
   color:var(--tx);padding:7px 10px;font:12px "Plus Jakarta Sans",helvetica,sans-serif;outline:none}
 :root.claro .rgCampo input{border-color:rgba(0,0,0,.13)}
 
-.sosDet>summary.cab2{padding:16px 18px}
+.sosDet>summary.cab2{padding:16px var(--gut)}
 .mkGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 .mkCat{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 22px}
 .mkCat h3{font-size:var(--fs-mini);letter-spacing:.09em;text-transform:uppercase;color:var(--dim);font-weight:600;margin-bottom:12px}
@@ -840,7 +840,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .fnStat.destaque{background:var(--w03)}
 @media(max-width:900px){.fnStats{grid-template-columns:repeat(2,1fr)}
   .fnStat:nth-child(2){border-right:none}.fnStat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-.fnCatGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-bottom:24px}
+.fnCatGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:var(--gap-cards);margin-bottom:var(--gap-empilhado)}
 .fnCat{position:relative;border:1px solid var(--line);border-radius:var(--r-card);padding:14px 16px;background:var(--card)}
 .fnCat .catEd{position:absolute;top:10px;right:10px;border:none;background:none;color:var(--dim);
   font:500 10px "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;padding:3px 6px;
@@ -2942,10 +2942,10 @@ function vDash(){
     </div>
   </div>
   ${falhas.length&&!(E.dias[h]||{}).nota?`<div class="alerta"><div><b>Regra dos dois dias.</b> Falhou ontem e anteontem: ${falhas.map(esc).join(" · ")}.<span>Um dia é ruído. Dois seguidos pedem o motivo — escreva na Nota do dia (aba Hábitos) e este aviso sai.</span></div></div>`:""}
-  <div class="duas duasDash" style="margin-bottom:24px">
+  <div class="duas duasDash" style="margin-bottom:var(--gap-empilhado)">
     <div class="secao" style="margin-bottom:0">
       <div class="cab2">Agora<span class="nota">${new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</span></div>
-      <div style="padding:16px 18px">
+      <div style="padding:16px var(--gut)">
         <div style="display:flex;align-items:center;gap:10px"><span class="dot on"></span><b style="font-size:var(--fs-h3)">${esc(traduzUi(atual.t))}</b><span style="color:var(--dim);font-size:var(--fs-apoio);font-variant-numeric:tabular-nums">${atual.h}</span></div>
         <p style="color:var(--dim);font-size:var(--fs-apoio);margin:6px 0 0 17px">${esc(traduzUi(atual.d))}</p>
       </div>
@@ -2956,14 +2956,14 @@ function vDash(){
   <div class="mrow">
     ${E.metas.map((mt,i)=>{const mi=metaInfo(mt,i);return`<div class="mcard"><span class="l2">${esc(mt.n)}</span><b class="mnum">${mi.p}%</b>${mi.d?`<span class="l2" style="text-transform:none;letter-spacing:0">${mi.d}</span>`:""}<div class="mbar">${barra(mi.p,mi.p>0&&mi.p<100)}</div></div>`}).join("")}
   </div>
-  ${metaEditAberto?`<div class="secao" style="margin-bottom:24px"><div style="padding:6px 0">${Edit.lista({itens:E.metas,
+  ${metaEditAberto?`<div class="secao" style="margin-bottom:var(--gap-empilhado)"><div style="padding:6px 0">${Edit.lista({itens:E.metas,
       campos:[{k:"n",r:"Meta",largo:1,ph:"Ex.: Ler 12 livros"},{k:"p",r:"% concluído (as automáticas ignoram)",tipo:"number"}],
       aoMudar:m=>{E.metas.forEach(x=>{x.p=Math.max(0,Math.min(100,+x.p||0))});if(m)salvar();pintar()},add:"adicionar meta"})}</div></div>`:""}
   <div class="secTit">As três alavancas</div>
   <div class="mrow">
     ${alavancasDe().map((a,i)=>`<div class="mcard"><span class="l2">Alavanca 0${i+1}</span><b>${esc(traduzUi(a.t))}</b><p>${esc(traduzUi(a.d))}</p></div>`).join("")}
   </div>
-  <div class="${IDIOMA==="en"?"":"duas"}" style="margin-bottom:24px">
+  <div class="${IDIOMA==="en"?"":"duas"}" style="margin-bottom:var(--gap-empilhado)">
   <div class="secao pvFoldCard${E.preferencias?.cardsOcultos?.autoavaliacao?' pvRecolhido':''}" data-card="autoavaliacao" style="margin-bottom:0">
     <div class="cab2 pvCardHeader" data-cardheader><button class="pvCardToggle" data-cardtoggle="autoavaliacao" aria-controls="cardAutoavaliacao" aria-expanded="${!E.preferencias?.cardsOcultos?.autoavaliacao}" title="Mostrar ou ocultar autoavaliação">Autoavaliação</button><span class="nota">radar mensal · consistência diária</span></div>
     <div id="cardAutoavaliacao" class="radarCx" data-cardcorpo ${E.preferencias?.cardsOcultos?.autoavaliacao?'hidden':''}>
@@ -2981,7 +2981,7 @@ function vDash(){
   </div>
   ${IDIOMA==="en"?"":`<div class="secao pvFoldCard${E.preferencias?.cardsOcultos?.mantra?' pvRecolhido':''}" data-card="mantra" style="margin-bottom:0">
     <div class="cab2 pvCardHeader" data-cardheader><button class="pvCardToggle" data-cardtoggle="mantra" aria-controls="cardMantra" aria-expanded="${!E.preferencias?.cardsOcultos?.mantra}" title="Mostrar ou ocultar mantra">Mantra</button>${pvAudioBotao('/static/mantra-grana.mp3','mantra')}<span class="nota">todo dia, de preferência de manhã</span></div>
-    <div id="cardMantra" data-cardcorpo ${E.preferencias?.cardsOcultos?.mantra?'hidden':''} style="padding:16px 18px">
+    <div id="cardMantra" data-cardcorpo ${E.preferencias?.cardsOcultos?.mantra?'hidden':''} style="padding:16px var(--gut)">
       <p class="dvTexto" style="margin:0">"O dinheiro vem até mim de infinitas fontes e diversas bases, em quantidades cada vez maiores, e comigo fica para a construção da minha riqueza."</p>
     </div>
   </div>`}
@@ -2999,7 +2999,7 @@ function vHab(){
   const reg=regDia(h);
   return`
   <div class="cabecalho"><h1>Hábitos</h1>${pillsTopo()}</div>
-  <div class="sub" style="margin-bottom:24px">${fmtLonga(hoje()).replace(/^./,c=>c.toUpperCase())} — ${E.habitos.length} hábitos. Toque para marcar — ou fale no microfone.</div>
+  <div class="sub" style="margin-bottom:var(--gap-empilhado)">${fmtLonga(hoje()).replace(/^./,c=>c.toUpperCase())} — ${E.habitos.length} hábitos. Toque para marcar — ou fale no microfone.</div>
 
   ${avisoLocal()}
   ${falhas.length&&!(reg.nota||"").trim()?`<div class="alerta"><div><b>Regra dos dois dias.</b> Falhou ontem e anteontem: ${falhas.map(esc).join(" · ")}.<span>Escreva o motivo na nota abaixo — o aviso sai quando a nota existir.</span></div></div>`:""}
@@ -3021,10 +3021,10 @@ function vHab(){
         <div class="hcPct">${fut?"<span>·</span>":`<b>${pct}%</b>${barra(pct,pct>0&&pct<100)}`}</div>
       </div>`}).join("")}
   </div>
-  <div class="duas" style="margin-bottom:24px">
+  <div class="duas" style="margin-bottom:var(--gap-empilhado)">
     <div class="secao" style="margin-bottom:0">
       <div class="cab2">${tr("Ritual das","Evening ritual at")} ${(()=>{const R=rotinaAtual(),e=R.find(r=>/encerramento/i.test(r.t));return e?hTx(e.min):"21h"})()}<span class="salvoInd" id="salvoTarefa">✓ salvo</span></div>
-      <div style="padding:16px 18px" class="campo">
+      <div style="padding:16px var(--gut)" class="campo">
         <label>Tarefa mais difícil de amanhã (${fmtCurta(deIso(amanha))})</label>
         <input id="inTarefa" placeholder="Uma coisa só. A mais difícil." value="${esc(traduzUi(E.tarefas[amanha]||""))}">
         <p style="color:var(--dim);font-size:var(--fs-apoio);margin-top:8px">Aparece no Dashboard amanhã e é dona do seu primeiro bloco.</p>
@@ -3032,7 +3032,7 @@ function vHab(){
     </div>
     <div class="secao" style="margin-bottom:0">
       <div class="cab2">Nota do dia${(reg.nota||"").trim()?`<span class="nota">${1+(reg.nota.match(/ · /g)||[]).length} no diário hoje</span>`:""}</div>
-      <div style="padding:16px 18px" class="campo">
+      <div style="padding:16px var(--gut)" class="campo">
         <label>O que aconteceu — inclusive o motivo, se algo falhou dois dias seguidos</label>
         <textarea id="inNota" rows="3" style="resize:none" placeholder="Escreva e guarde — vai direto para o Diário."></textarea>
         <button class="bt" data-notaguardar="1" style="margin-top:10px">Guardar no diário</button>
@@ -3052,7 +3052,7 @@ function vHab(){
     </details>`})()}
   <div class="secao">
     <div class="cab2">Gráfico de acompanhamento<span class="nota">% dos hábitos cumpridos por dia</span></div>
-    <div style="padding:16px 18px 12px">${grafHabitos()}</div>
+    <div style="padding:16px var(--gut) 12px">${grafHabitos()}</div>
   </div>`}
 
 
@@ -3197,7 +3197,7 @@ function rotDirecao(){
     if(editDir===k)return`
     <div class="secao" style="margin-bottom:0">
       <div class="cab2">${tit}<span class="salvoInd" id="salvo${k}">✓ salvo</span></div>
-      <div style="padding:16px 18px" class="campo">
+      <div style="padding:16px var(--gut)" class="campo">
         <label>${dica}</label>
         <textarea id="in${k}" rows="8" placeholder="${vazio}">${esc(txt)}</textarea>
         <button class="bt" style="margin-top:12px" data-dirok="1">Pronto</button>
@@ -3206,7 +3206,7 @@ function rotDirecao(){
     return`
     <div class="secao" style="margin-bottom:0">
       <div class="cab2">${tit}<span class="nota">${nota}</span></div>
-      <div style="padding:16px 18px">
+      <div style="padding:16px var(--gut)">
         ${txt?`<p style="font-size:var(--fs-corpo);line-height:1.7;white-space:pre-wrap">${esc(txt)}</p>`
              :`<p style="color:var(--dim);font-size:var(--fs-corpo)">${vazio}</p>`}
         <button class="bt ghost" style="margin-top:16px" data-dir="${k}">${txt?"Editar":"Escrever"}</button>
@@ -3272,7 +3272,7 @@ function vMarcos(){
   const pesoDet=r.metaPeso?`meta ${String(r.metaPeso).replace(".",",")} kg`:"adicione uma pesagem";
   return`
   <div class="cabecalho"><h1>Minha conta</h1>${pillsTopo()}</div>
-  <div class="sub" style="margin-bottom:24px">Uma visão automática do que você está fazendo. Os números vêm dos seus registros no painel.</div>
+  <div class="sub" style="margin-bottom:var(--gap-empilhado)">Uma visão automática do que você está fazendo. Os números vêm dos seus registros no painel.</div>
   <div class="secao">
     <div class="plTopo"><div><span class="l">Resumo de ${mes}</span><h2>Seu mês até agora</h2><p>Seu progresso, registrado no dia a dia.</p></div><span class="tag verde">ATUALIZA SOZINHO</span></div>
     <div class="plGrade">
@@ -3364,7 +3364,7 @@ function vEstudo(){
   const lendo=bib.filter(b=>b.status==="lendo");
   return`
   <div class="cabecalho"><h1>Leitura</h1>${pillsTopo()}</div>
-  <div class="sub" style="margin-bottom:22px">${bib.length} livros na sua biblioteca. Dez páginas por dia, um livro por vez.</div>
+  <div class="sub">${bib.length} livros na sua biblioteca. Dez páginas por dia, um livro por vez.</div>
   ${lendo.length?`<div class="mrow" style="margin-bottom:26px">${lendo.map(b=>{
     const p=Math.min(pg[b.id]||0,b.pgs),pct=Math.round(p/b.pgs*100),falta=Math.max(0,b.pgs-p);
     return`<div class="mcard"><span class="l2">Lendo agora</span><b>${esc(b.t)}</b>
@@ -3410,7 +3410,7 @@ function vEstudo(){
     const f=E.trilha.feitos,atual=TRILHA_TEMAS.findIndex((_,i)=>!f.includes(i));
     return`<details class="secao sosDet" style="margin-top:24px" data-dettrilha="1" ${trilhaEstAberta?"open":""}>
     <summary class="cab2" style="cursor:pointer;list-style:none">Trilha de estudo<span class="nota">toque para abrir · ${f.length} / ${TRILHA_TEMAS.length} · um por semana</span></summary>
-    ${atual>=0?`<div style="padding:16px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    ${atual>=0?`<div style="padding:16px var(--gut);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
       <span style="font-size:var(--fs-mini);letter-spacing:.09em;text-transform:uppercase;color:var(--dim)">${tr("Tema da semana","Topic of the week")} · ${esc(traduzUi(TRILHA_TEMAS[atual][0]))}</span>
       <div style="font-size:var(--fs-h3);font-weight:600;margin:6px 0 10px">${esc(TRILHA_TEMAS[atual][1])}</div>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
@@ -3671,7 +3671,7 @@ function vNofap(){
   <div class="cabecalho"><h1>NoFap</h1>${pillsTopo()}</div>
   <div class="sub" style="margin-bottom:24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">${NOME_MES[INICIO.getMonth()].replace(/^./,c=>c.toUpperCase())} é o mês do reboot — 90 dias, um recomeço só.
     <span class="chip" style="cursor:default;height:26px;padding:0 12px;font-size:11px;color:var(--ok);border-color:rgba(63,185,80,.35)">${NF_FRASES[Math.max(0,dias)%NF_FRASES.length]}</span></div>
-  <div class="duas" style="margin-bottom:24px">
+  <div class="duas" style="margin-bottom:var(--gap-empilhado)">
     <div class="nfHero" style="margin-bottom:0">
       <div class="nfNum"><b>${dias}</b><span>${dias===1?"dia":"dias"} · desde ${fmtCurta(ini)}</span></div>
       <div class="nfLado">
@@ -3710,10 +3710,10 @@ function vNofap(){
     </div>
 
   </div>
-  <div class="duas" style="margin-bottom:24px;align-items:stretch">
+  <div class="duas" style="margin-bottom:var(--gap-empilhado);align-items:stretch">
     <div class="secao" style="margin-bottom:0">
       <div class="cab2">Nota do dia${nf.transmutacao[hojeIso()]?`<span class="nota">já tem registro hoje</span>`:""}</div>
-      <div style="padding:16px 18px" class="campo">
+      <div style="padding:16px var(--gut)" class="campo">
         <label>Para onde a energia foi hoje — treino, vídeo, oração, o que for</label>
         <textarea id="inNfDiario" rows="2" style="resize:none" placeholder="Escreva e guarde — vira o Diário do reboot."></textarea>
         <button class="bt" data-nfguardar="1" style="margin-top:10px">Guardar no diário</button>
@@ -3896,13 +3896,13 @@ function vDevocional(){
 
   return`
   <div class="cabecalho"><h1>Devocional</h1>${pillsTopo()}</div>
-  <div class="sub" style="margin-bottom:14px">“De manhã ouvirás a minha voz, ó Senhor; de manhã me apresentarei a ti, e vigiarei.” — Salmo 5:3</div>
+  <div class="sub">“De manhã ouvirás a minha voz, ó Senhor; de manhã me apresentarei a ti, e vigiarei.” — Salmo 5:3</div>
   <div style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap">
     <span class="tpill"><i class="${st>0?"on":""}"></i>${st} ${st===1?"dia seguido":"dias seguidos"}</span>
   </div>
   ${IDIOMA==="en"?"":`<div class="secao pvOracaoCard" style="border-color:var(--w14)">
     <div class="cab2 pvOracaoCab"><button class="pvOracaoToggle" data-oracaotoggle aria-controls="oracaoTexto" aria-expanded="${!E.preferencias?.oracaoOculta}" title="Mostrar ou ocultar oração">Oração da manhã</button>${pvAudioBotao('/static/mantra.mp3','oração')}<span class="nota">para decorar — diga ao acordar</span></div>
-    <div id="oracaoTexto" ${E.preferencias?.oracaoOculta?'hidden':''} style="padding:16px 18px;max-width:640px">
+    <div id="oracaoTexto" ${E.preferencias?.oracaoOculta?'hidden':''} style="padding:16px var(--gut);max-width:640px">
       <p class="dvTexto" style="margin:0">Pai, a ti rendo graças, porque o Senhor é bom e sempre me ouve. Obrigado por mais um dia. Conecto o meu espírito no Seu Espírito; meu espírito guia a minha alma; a minha alma governa sobre todas as energias que existem abaixo do céu e governa o meu corpo; o meu corpo foi chamado para obedecer e desfrutar todo o propósito. Eu te agradeço por hoje.</p>
     </div>
   </div>`}
@@ -3944,7 +3944,7 @@ function vDevocional(){
       <button class="bt ghost" data-lercap="${esc(s[1])}">Abrir</button>
       <button class="bt ghost" data-favsalmo="${s[0]}">Remover</button></div>`).join("")}
   </details>`:""}
-  <div class="duas" style="margin-bottom:24px">
+  <div class="duas" style="margin-bottom:var(--gap-empilhado)">
     <div style="display:flex;flex-direction:column;gap:24px">
     <div class="secao dvBaixo" style="margin-bottom:0">
       <div class="cab2" style="gap:8px">🎧 Ambiente
@@ -3974,7 +3974,7 @@ function vTreino(){
   const st=streakHabito("treino");
   return`
   <div class="cabecalho"><h1>Treino</h1>${pillsTopo()}</div>
-  <div class="sub" style="margin-bottom:22px">${(()=>{const ds=(E.perfil?.treinoDias||[1,3,5]).filter(d=>d>=1&&d<=6);
+  <div class="sub">${(()=>{const ds=(E.perfil?.treinoDias||[1,3,5]).filter(d=>d>=1&&d<=6);
     if(IDIOMA==="en")return ds.length?`Strength training on ${ds.map(d=>["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][d]).join(", ")} — focus and recovery. Cardio on other days: 30 min (20 minimum).`:"Daily cardio: 30 min (20 minimum). Choose your strength training days in the plan below.";
     return ds.length?`Força ${ds.map(d=>DIA_SEMANA_N[d]).join(", ")} — foco e descanso. Cardio nos outros dias: 30 min (mínimo 20).`
       :"Cardio todo dia: 30 min (mínimo 20). Marque seus dias de força na ficha abaixo."})()}</div>
@@ -4014,7 +4014,7 @@ function vTreino(){
       spark=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
         <polyline points="${ult.map((p,i)=>X(i).toFixed(1)+","+Y(p.kg).toFixed(1)).join(" ")}" fill="none" stroke="var(--ok)" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
         <circle cx="${X(ult.length-1).toFixed(1)}" cy="${Y(atual).toFixed(1)}" r="2.5" fill="var(--ok)"/></svg>`}
-    return`<div class="duas" style="margin-bottom:24px">
+    return`<div class="duas" style="margin-bottom:var(--gap-empilhado)">
     <div class="secao" style="margin-bottom:0">
       <div class="cab2">Progresso corporal<button class="bt ghost" data-pesonovo="1" style="margin-left:12px;font-size:10px;padding:4px 10px">+ pesagem</button></div>
       <div class="pgCorpo">
@@ -4081,7 +4081,7 @@ function vTreino(){
   </details>`})()}
   <details class="secao sosDet">
     <summary class="cab2" style="cursor:pointer;list-style:none">Longevidade — a lição das lagostas<span class="nota">toque para abrir · telômeros e estresse oxidativo</span></summary>
-    <div style="padding:16px 18px;max-width:680px">
+    <div style="padding:16px var(--gut);max-width:680px">
       <p style="font-size:var(--fs-corpo);line-height:1.55;color:var(--tx)">Lagostas mantêm a enzima <b>telomerase</b> ativa a vida inteira — os telômeros (as pontas protetoras dos cromossomos, que encurtam a cada divisão celular) seguem longos, e elas vivem 100–150 anos. No humano, o que mais acelera esse encurtamento não é só o tempo: é o <b>estresse oxidativo</b>, alimentado por estresse emocional crônico (excesso de cortisol e adrenalina) e toxinas, gerando inflamação e envelhecimento precoce.</p>
       <p style="font-size:var(--fs-apoio);color:var(--dim);margin-top:10px">Estudos associam meditação, redução de estresse e bons hábitos à manutenção dos telômeros e à atividade da telomerase.</p>
     </div>
@@ -4131,7 +4131,7 @@ function vFinancas(){
     "a liberdade financeira começa quando a sobra vira hábito."];
   return`
   <div class="cabecalho"><h1>Finanças</h1>${pillsTopo()}</div>
-  <div class="sub" style="margin-bottom:22px">${IDIOMA==="en"?`${mesNome} ${hoje().getFullYear()}`:`${mesNome} de ${hoje().getFullYear()}`} — ${frases[Math.floor(Math.random()*frases.length)]}</div>
+  <div class="sub">${IDIOMA==="en"?`${mesNome} ${hoje().getFullYear()}`:`${mesNome} de ${hoje().getFullYear()}`} — ${frases[Math.floor(Math.random()*frases.length)]}</div>
   ${(()=>{const saiu=totalFixos+despesas,res=receitas-saiu;
     const nv=doMes.filter(t=>t.tipo==="despesa").length;
     return`<div class="fnStats">
@@ -4203,7 +4203,7 @@ function vFinancas(){
     ${E.financas.contas.map((c,i)=>`<div class="fnTx" data-contaedit="${i}" style="cursor:pointer" title="${tr("Toque para editar o saldo","Tap to edit balance")}"><b>${esc(c.n)}${c.usd?`<span class="s3" style="font-weight:400">US$ ${c.usd.toLocaleString(IDIOMA==="en"?"en-US":"pt-BR")} · ${tr("câmbio","exchange rate")} ${String(c.cotacao).replace(".",IDIOMA==="en"?".":",")}</span>`:""}</b><span class="v">${fmtR(c.saldo||0)}</span></div>`).join("")}
     ${(()=>{const éGrana=x=>/R\$\s*\d|\d\s*(mil|k)\b/i.test(x.n||"");
       const md=E.metas.find((x,ix)=>éGrana(x)&&metaCategoria(x,ix)==="patrimonio")||E.metas.find(éGrana);if(!md)return"";
-      const mi=metaInfo(md,E.metas.indexOf(md));return`<div style="padding:10px 18px 14px">
+      const mi=metaInfo(md,E.metas.indexOf(md));return`<div style="padding:10px var(--gut) 14px">
       <div style="font-size:11px;color:var(--dim);margin-bottom:6px">${esc(md.n)} · <b style="color:var(--tx)">${mi.p}%</b></div>
       ${barra(mi.p,true)}</div>`})()}
   </div>
@@ -4323,7 +4323,7 @@ function vSaude(){
 
   return`
   <div class="cabecalho"><h1>Saúde</h1>${pillsTopo()}</div>
-  <div class="sub" style="margin-bottom:22px">${IDIOMA==="en"?`${JEJUM_META}-hour fast, with an 8-hour eating window closing at dinner (${hTx(jantarMin())}). One tap when you eat.`:`Jejum de ${JEJUM_META}h, janela de 8h fechando no jantar (${hTx(jantarMin())}). Um clique quando comer.`}</div>
+  <div class="sub">${IDIOMA==="en"?`${JEJUM_META}-hour fast, with an 8-hour eating window closing at dinner (${hTx(jantarMin())}). One tap when you eat.`:`Jejum de ${JEJUM_META}h, janela de 8h fechando no jantar (${hTx(jantarMin())}). Um clique quando comer.`}</div>
 
   <div class="trHoje">
     <div class="trTexto">
@@ -4432,7 +4432,7 @@ function vSaude(){
   </details>
   <details class="secao sosDet" data-estudoautofagia="1">
     <summary class="cab2" style="cursor:pointer;list-style:none">Autofagia — a reciclagem das células<span class="nota">toque para abrir · ciência e jejum</span></summary>
-    <div style="padding:16px 18px;max-width:680px">
+    <div style="padding:16px var(--gut);max-width:680px">
       <p style="font-size:var(--fs-corpo);line-height:1.55;color:var(--tx)">${IDIOMA==="en"?'<b>Autophagy</b> is the cell\'s internal recycling system: structures called <b>lysosomes</b> break down components and reuse their materials. This supports cell maintenance and adaptation when nutrients are scarce. Fasting may influence it, but <b>there is no universal time when autophagy switches on</b>, nor proof of rejuvenation for that reason.':'A <b>autofagia</b> é a reciclagem interna das células: estruturas chamadas <b>lisossomos</b> decompõem componentes e reaproveitam seus materiais. Esse processo ajuda na manutenção celular e na adaptação à falta de nutrientes. O jejum pode influenciá-lo, mas <b>não existe um horário universal para “ativar” a autofagia</b> — nem comprovação de rejuvenescimento por esse motivo.'}</p>
       <p style="font-size:var(--fs-apoio);color:var(--dim);margin-top:10px">${tr("Os estudos em humanos ainda são limitados. O contador mede tempo sem comer, não autofagia; não prolongue o jejum para tentar ativá-la.","Human studies are still limited. The counter measures time without food, not autophagy; do not extend your fast to try to activate it.")}</p>
       <p style="font-size:var(--fs-apoio);color:var(--dim);margin-top:10px">${tr("Fontes","Sources")}: <a href="https://www.nobelprize.org/prizes/medicine/2016/press-release/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Nobel · 2016</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40345145/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">${tr("Estudo em humanos","Human study")} · 2025</a> · <a href="https://www.nia.nih.gov/news/calorie-restriction-and-fasting-diets-what-do-we-know" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">NIH · ${tr("cuidados","guidance")}</a></p>
@@ -4528,9 +4528,9 @@ function vSono(){
   const jornadaAt=jornada.findIndex(x=>!x[3]);
 
   return`<div class="cabecalho"><h1>Sono</h1>${pillsTopo()}</div>
-  <div class="sub" style="margin-bottom:28px">${rast?`Rastreamento iniciado às ${rast.hora||agoraHHMM()}. Toque em “Acordei agora” quando levantar.`:`Sua janela de sono começa às ${sonoHoraAdd(meta.dormir,-45)}. Hoje, o melhor ajuste é iniciar a desaceleração 45 minutos antes.`}</div>
+  <div class="sub">${rast?`Rastreamento iniciado às ${rast.hora||agoraHHMM()}. Toque em “Acordei agora” quando levantar.`:`Sua janela de sono começa às ${sonoHoraAdd(meta.dormir,-45)}. Hoje, o melhor ajuste é iniciar a desaceleração 45 minutos antes.`}</div>
 
-  <div class="trHoje" style="margin-bottom:28px">
+  <div class="trHoje" style="margin-bottom:var(--gap-empilhado)">
     <div class="trTexto"><span class="selo"><i style="background:var(--ok)"></i>${rast?"Sono em andamento":"Amanhã"}</span>
       <div class="trGrupo">${rast?"Medindo seu sono":"Janela ideal para acordar"}</div>
       <p id="sonoRastreioSub" style="font-size:var(--fs-apoio);color:var(--dim);margin:2px 0 0">${rast?`Começou às ${rast.hora||"—"} · ${sonoDurTx(rastMin)} decorridas`:`Entre ${janelaIni} e ${meta.acordar} · dormir às ${meta.dormir}`}</p>
@@ -4551,7 +4551,7 @@ function vSono(){
       <div class="sonoMetrica"><span>Acordou</span><b>${ult.acordou||"—"}</b><i>${ult.acordou&&hm2min(ult.acordou)>=hm2min(janelaIni)&&hm2min(ult.acordou)<=hm2min(meta.acordar)?tr("dentro da janela","within the window"):tr("compare com a janela","compare with the window")}</i></div>
       <div class="sonoMetrica"><span>Humor ao acordar</span><b>${sonoQualTx(ult.qualidade)}</b><i>percepção pessoal</i></div></div></div>`:""}
 
-  <div class="duas" style="margin-bottom:28px;align-items:stretch">
+  <div class="duas" style="margin-bottom:var(--gap-empilhado);align-items:stretch">
     <div class="secao" style="margin-bottom:0"><div class="cab2">${tr("Relatório da semana","Weekly report")}<span class="nota">${IDIOMA==="en"?`${comDur.length} of 7 nights · tap a day to edit`:`${comDur.length} de 7 noites · toque em um dia para editar`}</span></div>
       <div class="sonoSemana">${semana.map((x,i)=>`<button type="button" class="sonoDia ${x.dia===hojeIso()?"hj":""}" data-sono-dia="${x.dia}" ${x.dia>hojeIso()?"disabled":""} title="${x.n?`${tr("Editar sono","Edit sleep")} · ${x.n.dormiu||"—"}–${x.n.acordou||"—"}`:tr("Registrar sono","Record sleep")}" aria-label="${x.n?(IDIOMA==="en"?`Edit ${nomes[i]} sleep: fell asleep ${x.n.dormiu||"not provided"}, woke up ${x.n.acordou||"not provided"}`:`Editar sono de ${nomes[i]}: dormiu ${x.n.dormiu||"não informado"}, acordou ${x.n.acordou||"não informado"}`):(IDIOMA==="en"?`Record ${nomes[i]} sleep`:`Registrar sono de ${nomes[i]}`)}"><div class="sonoBarra"><i style="height:${x.dur!=null?Math.min(100,x.dur/600*100):0}%"></i></div><b>${nomes[i]}</b></button>`).join("")}</div>
     </div>
