@@ -783,7 +783,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .sonoAmanhaHora{font-size:30px;font-weight:600;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--tx)}
 .sonoCabTitulo{display:flex;flex-direction:column;gap:2px;line-height:1.25}.sonoCabTitulo small{font-size:var(--fs-mini);font-weight:400;color:var(--dim)}
 .sonoRapidos{display:grid;grid-template-columns:repeat(2,162px);gap:12px;margin:24px 0 32px;justify-content:start}
-.sonoRapidos.dashSonoRapidos{grid-template-columns:repeat(4,138px);margin:0;gap:var(--gap-cards)}
+.sonoRapidos.dashSonoRapidos{grid-template-columns:repeat(2,138px);margin:0;gap:var(--gap-cards)}
 .dashSonoRapidos .sonoRapido{width:138px}
 .sonoRapido{border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);width:162px;aspect-ratio:1;padding:14px;
   position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:var(--tx)}
@@ -802,7 +802,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 @media(max-width:820px){.sonoGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sonoMetrica:nth-child(2){border-right:none}.sonoMetrica:nth-child(-n+2){border-bottom:1px solid var(--line)}.sonoForm{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.sonoRapidos{grid-template-columns:repeat(2,162px);gap:10px}.sonoRapido{width:162px}}
 @media(max-width:640px){.sonoResumoGrid{grid-template-columns:repeat(2,minmax(0,1fr));height:auto}.sonoResumoGrid .sonoMetrica:nth-child(2){border-right:0}.sonoResumoGrid .sonoMetrica:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-@media(max-width:1000px){.duas.duasDash{grid-template-columns:1fr}.lembItem span{white-space:normal}.sonoRapidos.dashSonoRapidos{grid-template-columns:repeat(4,138px)}}
+@media(max-width:1000px){.duas.duasDash{grid-template-columns:1fr}.lembItem span{white-space:normal}.sonoRapidos.dashSonoRapidos{grid-template-columns:repeat(2,138px)}}
 @media(max-width:620px){.sonoRapidos.dashSonoRapidos{grid-template-columns:repeat(2,138px)}}
 @media(max-width:390px){.sonoRapidos{grid-template-columns:repeat(2,minmax(0,1fr))}.sonoRapido,.dashSonoRapidos .sonoRapido{width:100%}}
 @media(max-width:540px){.sonoGrid{grid-template-columns:1fr}.sonoMetrica{border-right:none;border-bottom:1px solid var(--line)}.sonoMetrica:last-child{border-bottom:none}.sonoForm{grid-template-columns:1fr}.sonoForm .sonoFormLargo{grid-column:auto}.sonoSemana{gap:5px}.sonoAmanha{align-items:flex-start;flex-direction:column;gap:14px}.sonoAmanhaHora{font-size:26px}.sonoRapidoValor{font-size:27px}.sonoRapidoSub{max-width:64%;font-size:9px}}
@@ -2119,7 +2119,7 @@ function abrirModal({titulo,nota="",placeholder="",valor="",aoSalvar}){
 function abrirModalInfo(titulo,conteudo){
   document.querySelector(".pvModalOv")?.remove();
   const ov=document.createElement("div");ov.className="pvModalOv";
-  ov.innerHTML=`<div class="pvModal"><div class="cab2">${esc(titulo)}</div><div class="pvModalCorpo contaInfo">${conteudo}</div><div class="pvModalBts"><button class="bt" data-mcancela>Entendi</button></div></div>`;
+  ov.innerHTML=`<div class="pvModal"><div class="cab2">${esc(titulo)}</div><div class="pvModalCorpo contaInfo">${conteudo}</div><div class="pvModalBts"><button class="bt" data-mcancela>${tr("Entendi","Got it")}</button></div></div>`;
   const fechar=()=>ov.remove();
   ov.addEventListener("click",e=>{if(e.target===ov||e.target.closest("[data-mcancela]"))fechar()});
   ov.addEventListener("keydown",e=>{if(e.key==="Escape")fechar()});
@@ -2154,6 +2154,9 @@ function confeteNoCard(s){
    ordem e a lista sobe, deixando a mais recente no alto com o ponto verde.
    Ao publicar algo novo, acrescente no fim e apague a primeira. */
 const NOVIDADES=[
+ {d:"18 set",t:"Lembretes no Dashboard",p:"Card ao lado do Agora: escreva no + e, se quiser, marque a hora em um toque (+1h, +3h, hoje 20h, amanhã 9h). A lista rola dentro do card."},
+ {d:"18 set",t:"Uma régua só de espaçamento",p:"16 entre cards lado a lado, 24 para o de baixo, 24 dentro. Os textos de cada tela começam na mesma coluna."},
+ {d:"18 set",t:"Dashboard e menu mais leves",p:"Luz do dia e Qualidade do sono saíram do Dashboard, e Notas saiu da lateral — as anotações vivem no card de Lembretes."},
  {d:"17 set",t:"Cadastro confirmado por código",p:"Ao criar a conta chega um código de 6 dígitos no seu e-mail — é só digitar e o painel abre, sem precisar clicar em link. Depois vem um e-mail de boas-vindas."},
  {d:"05 set",t:"Biblioteca com os seus PDFs",p:"Seis livros para começar, capa por link e o arquivo do livro guardado privado na sua conta."},
  {d:"05 set",t:"Hábitos, promessas e metas editáveis",p:"O questionário deixou de ser a última palavra: dá para acrescentar, renomear e apagar quando quiser."},
@@ -2182,13 +2185,26 @@ function novData(d){
  const mes=NOV_MES[m[1]||m[4]],dia=+(m[2]||m[3]);
  return (mes===undefined||!dia)?0:new Date(2026,mes,dia).getTime();
 }
+const NOVIDADES_EN=[
+ {d:"Sep 18",t:"Reminders on the Dashboard",p:"A card next to Now: tap + to write, and set the time in one tap (+1h, +3h, tonight 8pm, tomorrow 9am). The list scrolls inside the card."},
+ {d:"Sep 18",t:"One spacing rule across the panel",p:"A single scale: 16 between side-by-side cards, 24 below, 24 inside. Every screen now starts its text on the same column."},
+ {d:"Sep 18",t:"A lighter Dashboard and menu",p:"Daylight and Sleep quality left the Dashboard, and Notes left the sidebar — notes live in the Reminders card now."},
+ {d:"Sep 17",t:"Sign-up confirmed by code",p:"A 6-digit code arrives in your e-mail when you create the account — type it and the panel opens, no link to click. A welcome e-mail follows."},
+ {d:"Sep 08",t:"Updates flagged, upgrades in silence",p:"The green dot marks unread updates. New versions load on their own while the panel is idle, never interrupting editing or audio."},
+ {d:"Sep 08",t:"Compact studies and cards",p:"Autophagy study in Health. Prayer, Mantra and Self-assessment collapse in one click, keeping players next to their titles."},
+ {d:"Sep 08",t:"Cleaner Routine, quieter reminders",p:"History sits below the blocks, reminders appear on hover, and alerts are compact — with the time, a link to the block and a snooze option."},
+ {d:"Sep 08",t:"A living constellation",p:"Habit stars appear one by one, the habit you just checked pulses, and a full day makes the sky breathe."},
+ {d:"Sep 06",t:"Confetti when the day closes",p:"Checked the last habit left? The day card bursts into confetti. Unchecking sets off nothing."},
+ {d:"Sep 06",t:"Profile photo",p:"Upload yours in Settings → Account. It shows in the sidebar and the menu, and only you can see it."},
+ {d:"Sep 05",t:"A library with your PDFs",p:"Six books to start, cover by link, and the book file kept private in your account."},
+ {d:"Sep 05",t:"Editable habits, promises and goals",p:"The questionnaire is no longer the last word: add, rename and delete whenever you want."}];
 function novidadesHTML(){
- return`<ol class="novTl">${[...NOVIDADES].sort((a,b)=>novData(b.d)-novData(a.d)).slice(0,5).map((n,i)=>
+ return`<ol class="novTl">${[...(IDIOMA==='en'?NOVIDADES_EN:NOVIDADES)].sort((a,b)=>novData(b.d)-novData(a.d)).slice(0,5).map((n,i)=>
   `<li style="animation-delay:${i*110}ms"><span class="novPt"></span>
     <div class="novTopo"><b>${esc(n.t)}</b><time>${esc(n.d)}</time></div>
     <p>${esc(n.p)}</p></li>`).join("")}</ol>`}
 function ajudaHTML(){
- return`<p>Ficou com dúvida em alguma parte do painel, achou um erro ou quer pedir algo específico? Escreva contando o que você tentou fazer e em que tela — assim a resposta vai direto ao ponto.</p>
+ return`<p>${tr("Ficou com dúvida em alguma parte do painel, achou um erro ou quer pedir algo específico? Escreva contando o que você tentou fazer e em que tela — assim a resposta vai direto ao ponto.","Stuck somewhere in the panel, found a bug, or want to ask for something specific? Write telling us what you were trying to do and on which screen — that way the answer goes straight to the point.")}</p>
   <a class="ajudaMail" href="mailto:${EMAIL_CONTATO}"><i></i>${EMAIL_CONTATO}</a>`}
 
 
@@ -2953,8 +2969,7 @@ function sonoRapidosHTML(classeExtra=""){
     <div class="sonoRapido" data-sono-agua-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Água</div><div class="sonoRapidoValor">${aguaHoje>=1000?String(+(aguaHoje/1000).toFixed(2)).replace(".",","):aguaHoje}<small>${aguaHoje>=1000?"L":"ml"}</small></div>
       <button class="sonoMais" data-sono-agua-mais="1" aria-label="${tr("Adicionar","Add")} ${+meta.aguaDoseMl||200} ml">+ ${+meta.aguaDoseMl||200} ml</button>
       <div class="sonoNivel"><span>${Math.round(aguaPct)}%</span><i style="height:${aguaPct}%"></i></div></div>
-    ${classeExtra.includes("dashSonoRapidos")?`<div class="sonoRapido" data-luz-editar="1" role="button" tabindex="0"><div class="sonoRapidoTopo">Luz do dia</div><div class="sonoRapidoValor">${luzHoje}<small>min</small></div><button class="sonoMais" data-luz-mais="1" aria-label="${tr("Adicionar 5 minutos de luz do dia","Add 5 minutes of daylight")}">+ 5 min</button><div class="sonoNivel"><span>${Math.round(luzPct)}%</span><i style="height:${luzPct}%"></i></div></div>
-    <div class="sonoRapido" data-sono-foco="1" role="button" tabindex="0" aria-label="${tr("Ajustar qualidade do sono","Edit sleep quality")}"><div class="sonoRapidoTopo">Qualidade do sono</div><div class="sonoRapidoValor">${qualHoje==null?"—":qualHoje}<small>${qualHoje==null?"":"%"}</small></div><button class="sonoMais" data-sono-foco="1">${noiteAtual?tr("Ajustar","Adjust"):tr("Registrar","Record")}</button><div class="sonoNivel"><span>${qualHoje==null?"—":qualHoje+"%"}</span><i style="height:${qualHoje||0}%"></i></div></div>`:""}
+    
   </div>`}
 function atualizarSonoRapidos(){
   document.querySelectorAll(".sonoRapidos").forEach(el=>{
@@ -4896,8 +4911,8 @@ document.addEventListener("click",async ev=>{
       vista="config";ls.set("pvVista",vista);pintar();scrollTo({top:0,behavior:"smooth"})
     }else if(acaoConta.dataset.accountAction==="privacidade"){
       vista="privacidade";ls.set("pvVista",vista);pintar();scrollTo({top:0,behavior:"smooth"})
-    }else if(acaoConta.dataset.accountAction==="novidades"){abrirModalInfo("Novidades do painel",novidadesHTML());marcarNovidadesLidas()}
-    else if(acaoConta.dataset.accountAction==="ajuda")abrirModalInfo("Ajuda",ajudaHTML());
+    }else if(acaoConta.dataset.accountAction==="novidades"){abrirModalInfo(tr("Novidades do painel","What's new"),novidadesHTML());marcarNovidadesLidas()}
+    else if(acaoConta.dataset.accountAction==="ajuda")abrirModalInfo(tr("Ajuda","Help"),ajudaHTML());
     return}
   if(!menuConta.hidden&&!ev.target.closest("#account-menu")){menuConta.hidden=true;gatilhoConta.setAttribute("aria-expanded","false")}
   const recarregar=ev.target.closest("[data-recarregar]");
