@@ -905,7 +905,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .dvSplit{margin-bottom:24px}
 .dvSplit .dvHero{margin-bottom:0}
 /* Rota de fuga — botão-card entre a Nota do dia e a Energia direcionada */
-.nfComBotao{grid-template-columns:minmax(0,1fr) 168px minmax(0,1fr)}
+.nfComBotao{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 168px}
 .nfBtProto{margin-bottom:0;padding:var(--gut);display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:10px;text-align:center;color:var(--tx);font:inherit;cursor:pointer;
   transition:border-color .15s,background .15s}
@@ -3852,11 +3852,6 @@ function vNofap(){
         <button class="bt" data-nfguardar="1" style="margin-top:10px">Guardar no diário</button>
       </div>
     </div>
-    <button type="button" class="secao nfBtProto" data-protocolo="1" title="${tr('Abrir a rota de fuga','Open the escape route')}">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h8"/><path d="M11 12h10"/><path d="M18 9l3 3-3 3"/></svg>
-      <b>${tr("Rota de fuga","Escape route")}</b>
-      <span>${tr("quando a vontade bater","for when the urge hits")}</span>
-    </button>
     <div class="secao" style="margin-bottom:0;display:flex;flex-direction:column">
       <div class="cab2">Energia direcionada</div>
       <div class="v4corpo">
@@ -3879,6 +3874,11 @@ function vNofap(){
             <span>Energia sem destino vira ansiedade — escreva o de hoje.</span></div>`})()}
       </div>
     </div>
+    <button type="button" class="secao nfBtProto" data-protocolo="1" title="${tr('Abrir a rota de fuga','Open the escape route')}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h8"/><path d="M11 12h10"/><path d="M18 9l3 3-3 3"/></svg>
+      <b>${tr("Rota de fuga","Escape route")}</b>
+      <span>${tr("quando a vontade bater","for when the urge hits")}</span>
+    </button>
   </div>
   ${(()=>{
       const ds=Object.keys(nf.transmutacao).filter(s2=>(nf.transmutacao[s2]||"").trim()).sort().reverse().slice(0,30);
