@@ -650,6 +650,8 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .dvOracao{border-left:2px solid var(--ok);padding-left:14px;margin-bottom:18px;max-width:640px;
   font-size:var(--fs-corpo);color:var(--tx);font-style:italic;line-height:1.6}
 .dvBts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dvHero .dvBts{gap:6px}
+.dvHero .dvBts .bt{padding:5px 10px;font-size:11px}
 .dvEstagios{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
 .dvEst{border:1px solid var(--line);border-radius:var(--r-pill);padding:6px 14px;font-size:var(--fs-apoio);
   color:var(--dim);display:flex;align-items:center;gap:6px;cursor:pointer;transition:border-color .12s,color .12s}
@@ -902,6 +904,35 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 
 .dvSplit{margin-bottom:24px}
 .dvSplit .dvHero{margin-bottom:0}
+/* Rota de fuga — botão-card entre a Nota do dia e a Energia direcionada */
+.nfComBotao{grid-template-columns:minmax(0,1fr) 168px minmax(0,1fr)}
+.nfBtProto{margin-bottom:0;padding:var(--gut);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:10px;text-align:center;color:var(--tx);font:inherit;cursor:pointer;
+  transition:border-color .15s,background .15s}
+.nfBtProto:hover{border-color:var(--w25);background:var(--w03)}
+.nfBtProto svg{width:30px;height:30px;fill:none;stroke:var(--ok);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nfBtProto b{font-size:var(--fs-corpo);font-weight:600;line-height:1.35}
+.nfBtProto span{font-size:var(--fs-apoio);color:var(--dim);line-height:1.45}
+/* Aprofundando — página secundária do Devocional (mesmo padrão do "Só tenho 5 minutos") */
+.apHero{border:1px solid var(--w14);border-radius:var(--r-card);padding:16px var(--gut);
+  background:var(--card);margin-bottom:var(--gap-empilhado)}
+.apHero .selo{font-size:var(--fs-mini);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+  border:1px solid var(--line);border-radius:var(--r-pill);padding:3px 10px;display:inline-flex;
+  align-items:center;gap:6px;width:fit-content}
+.apHero .selo i{width:6px;height:6px;border-radius:50%;background:var(--ok);display:inline-block}
+.apTema{font-size:var(--fs-h2);font-weight:600;line-height:1.45;letter-spacing:-.2px;margin-top:8px;max-width:760px}
+.apFluxo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap-cards);
+  margin-bottom:var(--gap-empilhado)}
+.apPasso{position:relative;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);
+  padding:18px;animation:novSobe .42s cubic-bezier(.16,1,.3,1) both}
+.apPasso i{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;
+  background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok);font-size:12px;font-weight:700;font-style:normal;margin-bottom:12px}
+.apPasso b{display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--ok);margin-bottom:6px}
+.apPasso p{margin:0;font-size:var(--fs-corpo);line-height:1.65}
+.apPasso::after{content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);
+  color:var(--ok);font-size:14px}
+.apPasso:last-child::after{content:none}
+@media(max-width:900px){.apFluxo{grid-template-columns:1fr}.apPasso::after{content:none}}
 .dvSplit.aberto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-sec);align-items:stretch}
 .leitorCard{display:flex;flex-direction:column;height:0;min-height:100%;position:relative}
 .leitorCard .versos{flex:1;min-height:0;max-height:none}
@@ -2164,6 +2195,8 @@ function confeteNoCard(s){
    ordem e a lista sobe, deixando a mais recente no alto com o ponto verde.
    Ao publicar algo novo, acrescente no fim e apague a primeira. */
 const NOVIDADES=[
+ {d:"19 set",t:"Rota de fuga no NoFap",p:"Um botão ao lado da Nota do dia abre o protocolo de quando a vontade bate: o lema, o porquê, o por quem, os dois setups, o gatilho de saída, a mudança simbólica e as três regras."},
+ {d:"19 set",t:"Aprofundar no Devocional",p:"O botão Aprofundar no card do salmo abre uma página própria: o tema do dia em três passos — onde estamos, o que o salmo diz e o que ele pede hoje — mais os pontos de meditação, a pergunta e a oração."},
  {d:"18 set",t:"Lembretes no Dashboard",p:"Card ao lado do Agora: escreva no + e, se quiser, marque a hora em um toque (+1h, +3h, hoje 20h, amanhã 9h). A lista rola dentro do card."},
  {d:"18 set",t:"Uma régua só de espaçamento",p:"16 entre cards lado a lado, 24 para o de baixo, 24 dentro. Os textos de cada tela começam na mesma coluna."},
  {d:"18 set",t:"Dashboard e menu mais leves",p:"Luz do dia e Qualidade do sono saíram do Dashboard, e Notas saiu da lateral — as anotações vivem no card de Lembretes."},
@@ -2196,6 +2229,8 @@ function novData(d){
  return (mes===undefined||!dia)?0:new Date(2026,mes,dia).getTime();
 }
 const NOVIDADES_EN=[
+ {d:"Sep 19",t:"Escape route in NoFap",p:"A button next to the Daily note opens the protocol for when the urge hits: the motto, your why, who it is for, the two setups, the exit trigger, the symbolic shift and the three rules."},
+ {d:"Sep 19",t:"Go deeper in Devotional",p:"The Go deeper button on the psalm card opens its own page: today's theme in three steps — where we are, what the psalm says and what it asks today — plus the reflection points, the question and the prayer."},
  {d:"Sep 18",t:"Reminders on the Dashboard",p:"A card next to Now: tap + to write, and set the time in one tap (+1h, +3h, tonight 8pm, tomorrow 9am). The list scrolls inside the card."},
  {d:"Sep 18",t:"One spacing rule across the panel",p:"A single scale: 16 between side-by-side cards, 24 below, 24 inside. Every screen now starts its text on the same column."},
  {d:"Sep 18",t:"A lighter Dashboard and menu",p:"Daylight and Sleep quality left the Dashboard, and Notes left the sidebar — notes live in the Reminders card now."},
@@ -3725,6 +3760,26 @@ const NF_FRASES=[
   "Fugir é a vitória — 1 Coríntios 6:18.",
   "O que você não gasta à noite, você usa de dia.",
   "Disciplina em um lugar vira força em todos."];
+const NF_PROTO=[
+  ["O porquê","“Quem tem um porquê para viver pode suportar quase qualquer como.”"],
+  ["O por quem","Quem ganha com isso já está definido — lembre o rosto, não a regra."],
+  ["Setup físico","Mude o ambiente: o que está ao alcance decide mais que a força de vontade."],
+  ["Setup mental","Mude a identidade: não é “estou resistindo”, é “não sou mais esse”."],
+  ["O gatilho de saída","Um gatilho pronto para sair do estado mental do vício antes de negociar."],
+  ["Mudança simbólica","Associe a recaída ao nojo, ao atraso de vida, ao que já ficou para trás."]];
+const NF_REGRAS=["Quando a vontade bater, pare e analise","Não ouça seus pensamentos","Pegue leve com você"];
+
+/* mesmo desenho do pop-up de Novidades: linha do tempo com ponto à esquerda.
+   `.novTl` é column-reverse no CSS, então a lista vai invertida para ler de cima
+   para baixo — e o ponto verde cai no primeiro item, o lema. */
+const protocoloHTML=()=>{
+  const itens=[["Leia primeiro","“Segundos de prazer não se comparam com horas de clareza.”"],
+    ...NF_PROTO,["Quando a vontade bater",NF_REGRAS.join(" · ")]];
+  return`<ol class="novTl">${[...itens].reverse().map(([t,d],i)=>
+    `<li style="animation-delay:${i*110}ms"><span class="novPt"></span>
+      <div class="novTopo"><b>${esc(t)}</b></div>
+      <p>${esc(d)}</p></li>`).join("")}</ol>`};
+
 const NF_SOS=[
   ["Surfe a onda","Não lute — observe a vontade como uma onda: ela cresce, quebra e passa em 20–30 minutos. Adie dez minutos e ela perde a força."],
   ["Choque o corpo","Banho frio, vinte flexões ou dez minutos de rua. O reset físico corta o ciclo e devolve o comando ao córtex."],
@@ -3788,7 +3843,7 @@ function vNofap(){
     </div>
 
   </div>
-  <div class="duas" style="margin-bottom:var(--gap-empilhado);align-items:stretch">
+  <div class="duas nfComBotao" style="margin-bottom:var(--gap-empilhado);align-items:stretch">
     <div class="secao" style="margin-bottom:0">
       <div class="cab2">Nota do dia${nf.transmutacao[hojeIso()]?`<span class="nota">já tem registro hoje</span>`:""}</div>
       <div style="padding:16px var(--gut)" class="campo">
@@ -3797,6 +3852,11 @@ function vNofap(){
         <button class="bt" data-nfguardar="1" style="margin-top:10px">Guardar no diário</button>
       </div>
     </div>
+    <button type="button" class="secao nfBtProto" data-protocolo="1" title="${tr('Abrir a rota de fuga','Open the escape route')}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h8"/><path d="M11 12h10"/><path d="M18 9l3 3-3 3"/></svg>
+      <b>${tr("Rota de fuga","Escape route")}</b>
+      <span>${tr("quando a vontade bater","for when the urge hits")}</span>
+    </button>
     <div class="secao" style="margin-bottom:0;display:flex;flex-direction:column">
       <div class="cab2">Energia direcionada</div>
       <div class="v4corpo">
@@ -3942,7 +4002,124 @@ function linkBiblia(livroCap){
   return IDIOMA==="en"?`https://www.bible.com/bible/111/${COD[nome]||"PSA"}.${n}.NIV`
                        :`https://www.bible.com/pt/bible/212/${COD[nome]||"PSA"}.${n}.ARC`}
 
-let dvRapido=false;
+/* Tema do dia por salmo — conteúdo fixo (o rodízio é fechado, 19 salmos) */
+const TEMAS={
+ "Salmos 23": {
+  "tema": "Quem cuida de você já sabe o caminho — inclusive o trecho escuro.",
+  "contexto": "Davi foi pastor antes de ser rei, e escreve usando o ofício que conhecia por dentro. No mundo dele, pastor não era figura romântica: era quem dormia na porta do curral, contava as ovelhas e levava o bicho no colo quando ele quebrava a pata.",
+  "sentido": "O salmo não promete estrada limpa. Promete companhia na estrada: repare que o vale aparece no meio, não no fim, e a mesa é posta na frente dos adversários, não depois que eles somem. 'Nada me faltará' é sobre provisão, não sobre ausência de dificuldade — e a vara e o cajado consolam porque corrigem o rumo, não porque batem.",
+  "hoje": "Escolha um vale que você está atravessando agora e pare de pedir atalho: peça companhia e siga andando."
+ },
+ "Salmos 27": {
+  "tema": "Coragem não é não ter medo — é ter um alvo maior que ele.",
+  "contexto": "Davi escreve cercado: exércitos acampados, gente próxima falsificando testemunho contra ele, e no meio disso a frase mais serena da Bíblia sobre medo. O salmo muda de tom no meio — começa em declaração firme e termina em pedido aflito. Os dois cabem juntos.",
+  "sentido": "O centro é o versículo 4: 'uma coisa pedi'. No meio do cerco, ele reduz tudo a um único pedido — estar perto de Deus. É clareza de prioridade em estado puro: quem quer dez coisas não aguenta cerco nenhum. E o fim, 'espera no Senhor', não é passividade; o verbo ali tem força de aguentar firme no posto.",
+  "hoje": "Se você só pudesse pedir uma coisa hoje, qual seria? Essa é a que deve mandar na sua agenda."
+ },
+ "Salmos 34": {
+  "tema": "Gratidão que nasce de memória, não de humor.",
+  "contexto": "O título liga o salmo ao dia em que Davi, fugindo de Saul, se fingiu de louco diante de um rei estrangeiro para salvar a pele. Ou seja: o louvor mais bonito do saltério sai de um episódio humilhante, não de um momento de glória.",
+  "sentido": "'Bendirei ao Senhor em todo o tempo' inclui o tempo feio — ele está escrevendo justamente sobre um. 'Provai e vede' é convite a experiência, não a argumento: a fé aqui se confirma vivendo, não debatendo. E o salmo insiste que Deus está perto dos que têm o coração quebrantado, o oposto do que a gente sente quando está quebrado.",
+  "hoje": "Lembre um socorro que você já recebeu e nunca agradeceu direito. Agradeça hoje, em voz alta."
+ },
+ "Salmos 37": {
+  "tema": "Não se compare com quem está ganhando pelo caminho errado.",
+  "contexto": "Um salmo de velho. Davi diz literalmente 'fui moço e já sou velho' — é conselho de quem já viu o filme inteiro e sabe como termina. O problema que ele trata é atual: a irritação de ver gente desonesta prosperando enquanto você faz o certo e demora.",
+  "sentido": "A receita vem em verbos, nessa ordem: não te irrites, confia, entrega, descansa, espera. Entregar é ato, não sentimento — você decide soltar antes de sentir vontade. E a promessa é de tempo, não de atalho: a justiça 'sobressai como o meio-dia', ou seja, aparece devagar e por inteiro.",
+  "hoje": "Nomeie a comparação que está te roubando energia hoje e recuse-a uma vez. Só hoje, de novo amanhã."
+ },
+ "Salmos 46": {
+  "tema": "Aquietar-se é decisão — especialmente quando tudo pede pressa.",
+  "contexto": "Escrito para ser cantado em tempo de guerra, com a cidade sob ameaça. A imagem de abertura é de fim de mundo: terra mudando de lugar, montes caindo no meio do mar. E é justamente aí que ele diz 'socorro bem presente'.",
+  "sentido": "Repare no 'bem presente': não distante, não a caminho, não depois. No meio do caos ele coloca um rio calmo que atravessa a cidade — a paz não vem do cenário melhorar, vem de uma fonte que corre por dentro. E o 'aquietai-vos' do versículo 10 é mais duro do que parece: no original é largar as armas, parar de tentar resolver na força.",
+  "hoje": "Escolha a coisa que você está tentando resolver na pressa e dê a ela dez minutos de silêncio antes de agir."
+ },
+ "Salmos 51": {
+  "tema": "Arrependimento de verdade pede coração novo, não desculpa melhor.",
+  "contexto": "É o salmo depois do pior capítulo da vida de Davi: adultério com Bate-Seba e a morte armada do marido dela. O profeta Natã acabara de confrontá-lo. Não é remorso genérico — é um homem específico que fez coisas específicas.",
+  "sentido": "Ele não negocia nem explica. Pede 'cria em mim um coração puro' — o verbo é o mesmo de criar do princípio, do nada. Ou seja: não dá para consertar o velho, precisa de coisa nova. E o que ele oferece no fim não é sacrifício de animal, é 'espírito quebrantado': a única coisa que Deus aceita de quem errou é a verdade sem maquiagem.",
+  "hoje": "Diga uma coisa que você tem maquiado para si mesmo — sem justificativa colada atrás."
+ },
+ "Salmos 62": {
+  "tema": "Só uma coisa sustenta; o resto é apoio emprestado.",
+  "contexto": "Davi escreve sobre gente que o bajula na frente e o derruba por trás — 'com a boca bendizem, mas no íntimo maldizem'. É o salmo de quem descobriu quanto vale apoio que depende de conveniência.",
+  "sentido": "A palavra que se repete é 'somente' — somente em Deus, só ele é rocha. E vem a linha mais desconfortável: se você pesar o homem importante e o homem comum na balança, os dois juntos são mais leves que o vazio. Não é desprezo por gente; é realismo sobre onde se apoia o peso da sua vida. E há um aviso direto: se as riquezas aumentarem, não ponha nelas o coração.",
+  "hoje": "Identifique um apoio que você trata como rocha e que é areia — e não se apoie nele hoje."
+ },
+ "Salmos 90": {
+  "tema": "Contar os dias é o que faz o coração ficar sábio.",
+  "contexto": "O único salmo atribuído a Moisés, e dá para sentir: quarenta anos vendo uma geração inteira morrer no deserto. Ele fala da vida humana como grama que amanhece verde e à tarde já secou.",
+  "sentido": "O pedido central não é viver mais, é 'ensina-nos a contar os nossos dias'. Sabedoria aqui é matemática: saber que o estoque é finito muda o que você aceita fazer com ele. E o fecho é surpreendentemente prático — 'confirma sobre nós a obra das nossas mãos': que o trabalho não seja varrido junto com a gente.",
+  "hoje": "Olhe sua agenda de hoje e corte uma coisa que você não faria se soubesse que os dias são contados."
+ },
+ "Salmos 91": {
+  "tema": "Proteção é lugar onde se habita, não amuleto que se carrega.",
+  "contexto": "O salmo da guerra espiritual, o mais citado fora de contexto de todos. Vale ler inteiro para notar a condição da primeira linha: 'aquele que habita' — o verbo é morar, não visitar em emergência.",
+  "sentido": "As imagens são de abrigo: esconderijo, sombra, asas, escudo. Não prometem que a flecha não é disparada — prometem onde você está quando ela vem. E o salmo termina com Deus falando em primeira pessoa, e o motivo que ele dá para livrar não é mérito nem coragem: 'porque ele me amou e conheceu o meu nome'. Vínculo, não performance.",
+  "hoje": "Volte ao abrigo antes do perigo aparecer: reserve o primeiro momento do dia, não o do desespero."
+ },
+ "Salmos 100": {
+  "tema": "Alegria também é ordem — e começa lembrando de quem você é.",
+  "contexto": "Um salmo curtíssimo, cinco versículos, feito para ser cantado entrando no templo. Tudo nele é imperativo: celebrem, sirvam, entrem, saibam, agradeçam. Alegria aqui não é humor, é obediência.",
+  "sentido": "O eixo é o versículo 3: 'sabei que o Senhor é Deus; foi ele que nos fez, e não nós a nós mesmos'. Toda a gratidão do salmo se apoia nisso — você não é obra sua. Quem acha que se fez sozinho não tem a quem agradecer, e por isso vive devendo a si mesmo o tempo todo.",
+  "hoje": "Antes de cobrar seu próprio resultado hoje, reconheça uma coisa boa da sua vida que você não construiu."
+ },
+ "Salmos 103": {
+  "tema": "Não esqueça nenhum dos benefícios — a memória curta é que rouba a alegria.",
+  "contexto": "Davi falando consigo mesmo: 'bendize, ó minha alma, ao Senhor'. É alguém se cobrando para lembrar, o que já diz que esquecer é o comportamento padrão.",
+  "sentido": "Vem uma lista concreta do que Deus faz: perdoa, sara, resgata, coroa, farta, renova. E a imagem do perdão é geográfica — 'quanto está longe o oriente do ocidente', uma distância que não fecha nunca. Depois ele muda o tom e fica terno: 'conhece a nossa estrutura, lembra-se de que somos pó'. Deus não superestima você; ele sabe do que você é feito e continua.",
+  "hoje": "Liste três benefícios concretos que você recebeu esta semana. Escreva — a memória sozinha perde."
+ },
+ "Salmos 116": {
+  "tema": "Quem foi atendido uma vez ganha um motivo para voltar a vida inteira.",
+  "contexto": "Um testemunho pessoal de alguém que chegou perto da morte — 'os laços da morte me cercaram' — e saiu. O salmo é a fala de quem está pagando o que prometeu no aperto.",
+  "sentido": "A primeira frase é a chave: 'amo o Senhor porque ele ouviu'. O amor aqui nasce de experiência, não de dever. E a pergunta do versículo 12 é honesta e prática: 'que darei eu ao Senhor por todos os benefícios?'. A resposta que ele dá não é sacrifício grandioso — é tomar o cálice da salvação, invocar o nome e cumprir os votos. Ou seja: continuar por perto e fazer o que prometeu.",
+  "hoje": "Cumpra hoje uma promessa que você fez num momento de aperto e deixou passar quando melhorou."
+ },
+ "Salmos 121": {
+  "tema": "Quem te guarda não cochila — você pode dormir.",
+  "contexto": "Um dos cânticos de peregrinação: cantado na subida a Jerusalém, na estrada, olhando os montes onde ficavam os santuários dos outros deuses e também os assaltantes. A pergunta 'de onde virá o meu socorro?' é literal, de quem está na estrada.",
+  "sentido": "A palavra 'guardar' aparece seis vezes em oito versículos — é um martelo de propósito. E o detalhe mais humano do salmo é o sono: 'não dormitará nem dormirá o que te guarda'. A promessa não é de estrada sem perigo, é de vigia que não tira o turno. Por isso o fecho cobre tudo: a tua saída e a tua entrada, desde agora e para sempre.",
+  "hoje": "Entregue a preocupação que costuma te acordar de madrugada — e vá dormir no horário."
+ },
+ "Salmos 127": {
+  "tema": "Sem Deus na obra, acordar cedo é só cansaço bem organizado.",
+  "contexto": "Atribuído a Salomão, o homem que construiu o templo e o palácio — quem mais entendia de obra grande na Bíblia. É o salmo mais direto contra o esforço que vira identidade.",
+  "sentido": "'Inútil vos será levantar de madrugada, comer o pão de dores' — ele não está condenando trabalho duro, está condenando trabalho ansioso, o que te come por dentro. A frase seguinte é a virada: 'assim ele dá aos seus amados o sono'. Dormir vira prova de confiança. E o fim muda de assunto de propósito: filhos são herança, flechas na mão — o que fica não é a construção, é quem você formou.",
+  "hoje": "Pare o trabalho na hora que você combinou. Terminar o dia também é obra."
+ },
+ "Salmos 130": {
+  "tema": "Do fundo também se fala — e é de lá que a espera começa.",
+  "contexto": "Outro cântico de peregrinação, mas este começa no chão: 'das profundezas clamo a ti'. É a voz de quem está em dívida moral, não em perigo externo.",
+  "sentido": "O versículo 3 é desconcertante: 'se observares as iniquidades, quem subsistirá?'. Ninguém — e é exatamente por isso que existe perdão. Repare que o perdão aqui não serve para aliviar a consciência, serve para produzir reverência. Depois vem a imagem mais bonita sobre esperar: 'a minha alma espera mais do que os guardas pela manhã'. Quem faz turno da noite não duvida que o sol vem; só não sabe a hora.",
+  "hoje": "Se você está no fundo de alguma coisa, fale de lá mesmo, hoje — sem esperar melhorar primeiro."
+ },
+ "Salmos 133": {
+  "tema": "Viver em paz com os seus não é detalhe — é onde a bênção desce.",
+  "contexto": "Três versículos, cantados por peregrinos que chegavam a Jerusalém vindos de tribos que viviam brigando entre si. Unidade ali não era sentimento bonito, era trégua difícil.",
+  "sentido": "Duas imagens de abundância: o óleo que escorre da cabeça de Arão até a barra da veste — tanto que transborda — e o orvalho do monte Hermom descendo sobre montes muito mais secos. As duas dizem a mesma coisa: a convivência boa não é o resultado da bênção, é o canal por onde ela corre para baixo, para quem está mais seco.",
+  "hoje": "Restaure uma relação próxima que está esfriando por acúmulo de coisa pequena. Uma mensagem já começa."
+ },
+ "Salmos 139": {
+  "tema": "Ser inteiramente conhecido e continuar querido.",
+  "contexto": "Davi escreve sobre um Deus que sabe quando ele senta e quando levanta, que conhece a palavra antes dela sair da boca. É íntimo a ponto de incomodar — e ele mesmo diz que é conhecimento 'maravilhoso demais'.",
+  "sentido": "O centro não é vigilância, é pertencimento: 'se eu fizer a minha cama no inferno, lá tu estás'. Não há canto onde você deixe de ser dele. Depois vem a linguagem de oficina — tecido, formado, escrito num livro antes de existir um dia sequer. E o fim é um pedido corajoso: 'sonda-me e vê se há em mim algum caminho mau'. Só pede sondagem quem confia em quem sonda.",
+  "hoje": "Peça para ser sondado numa área que você evita olhar — e escute a primeira coisa que vier."
+ },
+ "Salmos 145": {
+  "tema": "Uma geração conta à outra — louvor que vira herança.",
+  "contexto": "Um dos salmos alfabéticos: cada versículo começa com uma letra do alfabeto hebraico, em ordem. É louvor construído com método, feito para ser decorado e passado adiante.",
+  "sentido": "O versículo 4 explica a estrutura: 'uma geração louvará as tuas obras à outra'. Por isso a forma é de lista — o que se decora, se transmite. E no meio da grandeza toda ele coloca os pequenos: 'o Senhor sustenta a todos os que caem e levanta todos os abatidos'. Grandeza e proximidade na mesma frase, sem contradição.",
+  "hoje": "Conte a alguém — filho, irmão, amigo — uma coisa concreta que Deus fez na sua história."
+ },
+ "Salmos 150": {
+  "tema": "O saltério acaba sem pedido nenhum — só louvor.",
+  "contexto": "O último salmo, fecho dos cento e cinquenta. Depois de tanta lamentação, dúvida e súplica no caminho, o livro termina com uma orquestra: trombeta, saltério, harpa, tamboril, cordas, flauta, címbalos.",
+  "sentido": "Responde quatro perguntas em seis versículos: onde (no santuário e no firmamento), por quê (pelos seus atos poderosos e pela sua grandeza), como (com tudo que faz som) e quem. E o 'quem' é o último verso e não deixa ninguém de fora: 'tudo quanto tem fôlego louve ao Senhor'. O critério de participação é estar respirando.",
+  "hoje": "Hoje não peça nada por cinco minutos. Só agradeça — é o único requisito, e você o cumpre respirando."
+ }
+};
+let dvRapido=false,dvAprof=false;
 function vDevocional(){
   const hIso=hojeIso(),diaIdx=Math.floor(zerar(hoje()).getTime()/DIA_MS);
   const sal=salmoLocal(SALMOS[diaIdx%SALMOS.length]);
@@ -3957,6 +4134,41 @@ function vDevocional(){
     .filter(([,r])=>r.diario).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,6);
   const st=streakDevocional();
   const favSalmos=E.devocional.favoritos.map(n=>salmoLocal(SALMOS.find(s=>s[0]===n))).filter(Boolean);
+
+  const temaHoje=TEMAS[ref];
+  if(dvAprof&&temaHoje)return`
+  <div class="cabecalho"><h1>Devocional</h1>${pillsTopo()}</div>
+  <div class="sub">${tr("Aprofundando na leitura de hoje — sem pressa, um passo por vez.","Going deeper into today's reading — no rush, one step at a time.")}</div>
+  <div class="apHero">
+    <span class="selo"><i></i>${tr("Aprofundando","Going deeper")} · ${esc(ref)}</span>
+    <div class="apTema">${esc(temaHoje.tema||"")}</div>
+  </div>
+  <div class="apFluxo">
+    ${[[tr("Onde estamos","Where we are"),temaHoje.contexto],
+       [tr("O que o salmo diz","What the psalm says"),temaHoje.sentido],
+       [tr("Hoje","Today"),temaHoje.hoje]]
+      .map(([r,tx],i)=>`<div class="apPasso" style="animation-delay:${i*130}ms"><i>${i+1}</i><b>${r}</b><p>${esc(tx||"")}</p></div>`).join("")}
+  </div>
+  <div class="secao">
+    <div class="cab2">${tr("Pontos de meditação","Reflection points")}<span class="nota">${esc(ref)}</span></div>
+    <div style="padding:18px var(--gut)">
+      <ol class="novTl">${[...pontos].reverse().map((pt,i)=>`<li style="animation-delay:${(pontos.length-1-i)*130+400}ms"><span class="novPt"></span><p style="margin-top:0;color:var(--tx)">${esc(pt)}</p></li>`).join("")}</ol>
+    </div>
+  </div>
+  <div class="duas" style="margin-bottom:24px">
+    <div class="secao" style="margin-bottom:0">
+      <div class="cab2">${tr("Pergunta do dia","Question of the day")}</div>
+      <div style="padding:16px var(--gut)"><p class="dvTexto" style="margin:0">${esc(pergunta)}</p></div>
+    </div>
+    <div class="secao" style="margin-bottom:0">
+      <div class="cab2">${tr("Oração","Prayer")}</div>
+      <div style="padding:16px var(--gut)"><p class="dvTexto" style="margin:0">${esc(oracao)}</p></div>
+    </div>
+  </div>
+  <div class="dvBts">
+    <button class="bt" data-lercap="${esc(ref)}">${tr("Ler o salmo na íntegra","Read the full psalm")}</button>
+    <button class="bt ghost" data-aprof="0">${tr("← Voltar ao devocional","← Back to the devotional")}</button>
+  </div>`;
 
   if(dvRapido)return`
   <div class="cabecalho"><h1>Devocional</h1>${pillsTopo()}</div>
@@ -4003,6 +4215,7 @@ function vDevocional(){
     <div class="dvOracao">${esc(oracao)}</div>
     <div class="dvBts">
       <button class="bt" data-lercap="${esc(ref)}">Ler o salmo na íntegra</button>
+      ${TEMAS[ref]?`<button class="bt ghost" data-aprof="1">${tr("Aprofundar","Go deeper")}</button>`:""}
       <button class="bt ghost" data-favsalmo="${num}">${fav?"♥ Favoritado":"♡ Favoritar"}</button>
       <button class="bt ghost" data-rapido="1">⚡ Só tenho 5 minutos</button>
     </div>
@@ -5077,6 +5290,8 @@ document.addEventListener("click",async ev=>{
     salvar();pintar();return}
   const rp=ev.target.closest("[data-rapido]");
   if(rp){dvRapido=rp.dataset.rapido==="1";pintar();return}
+  const apf=ev.target.closest("[data-aprof]");if(apf){dvAprof=apf.dataset.aprof==="1";pintar();return}
+  if(ev.target.closest("[data-protocolo]")){abrirModalInfo(tr("Rota de fuga","Escape route"),protocoloHTML());return}
   if(ev.target.closest("[data-rapfeito]")){
     const h=hojeIso(),r=E.devocional.historico[h]||{};
     r.estagios=[true,false,false,true,false];   // música e orar contam como feito no modo rápido
@@ -5116,7 +5331,7 @@ document.addEventListener("click",async ev=>{
     const s=hm.dataset.hdia,v=+hm.dataset.humor,r=E.dias[s]||{};
     r.humor=r.humor===v?0:v;E.dias[s]=r;salvar();pintar();return}
   const lc=ev.target.closest("[data-lercap]");
-  if(lc){lerCapitulo(lc.dataset.lercap);return}
+  if(lc){dvAprof=false;lerCapitulo(lc.dataset.lercap);return}
   const mtc=ev.target.closest("[data-mtcor]");
   if(mtc&&capAberto){aplicarDestaque(mtc.dataset.mtcor);return}
   if(ev.target.closest("[data-selfechar]")){limparSel();return}
