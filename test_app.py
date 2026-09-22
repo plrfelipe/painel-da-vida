@@ -31,6 +31,8 @@ class AppTests(unittest.TestCase):
   self.assertEqual(responses[0][1]['Content-Type'],'text/css; charset=utf-8')
   self.assertIn(b'[data-view="dash"]',body)
   self.assertNotIn(b'var(--ok)',body)
+  self.assertIn(b'calc(var(--fs-hero) * 1.15)',body)
+  self.assertNotIn(b'.heroConstel',body)
  def call(self,path,method='GET',body=None,token=None):
   raw=json.dumps(body).encode() if body is not None else b''
   env={'PATH_INFO':path,'REQUEST_METHOD':method,'CONTENT_LENGTH':str(len(raw)),'wsgi.input':io.BytesIO(raw)}
