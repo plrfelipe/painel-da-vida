@@ -704,7 +704,7 @@ td .det{display:block;font-size:var(--fs-apoio);color:var(--dim);margin-top:1px}
 .anelEst{width:104px;height:104px;flex:none}
 .v4info b{font-size:16px;font-weight:590}
 .v4info span{display:block;font-size:11px;color:var(--dim);margin-top:3px}
-.duas.duasDash{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) auto}
+.duas.duasDash{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
 /* Lembretes no Dashboard (18/09/2026): o que precisa ser lembrado hoje, do mesmo
    notasRapidas da aba Notas. Altura fixa: a lista rola dentro do card. */
 .dashLembretes{position:relative}
@@ -3063,7 +3063,6 @@ function vDash(){
       </div>
     </div>
     ${cardLembretes()}
-    ${sonoRapidosHTML("dashSonoRapidos")}
   </div>
   <div class="secTit">Metas do ano<button class="linkEd" data-toggleedit="meta">${metaEditAberto?"fechar":"editar"}</button></div>
   <div class="mrow">

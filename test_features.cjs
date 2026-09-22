@@ -47,6 +47,12 @@ test('dashboard cards collapse independently and retain preferences through seri
  ctx.E=JSON.parse(JSON.stringify(s));assert.deepEqual(ctx.E.preferencias.cardsOcultos,{autoavaliacao:true,mantra:true});
  await click('autoavaliacao');assert.equal(bodies.cardAutoavaliacao.hidden,false);assert.equal(ctx.E.preferencias.cardsOcultos.mantra,true);assert.equal(saves,3);
 });
+test('dashboard omits caffeine and water quick cards while keeping their health renderer',()=>{
+ const html=fs.readFileSync('index.html','utf8');
+ const dashboard=html.slice(html.indexOf('function vDash()'),html.indexOf('function vHab()'));
+ assert.doesNotMatch(dashboard,/sonoRapidosHTML\("dashSonoRapidos"\)/);
+ assert.match(html,/function sonoRapidosHTML\(classeExtra=""\)/);
+});
 test('audio button renders aligned SVG and preserves the current playback state on rerender',()=>{
  const ctx={document:{addEventListener:()=>{}},setInterval:()=>{},audioEl:{paused:false,ended:false},audioSrc:'/static/mantra.mp3',esc:s=>s};
  vm.createContext(ctx);vm.runInContext(fs.readFileSync('panel-features.js','utf8'),ctx);
