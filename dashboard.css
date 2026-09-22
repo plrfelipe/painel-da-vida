@@ -1,0 +1,103 @@
+/* Refinamento visual isolado do dashboard, alinhado à paleta neutra do painel. */
+main[data-view="dash"] .hero{
+  isolation:isolate;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--card) 97%,var(--tx)) 0%,var(--card) 52%);
+  border-color:color-mix(in srgb,var(--line) 88%,var(--tx));
+}
+
+main[data-view="dash"] .hero::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:var(--gut);
+  right:var(--gut);
+  height:1px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--tx) 38%,transparent),transparent 55%);
+  opacity:.55;
+}
+
+main[data-view="dash"] .heroTitulo{
+  max-width:min(54%,520px);
+  font-size:clamp(25px,2.5vw,34px);
+  letter-spacing:-.025em;
+}
+
+main[data-view="dash"] .heroStats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:0;
+  width:min(54%,500px);
+  margin-top:24px;
+  border-top:1px solid var(--line);
+}
+
+main[data-view="dash"] .hstat{
+  min-width:0;
+  padding:14px 14px 0 0;
+}
+
+main[data-view="dash"] .hstat + .hstat{
+  padding-left:14px;
+  border-left:1px solid var(--line);
+}
+
+main[data-view="dash"] .hstat b{font-size:22px}
+
+main[data-view="dash"] .duasDash > .secao{min-height:152px}
+main[data-view="dash"] .duasDash .cab2{min-height:46px}
+
+main[data-view="dash"] .secTit{
+  margin-bottom:14px;
+  padding-top:2px;
+}
+
+main[data-view="dash"] .secTit::before{
+  content:"";
+  width:4px;
+  height:16px;
+  border-radius:var(--r-pill);
+  background:color-mix(in srgb,var(--tx) 42%,transparent);
+}
+
+main[data-view="dash"] .mcard{
+  min-height:112px;
+  padding:16px;
+  transition:border-color .15s ease,background .15s ease,transform .15s ease;
+}
+
+main[data-view="dash"] .mcard .mnum{
+  font-size:24px;
+  letter-spacing:-.035em;
+}
+
+main[data-view="dash"] .mcard:hover{
+  background:color-mix(in srgb,var(--card) 96%,var(--tx));
+  transform:translateY(-1px);
+}
+
+@media (max-width:1000px){
+  main[data-view="dash"] .heroTitulo,
+  main[data-view="dash"] .heroStats{width:100%;max-width:680px}
+}
+
+@media (max-width:640px){
+  main[data-view="dash"] .hero{min-height:0;padding:22px var(--gut)}
+  main[data-view="dash"] .heroTitulo{margin-top:13px;font-size:28px}
+  main[data-view="dash"] .heroStats{margin-top:20px}
+  main[data-view="dash"] .hstat{padding-right:8px}
+  main[data-view="dash"] .hstat + .hstat{padding-left:8px}
+  main[data-view="dash"] .hstat b{font-size:19px}
+  main[data-view="dash"] .hstat .s{font-size:10px}
+  main[data-view="dash"] .duasDash > .secao{min-height:0}
+}
+
+@media (max-width:390px){
+  main[data-view="dash"] .heroStats{grid-template-columns:1fr;gap:8px}
+  main[data-view="dash"] .hstat{padding:8px 0}
+  main[data-view="dash"] .hstat + .hstat{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  main[data-view="dash"] .mcard{transition:none}
+  main[data-view="dash"] .mcard:hover{transform:none}
+}

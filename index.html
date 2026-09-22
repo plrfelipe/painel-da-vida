@@ -1068,7 +1068,7 @@ nav a:active svg{transform:scale(.94)}
 .notaDialog{position:fixed;inset:0;margin:auto;padding:0;color:var(--tx);max-height:90dvh;overflow:auto;width:min(440px,calc(100vw - 32px))}.notaDialog::backdrop{background:#0008;backdrop-filter:blur(2px)}
 .notaCampos{padding:16px var(--gut);display:grid;gap:14px}.notaCampos label{display:grid;gap:7px;font-size:12px}.notaCampos textarea,.notaCampos input{width:100%;box-sizing:border-box;resize:vertical;padding:10px;font:inherit;color:var(--tx);background:var(--buscaBg);border:1px solid var(--line);border-radius:8px}.notaCampos .nota{line-height:1.5;margin:0}.notaErro{color:var(--err);margin:0}.notaDialog .pvModalBts{padding:0 var(--gut) var(--gut);flex-wrap:wrap}
 
-</style><link rel="stylesheet" href="/static/account.css"><link rel="stylesheet" href="/static/onboarding.css"><link rel="stylesheet" href="/static/editar.css"></head><body class="auth-locked auth-checking">
+</style><link rel="stylesheet" href="/static/account.css"><link rel="stylesheet" href="/static/onboarding.css"><link rel="stylesheet" href="/static/editar.css"><link rel="stylesheet" href="/static/dashboard.css"></head><body class="auth-locked auth-checking">
 <section id="onb" hidden aria-label="Questionário de reinicialização"></section>
 <section id="auth-screen" aria-label="Acesso ao painel">
 <div class="idiomaSel auth-idioma" role="group" aria-label="Idioma"><button type="button" data-idioma="pt">PT</button><button type="button" data-idioma="en">EN</button></div>
@@ -5077,7 +5077,7 @@ function pintar(){
  try{if(MODO==="server")checarFesta()}catch(e){}   // só depois do estado real carregar — sem festa retroativa do estado vazio
  if(vista!=="dash")constelAnimou=false;
  if((vista==="devo"&&!modOn("devocional"))||(vista==="nofap"&&!modOn("nofap")))vista="dash";
- pintarNav();$("#main").innerHTML=V[vista]();
+ pintarNav();const main=$("#main");main.dataset.view=vista;main.innerHTML=V[vista]();
  window.PanelUpdates?.refresh();
  atualizarAvatares();
  localizarDOM(document.body);

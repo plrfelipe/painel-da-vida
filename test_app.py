@@ -23,6 +23,14 @@ class AppTests(unittest.TestCase):
    self.assertTrue(responses[0][0].startswith('200'))
    self.assertEqual(responses[0][1]['Content-Type'],'image/svg+xml; charset=utf-8')
    self.assertIn(color,body)
+ def test_dashboard_styles_are_public_and_use_neutral_chrome(self):
+  responses=[]
+  env={'PATH_INFO':'/static/dashboard.css','REQUEST_METHOD':'GET','CONTENT_LENGTH':'0','wsgi.input':io.BytesIO()}
+  body=b''.join(app.application(env,lambda s,h:responses.append((s,dict(h)))))
+  self.assertTrue(responses[0][0].startswith('200'))
+  self.assertEqual(responses[0][1]['Content-Type'],'text/css; charset=utf-8')
+  self.assertIn(b'[data-view="dash"]',body)
+  self.assertNotIn(b'var(--ok)',body)
  def call(self,path,method='GET',body=None,token=None):
   raw=json.dumps(body).encode() if body is not None else b''
   env={'PATH_INFO':path,'REQUEST_METHOD':method,'CONTENT_LENGTH':str(len(raw)),'wsgi.input':io.BytesIO(raw)}
