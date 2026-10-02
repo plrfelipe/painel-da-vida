@@ -1877,7 +1877,8 @@ const BIBLIOTECA_INICIAL=[
   {id:"rapido",   t:"Rápido e Devagar",                       a:"Daniel Kahneman",         pgs:608, cat:"Desenvolvimento", status:"fila", capa:"/static/capas/rapido.jpg",   pdf:"builtin:rapido",    pdfNome:"Rápido e Devagar.pdf"},
   {id:"quebrando",t:"Quebrando o Hábito de Ser Você Mesmo",   a:"Joe Dispenza",            pgs:336, cat:"Desenvolvimento", status:"fila", capa:"/static/capas/quebrando.jpg",pdf:"builtin:quebrando", pdfNome:"Quebrando o Hábito de Ser Você Mesmo.pdf"},
   {id:"vontade",  t:"A Força de Vontade Não Funciona",        a:"Benjamin Hardy",          pgs:256, cat:"Desenvolvimento", status:"fila", capa:"/static/capas/vontade.jpg",  pdf:"builtin:vontade",   pdfNome:"A Força de Vontade Não Funciona.pdf"},
-  {id:"humor",    t:"A Mente Vencendo o Humor",               a:"Greenberger & Padesky",   pgs:344, cat:"Desenvolvimento", status:"fila", capa:"/static/capas/humor.jpg",    pdf:"builtin:humor",     pdfNome:"A Mente Vencendo o Humor.pdf"}];
+  {id:"humor",    t:"A Mente Vencendo o Humor",               a:"Greenberger & Padesky",   pgs:344, cat:"Desenvolvimento", status:"fila", capa:"/static/capas/humor.jpg",    pdf:"builtin:humor",     pdfNome:"A Mente Vencendo o Humor.pdf"},
+  {id:"transurfing",t:"Transurfing: Realidade em 78 Dias",    a:"Vadim Zeland",            pgs:99,  cat:"Desenvolvimento", status:"fila", capa:"/static/capas/transurfing.jpg",pdf:"builtin:transurfing",pdfNome:"Transurfing em 78 Dias.pdf"}];
 
 const DIA_MS=864e5;
 const zerar=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
@@ -1912,6 +1913,8 @@ function normalizar(e){e=e&&typeof e==="object"?e:{};
   e.promessas=Array.isArray(e.promessas)&&e.promessas.length?e.promessas:PROMESSAS_PADRAO.map(p=>({...p}));
   e.direcao=e.direcao&&typeof e.direcao==="object"?e.direcao:{};
   e.direcao.anti=e.direcao.anti||"";e.direcao.visao=e.direcao.visao||"";
+  const tsu=e.direcao.transurfing&&typeof e.direcao.transurfing==="object"?e.direcao.transurfing:{};
+  e.direcao.transurfing={inicio:tsu.inicio||"",lidas:tsu.lidas&&typeof tsu.lidas==="object"?tsu.lidas:{}};
   e.revisoes=e.revisoes&&typeof e.revisoes==="object"?e.revisoes:{};
   const cp=e.corpo&&typeof e.corpo==="object"?e.corpo:{};
   e.corpo={peso:+cp.peso||0,meta:+cp.meta||0,pesagens:Array.isArray(cp.pesagens)?cp.pesagens:[],registros:cp.registros||{},esteira:cp.esteira||{}};
@@ -1943,12 +1946,12 @@ function aplicarAtualizacoesGlobais(){
   E.sistema=E.sistema&&typeof E.sistema==="object"?E.sistema:{};
   E.sistema.atualizacoes=E.sistema.atualizacoes&&typeof E.sistema.atualizacoes==="object"?E.sistema.atualizacoes:{};
   let mudou=false;
-  if((+E.sistema.atualizacoes.bibliotecaPadrao||0)<1){
+  if((+E.sistema.atualizacoes.bibliotecaPadrao||0)<2){
     const titulo=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
     for(const livro of BIBLIOTECA_INICIAL){
       if(!E.biblioteca.some(atual=>atual.id===livro.id||titulo(atual.t)===titulo(livro.t)))E.biblioteca.push({...livro});
     }
-    E.sistema.atualizacoes.bibliotecaPadrao=1;
+    E.sistema.atualizacoes.bibliotecaPadrao=2;
     mudou=true;
   }
   if((+E.sistema.atualizacoes.promessasPadrao||0)<1){
@@ -3301,7 +3304,58 @@ function rotPromessas(){
       campos:[{k:"n",r:"Nome curto",ph:"Ex.: Rezar todo dia"},{k:"full",r:"A promessa por inteiro",largo:1,ph:"Ex.: Rezar todos os dias antes de dormir"}],
       aoMudar:m=>{garanteIds(E.promessas,x=>{if(!x.full)x.full=x.n;if(!x.o)x.o="Minha"});if(m)salvar();pintar()},add:"adicionar promessa"})}</div></div>`:""}`}
 
-let editDir="";      
+/* Transurfing — curso de 78 dias: uma lição por dia, dentro de Direção.
+   As lições ficam em /static/transurfing.json; o progresso em E.direcao.transurfing. */
+let TSURF=null,tsurfErro=false,tsurfVendo=0; // tsurfVendo: dia aberto na navegação (0 = dia de hoje)
+function tsurfCarregar(){
+  fetch("/static/transurfing.json").then(r=>{if(!r.ok)throw 0;return r.json()})
+    .then(j=>{TSURF=j;if(chipRotina==="direcao")pintar()})
+    .catch(()=>{tsurfErro=true;if(chipRotina==="direcao")pintar()})}
+function tsurfDiaAtual(){
+  const ts=E.direcao.transurfing||{};
+  if(!ts.inicio)return 0;
+  return Math.min(78,Math.max(1,difDias(hoje(),deIso(ts.inicio))+1))}
+function cardTransurfing(){
+  const ts=E.direcao.transurfing;
+  const cab=n=>`<div class="cab2">${n}<span class="nota">um princípio por dia · Vadim Zeland</span></div>`;
+  if(!ts.inicio)return`
+  <div class="secao" style="margin-bottom:18px">${cab("Transurfing — 78 dias")}
+    <div style="padding:16px var(--gut)">
+      <p style="font-size:var(--fs-corpo);line-height:1.7">Toda manhã, leia o princípio do dia e pratique-o até dormir. No dia seguinte, o painel abre o próximo sozinho — um por dia, por 78 dias, sem pular nem acumular.</p>
+      <button class="bt" style="margin-top:14px" data-tsini="1">Começar hoje — Dia 1</button>
+    </div>
+  </div>`;
+  if(tsurfErro)return`
+  <div class="secao" style="margin-bottom:18px">${cab("Transurfing — 78 dias")}
+    <div style="padding:16px var(--gut)"><p style="color:var(--dim);font-size:var(--fs-corpo)">Não foi possível carregar as lições. Recarregue a página.</p></div>
+  </div>`;
+  if(!TSURF){tsurfCarregar();return`
+  <div class="secao" style="margin-bottom:18px">${cab("Transurfing — 78 dias")}
+    <div style="padding:16px var(--gut)"><p style="color:var(--dim);font-size:var(--fs-corpo)">Carregando a lição do dia…</p></div>
+  </div>`}
+  const atual=tsurfDiaAtual(),dia=Math.min(tsurfVendo||atual,atual),l=TSURF[dia-1];
+  const lidas=Object.keys(ts.lidas).filter(k=>ts.lidas[k]).length;
+  const rotulo=`Dia ${dia} de 78 — ${esc(l.t)}`;
+  const paras=t=>String(t).split("\n\n").map(p=>`<p style="font-size:var(--fs-corpo);line-height:1.75;margin:0 0 12px">${esc(p)}</p>`).join("");
+  const selo=s=>`<div style="margin:14px 0 6px;font-weight:600;color:var(--dim);font-size:var(--fs-apoio);letter-spacing:.06em;text-transform:uppercase">${s}</div>`;
+  return`
+  <div class="secao" style="margin-bottom:18px">
+    <div class="cab2">Transurfing — ${rotulo}<span class="nota">${lidas===78?"curso completo ✓":`${lidas} de 78 ${lidas===1?"lida":"lidas"}`}${dia<atual?" · revendo":""}</span></div>
+    <div style="padding:16px var(--gut)">
+      ${selo("Princípio")}
+      ${paras(l.p)}
+      ${selo("Interpretação")}
+      ${paras(l.i)}
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="bt ${ts.lidas[dia]?"ghost":""}" data-tsok="${dia}">${ts.lidas[dia]?"✓ Praticada — desmarcar":"Pratiquei hoje ✓"}</button>
+        ${dia>1?`<button class="bt ghost" data-tsnav="${dia-1}">‹ Dia ${dia-1}</button>`:""}
+        ${dia<atual?`<button class="bt ghost" data-tsnav="${dia+1}">Dia ${dia+1} ›</button>`:""}
+        ${tsurfVendo&&dia!==atual?`<button class="bt ghost" data-tsnav="0">Voltar para hoje</button>`:""}
+      </div>
+    </div>
+  </div>`}
+
+let editDir="";
 function rotDirecao(){
   const d=E.direcao;
   const card=(k,tit,nota,vazio,dica)=>{
@@ -3325,6 +3379,7 @@ function rotDirecao(){
       </div>
     </div>`};
   return`
+  ${cardTransurfing()}
   <div class="duas">
     ${card("anti","Anti-visão","o que você não quer",
            "Reserve 30 minutos e escreva tudo o que você não quer no seu futuro.",
@@ -5177,6 +5232,15 @@ document.addEventListener("click",async ev=>{
   if(db){editDir=db.dataset.dir;pintar();
     const ta=document.getElementById("in"+editDir);if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}return}
   if(ev.target.closest("[data-dirok]")){editDir="";pintar();return}
+  if(ev.target.closest("[data-tsini]")){
+    E.direcao.transurfing.inicio=hojeIso();tsurfVendo=0;salvar();pintar();
+    toast('<span class="tok">✓</span> Curso iniciado — Dia 1 de 78');return}
+  const tso=ev.target.closest("[data-tsok]");
+  if(tso){const d=+tso.dataset.tsok,ts=E.direcao.transurfing;
+    if(ts.lidas[d])delete ts.lidas[d];else ts.lidas[d]=true;
+    salvar();pintar();return}
+  const tsn=ev.target.closest("[data-tsnav]");
+  if(tsn){tsurfVendo=+tsn.dataset.tsnav;pintar();return}
   const cr=ev.target.closest(".chip[data-cr]");
   if(cr){chipRotina=cr.dataset.cr;ls.set("pvChipRotina",chipRotina);pintar();return}
   const fl=ev.target.closest(".chip[data-fl]");

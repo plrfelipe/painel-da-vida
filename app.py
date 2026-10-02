@@ -21,7 +21,7 @@ def build_version():
 
 BUILD_VERSION = build_version()
 MAX_BODY = 1_000_000
-LIVROS_PADRAO={'essenc','rapido','quebrando','vontade','humor'}
+LIVROS_PADRAO={'essenc','rapido','quebrando','vontade','humor','transurfing'}
 
 class APIError(Exception):
     def __init__(self, status, message):
@@ -152,6 +152,9 @@ def route(env):
         return 200,(ROOT/'intro.webm').read_bytes(),'video/webm'
     if method=='GET' and path=='/static/confetti.json':
         return 200,(ROOT/'confetti.json').read_bytes(),'application/json; charset=utf-8'
+    if method=='GET' and path=='/static/transurfing.json':
+        # licoes diarias do curso Transurfing (aba Direcao)
+        return 200,(ROOT/'transurfing.json').read_bytes(),'application/json; charset=utf-8'
     if method=='GET' and path in ('/static/mantra.mp3','/static/mantra-grana.mp3','/static/click.mp3'):
         # audio binario: sem charset
         return 200,(ROOT/Path(path).name).read_bytes(),'audio/mpeg'
