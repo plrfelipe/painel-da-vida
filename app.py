@@ -21,7 +21,7 @@ def build_version():
 
 BUILD_VERSION = build_version()
 MAX_BODY = 1_000_000
-LIVROS_PADRAO={'essenc','rapido','quebrando','vontade','humor','transurfing'}
+LIVROS_PADRAO={'essenc','rapido','quebrando','vontade','humor','transurfing','reprogramar-mente','praticas-ocultas'}
 
 class APIError(Exception):
     def __init__(self, status, message):

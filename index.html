@@ -1878,7 +1878,9 @@ const BIBLIOTECA_INICIAL=[
   {id:"quebrando",t:"Quebrando o Hábito de Ser Você Mesmo",   a:"Joe Dispenza",            pgs:336, cat:"Desenvolvimento", status:"fila", capa:"/static/capas/quebrando.jpg",pdf:"builtin:quebrando", pdfNome:"Quebrando o Hábito de Ser Você Mesmo.pdf"},
   {id:"vontade",  t:"A Força de Vontade Não Funciona",        a:"Benjamin Hardy",          pgs:256, cat:"Desenvolvimento", status:"fila", capa:"/static/capas/vontade.jpg",  pdf:"builtin:vontade",   pdfNome:"A Força de Vontade Não Funciona.pdf"},
   {id:"humor",    t:"A Mente Vencendo o Humor",               a:"Greenberger & Padesky",   pgs:344, cat:"Desenvolvimento", status:"fila", capa:"/static/capas/humor.jpg",    pdf:"builtin:humor",     pdfNome:"A Mente Vencendo o Humor.pdf"},
-  {id:"transurfing",t:"Transurfing: Realidade em 78 Dias",    a:"Vadim Zeland",            pgs:99,  cat:"Desenvolvimento", status:"fila", capa:"/static/capas/transurfing.jpg",pdf:"builtin:transurfing",pdfNome:"Transurfing em 78 Dias.pdf"}];
+  {id:"transurfing",t:"Transurfing: Realidade em 78 Dias",    a:"Vadim Zeland",            pgs:99,  cat:"Desenvolvimento", status:"fila", capa:"/static/capas/transurfing.jpg",pdf:"builtin:transurfing",pdfNome:"Transurfing em 78 Dias.pdf"},
+  {id:"reprogramar-mente",t:"Como Reprogramar Sua Mente",     a:"Leticia Macedo",          pgs:31,  cat:"Dinheiro & Negócios", status:"fila", capa:"/static/capas/reprogramar-mente.jpg",pdf:"builtin:reprogramar-mente",pdfNome:"Como Reprogramar Sua Mente.pdf"},
+  {id:"praticas-ocultas",t:"Práticas e Exercícios Ocultos",   a:"Gareth Knight",           pgs:66,  cat:"Espiritualidade", status:"fila", capa:"/static/capas/praticas-ocultas.jpg",pdf:"builtin:praticas-ocultas",pdfNome:"Práticas e Exercícios Ocultos.pdf"}];
 
 const DIA_MS=864e5;
 const zerar=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
@@ -1946,12 +1948,12 @@ function aplicarAtualizacoesGlobais(){
   E.sistema=E.sistema&&typeof E.sistema==="object"?E.sistema:{};
   E.sistema.atualizacoes=E.sistema.atualizacoes&&typeof E.sistema.atualizacoes==="object"?E.sistema.atualizacoes:{};
   let mudou=false;
-  if((+E.sistema.atualizacoes.bibliotecaPadrao||0)<2){
+  if((+E.sistema.atualizacoes.bibliotecaPadrao||0)<3){
     const titulo=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
     for(const livro of BIBLIOTECA_INICIAL){
       if(!E.biblioteca.some(atual=>atual.id===livro.id||titulo(atual.t)===titulo(livro.t)))E.biblioteca.push({...livro});
     }
-    E.sistema.atualizacoes.bibliotecaPadrao=2;
+    E.sistema.atualizacoes.bibliotecaPadrao=3;
     mudou=true;
   }
   if((+E.sistema.atualizacoes.promessasPadrao||0)<1){
